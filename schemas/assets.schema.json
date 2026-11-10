@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "ClinicalAsset": {
+      "additionalProperties": false,
+      "description": "An AI-originated drug candidate, as its developer or a regulator reports it.\n\nThe record has one writer (a person or the extractor). Live trial status from\nClinicalTrials.gov is fetched data, so it goes in the store keyed by NCT id,\nlike papers, and the build compares it with `stage` instead of overwriting it.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "last_checked": {
+          "format": "date",
+          "title": "Last Checked",
+          "type": "string"
+        },
+        "extracted_by": {
+          "default": "manual",
+          "minLength": 1,
+          "title": "Extracted By",
+          "type": "string"
+        },
+        "reviewed": {
+          "default": false,
+          "title": "Reviewed",
+          "type": "boolean"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "developer": {
+          "title": "Developer",
+          "type": "string"
+        },
+        "target": {
+          "default": "",
+          "title": "Target",
+          "type": "string"
+        },
+        "indication": {
+          "title": "Indication",
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/$defs/ClinicalStage"
+        },
+        "nct_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^NCT\\d{8}$",
+            "type": "string"
+          },
+          "title": "Nct Ids",
+          "type": "array"
+        },
+        "discontinued": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+              "type": "string"
+            },
+            {
+              "maximum": 9999,
+              "minimum": 1000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Discontinued"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "last_checked",
+        "id",
+        "name",
+        "developer",
+        "indication",
+        "stage"
+      ],
+      "title": "ClinicalAsset",
+      "type": "object"
+    },
+    "ClinicalStage": {
+      "enum": [
+        "preclinical",
+        "phase-1",
+        "phase-1-2",
+        "phase-2",
+        "phase-2-3",
+        "phase-3",
+        "regulatory-review",
+        "approved"
+      ],
+      "title": "ClinicalStage",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "verified",
+        "unverified",
+        "memory"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/ClinicalAsset"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "assets.yaml"
+}

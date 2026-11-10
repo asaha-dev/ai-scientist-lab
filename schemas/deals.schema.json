@@ -1,0 +1,215 @@
+{
+  "$defs": {
+    "Deal": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "last_checked": {
+          "format": "date",
+          "title": "Last Checked",
+          "type": "string"
+        },
+        "extracted_by": {
+          "default": "manual",
+          "minLength": 1,
+          "title": "Extracted By",
+          "type": "string"
+        },
+        "reviewed": {
+          "default": false,
+          "title": "Reviewed",
+          "type": "boolean"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "pharma": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Pharma",
+          "type": "string"
+        },
+        "partner": {
+          "title": "Partner",
+          "type": "string"
+        },
+        "announced": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+              "type": "string"
+            },
+            {
+              "maximum": 9999,
+              "minimum": 1000,
+              "type": "integer"
+            }
+          ],
+          "title": "Announced"
+        },
+        "deal_types": {
+          "items": {
+            "$ref": "#/$defs/DealType"
+          },
+          "minItems": 1,
+          "title": "Deal Types",
+          "type": "array"
+        },
+        "layer": {
+          "title": "Layer",
+          "type": "string"
+        },
+        "area": {
+          "title": "Area",
+          "type": "string"
+        },
+        "terms": {
+          "default": "",
+          "title": "Terms",
+          "type": "string"
+        },
+        "upfront": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "headline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status",
+        "last_checked",
+        "id",
+        "pharma",
+        "partner",
+        "announced",
+        "deal_types",
+        "layer",
+        "area"
+      ],
+      "title": "Deal",
+      "type": "object"
+    },
+    "DealType": {
+      "enum": [
+        "asset-licence",
+        "model-licence",
+        "data-generation",
+        "data-licence",
+        "consortium",
+        "federated",
+        "compute",
+        "enterprise-llm",
+        "acquisition",
+        "equity"
+      ],
+      "title": "DealType",
+      "type": "string"
+    },
+    "Money": {
+      "additionalProperties": false,
+      "properties": {
+        "millions": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Millions"
+        },
+        "currency": {
+          "default": "USD",
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        }
+      },
+      "required": [
+        "millions"
+      ],
+      "title": "Money",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "verified",
+        "unverified",
+        "memory"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Deal"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "deals.yaml"
+}

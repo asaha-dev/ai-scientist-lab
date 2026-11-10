@@ -41,6 +41,18 @@ This project is meant to be forked and adapted. You can:
 
 Treat it as a starting point rather than an authority. Facts are marked *verified* (press release, filing or two independent reports), *unverified* (single secondary source) or *memory* (not yet re-checked), and deal values are usually headline "up to" figures rather than cash paid. Check anything you plan to rely on.
 
+## Curated data
+
+`data/curated/` holds one YAML list per record type (`segments.yaml`, `deals.yaml`, `compute.yaml`, `assets.yaml`, `regulatory.yaml`) and one file per organisation profile (`orgs/<id>.yaml`, where the filename must match the `id` inside). The loader validates every record against the Pydantic models in `schemas.py`, then checks the references between records: unique ids, known organisations and segments, and a segment in the organisation's own group. Every problem across all files is reported at once, with the file, record and field.
+
+Money is always in millions of the stated currency (`millions: 115` is $115M). Partial dates are `2026-03` or `2022`. A `partner` or `developer` written as an id (`insilico`) must match a profile; organisations without one are written by name (`Acme Bio`).
+
+JSON Schemas generated from the same models live in `schemas/`, and `.vscode/settings.json` maps them to the YAML files, so VS Code with the [YAML extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) flags mistakes as you type. After changing a model, regenerate them; a test fails if they drift:
+
+```bash
+uv run python -m biotech_landscape.schema_export
+```
+
 ## Development
 
 ```bash

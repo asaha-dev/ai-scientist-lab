@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "ComputeCluster": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "last_checked": {
+          "format": "date",
+          "title": "Last Checked",
+          "type": "string"
+        },
+        "extracted_by": {
+          "default": "manual",
+          "minLength": 1,
+          "title": "Extracted By",
+          "type": "string"
+        },
+        "reviewed": {
+          "default": false,
+          "title": "Reviewed",
+          "type": "boolean"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "org": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Org",
+          "type": "string"
+        },
+        "system": {
+          "title": "System",
+          "type": "string"
+        },
+        "gpus": {
+          "exclusiveMinimum": 0,
+          "title": "Gpus",
+          "type": "integer"
+        },
+        "ownership": {
+          "$ref": "#/$defs/Ownership"
+        },
+        "announced": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+              "type": "string"
+            },
+            {
+              "maximum": 9999,
+              "minimum": 1000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Announced"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "last_checked",
+        "id",
+        "org",
+        "system",
+        "gpus",
+        "ownership"
+      ],
+      "title": "ComputeCluster",
+      "type": "object"
+    },
+    "Ownership": {
+      "enum": [
+        "owned",
+        "shared",
+        "rented"
+      ],
+      "title": "Ownership",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "verified",
+        "unverified",
+        "memory"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/ComputeCluster"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compute.yaml"
+}

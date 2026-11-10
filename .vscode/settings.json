@@ -1,0 +1,10 @@
+{
+  "yaml.schemas": {
+    "./schemas/segments.schema.json": "data/curated/segments.yaml",
+    "./schemas/deals.schema.json": "data/curated/deals.yaml",
+    "./schemas/compute.schema.json": "data/curated/compute.yaml",
+    "./schemas/assets.schema.json": "data/curated/assets.yaml",
+    "./schemas/regulatory.schema.json": "data/curated/regulatory.yaml",
+    "./schemas/org.schema.json": "data/curated/orgs/*.yaml"
+  }
+}

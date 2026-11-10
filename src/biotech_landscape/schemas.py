@@ -17,6 +17,7 @@ from pydantic import (
     ConfigDict,
     Field,
     HttpUrl,
+    WithJsonSchema,
     model_validator,
 )
 
@@ -37,12 +38,24 @@ def _year_as_text(value: object) -> object:
     )
 
 
+PARTIAL_DATE_PATTERN = r"^\d{4}(-(0[1-9]|1[0-2]))?$"
+
 # "2026-10" or "2022": deals are often announced to the month or year only, and a
-# full date would invent precision we don't have.
+# full date would invent precision we don't have. The pattern must come before the
+# BeforeValidator, or Pydantic leaves it out of the JSON Schema. The explicit JSON
+# Schema lets editors accept an unquoted year, as the loader does.
 PartialDate = Annotated[
     str,
+    Field(pattern=PARTIAL_DATE_PATTERN),
     BeforeValidator(_year_as_text),
-    Field(pattern=r"^\d{4}(-(0[1-9]|1[0-2]))?$"),
+    WithJsonSchema(
+        {
+            "anyOf": [
+                {"type": "string", "pattern": PARTIAL_DATE_PATTERN},
+                {"type": "integer", "minimum": 1000, "maximum": 9999},
+            ]
+        }
+    ),
 ]
 CurrencyCode = Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
 
