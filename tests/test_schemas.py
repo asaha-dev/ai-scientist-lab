@@ -6,15 +6,20 @@ import pytest
 from pydantic import ValidationError
 
 from biotech_landscape.schemas import (
+    ClinicalAsset,
+    ClinicalStage,
     ComputeCluster,
     Deal,
     DealType,
+    Focus,
     Org,
     Ownership,
     Paper,
     PaperSource,
     RegulatoryEvent,
+    Segment,
     Status,
+    ValueChainStage,
     paper_key,
     sort_key,
 )
@@ -149,7 +154,7 @@ def test_paper_keeps_raw_affiliations() -> None:
 @pytest.mark.parametrize("bad_id", ["Eli Lilly", "Lilly", "lilly_", "-lilly"])
 def test_org_id_must_be_a_slug(bad_id: str) -> None:
     with pytest.raises(ValidationError):
-        Org(id=bad_id, name="Eli Lilly", short="Lilly", group="pharma", archetype="x")
+        Org(id=bad_id, name="Eli Lilly", short="Lilly", group="pharma", segment="x")
 
 
 def test_provenance_defaults_to_manual_and_unreviewed() -> None:
@@ -230,3 +235,84 @@ def test_reviewed_event_can_be_a_milestone() -> None:
         regulatory_data(milestone=True, reviewed=True)
     )
     assert event.milestone
+
+
+def asset_data(**overrides: Any) -> dict[str, Any]:
+    data: dict[str, Any] = {
+        "id": "insilico-rentosertib",
+        "name": "Rentosertib",
+        "developer": "insilico",
+        "target": "TNIK",
+        "indication": "Idiopathic pulmonary fibrosis",
+        "stage": "phase-3",
+        "nct_ids": ["NCT05938920"],
+        "status": "verified",
+        "sources": [{"label": "Insilico", "url": "https://insilico.com/x"}],
+        "last_checked": "2026-11-08",
+    }
+    data.update(overrides)
+    return data
+
+
+def test_valid_clinical_asset_parses() -> None:
+    asset = ClinicalAsset.model_validate(asset_data())
+    assert asset.stage is ClinicalStage.PHASE_3
+    assert asset.discontinued is None
+
+
+@pytest.mark.parametrize("bad", ["NCT123", "nct05938920", "05938920"])
+def test_clinical_asset_rejects_malformed_nct_id(bad: str) -> None:
+    with pytest.raises(ValidationError):
+        ClinicalAsset.model_validate(asset_data(nct_ids=[bad]))
+
+
+def test_clinical_asset_rejects_unknown_stage() -> None:
+    # Free text such as "Phase 3" must be mapped to the enum by whoever writes it.
+    with pytest.raises(ValidationError):
+        ClinicalAsset.model_validate(asset_data(stage="Phase 3"))
+
+
+def org_data(**overrides: Any) -> dict[str, Any]:
+    data: dict[str, Any] = {
+        "id": "lilly",
+        "name": "Eli Lilly",
+        "short": "Lilly",
+        "group": "pharma",
+        "segment": "builders",
+        "points": ["TuneLab: 16 models distributed through partner platforms."],
+        "focus": {
+            "molecule-design": {"level": 3, "why": "In-house and licensed models"},
+            "clinical-dev": {"level": 1},
+        },
+    }
+    data.update(overrides)
+    return data
+
+
+def test_org_focus_is_keyed_by_stage() -> None:
+    org = Org.model_validate(org_data())
+    assert org.focus[ValueChainStage.MOLECULE_DESIGN] == Focus(
+        level=3, why="In-house and licensed models"
+    )
+    assert ValueChainStage.TARGET_ID not in org.focus  # not assessed, not zero
+
+
+def test_org_focus_rejects_unknown_stage() -> None:
+    with pytest.raises(ValidationError):
+        Org.model_validate(org_data(focus={"marketing": {"level": 1}}))
+
+
+@pytest.mark.parametrize("level", [-1, 4])
+def test_focus_level_is_zero_to_three(level: int) -> None:
+    with pytest.raises(ValidationError):
+        Focus(level=level)
+
+
+def test_segment_parses() -> None:
+    segment = Segment(
+        id="builders",
+        group="pharma",
+        name="Builders",
+        blurb="Own compute; build in-house models",
+    )
+    assert segment.also == []

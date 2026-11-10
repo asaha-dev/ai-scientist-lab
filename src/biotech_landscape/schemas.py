@@ -11,14 +11,39 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Annotated, Self
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    model_validator,
+)
 
 SLUG_PATTERN = r"^[a-z0-9]+(-[a-z0-9]+)*$"
 
 Slug = Annotated[str, Field(pattern=SLUG_PATTERN)]
+
+
+def is_slug(value: str) -> bool:
+    """True when a free-text field holds an id rather than a display name."""
+    return re.fullmatch(SLUG_PATTERN, value) is not None
+
+
+def _year_as_text(value: object) -> object:
+    # YAML reads a bare `2022` as an integer; a partial date is text.
+    return (
+        str(value) if isinstance(value, int) and not isinstance(value, bool) else value
+    )
+
+
 # "2026-10" or "2022": deals are often announced to the month or year only, and a
 # full date would invent precision we don't have.
-PartialDate = Annotated[str, Field(pattern=r"^\d{4}(-(0[1-9]|1[0-2]))?$")]
+PartialDate = Annotated[
+    str,
+    BeforeValidator(_year_as_text),
+    Field(pattern=r"^\d{4}(-(0[1-9]|1[0-2]))?$"),
+]
 CurrencyCode = Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
 
 
@@ -69,18 +94,52 @@ class OrgGroup(StrEnum):
     RESEARCH = "research"
 
 
+class Segment(Record):
+    """A landscape grouping such as "Builders" or "Design models"."""
+
+    id: Slug
+    group: OrgGroup
+    name: str
+    blurb: str  # one line: what orgs in this segment have in common
+    also: list[str] = []  # notable names without a profile of their own
+
+
+class ValueChainStage(StrEnum):
+    TARGET_ID = "target-id"
+    MOLECULE_DESIGN = "molecule-design"
+    PRECLINICAL = "preclinical"
+    CLINICAL_DEV = "clinical-dev"
+    REGULATORY_OPS = "regulatory-ops"
+    MANUFACTURING = "manufacturing"
+
+
+class Focus(Record):
+    """How much of an org's AI effort sits at one value-chain stage, and why."""
+
+    level: int = Field(ge=0, le=3)  # 0 none, 1 some, 2 clear, 3 core
+    why: str = ""
+
+
 class Org(Record):
+    """A profile. Editorial content: regenerated on request, never by the extractor."""
+
     id: Slug
     name: str
     short: str
     group: OrgGroup
-    archetype: str
+    segment: Slug  # a Segment id in the same group (checked on load)
     affiliations: list[str] = []  # phrases matched against author affiliations
     thesis: str = ""
     compute: str = ""
     data: str = ""
     modalities: list[str] = []
     areas: list[str] = []
+    points: list[str] = []  # key points, one sentence each
+    progress: str = ""  # clinical progress in a sentence or two
+    # Keyed by stage so the YAML reads "preclinical: {level: 3, why: ...}"; a missing
+    # stage means "not assessed", which the page shows differently from level 0.
+    focus: dict[ValueChainStage, Focus] = {}
+    sources: list[Source] = []
 
 
 # --- Deals ------------------------------------------------------------------------
@@ -134,7 +193,7 @@ class Deal(Provenance):
     @property
     def partner_is_org(self) -> bool:
         """True when partner looks like an Org id; existence is checked on load."""
-        return re.fullmatch(SLUG_PATTERN, self.partner) is not None
+        return is_slug(self.partner)
 
 
 def sort_key(announced: str) -> tuple[int, int]:
@@ -180,6 +239,42 @@ class RegulatoryEvent(Provenance):
         if self.milestone and not self.reviewed:
             raise ValueError("only a reviewed event can be marked as a milestone")
         return self
+
+
+# --- Clinical assets --------------------------------------------------------------
+
+
+class ClinicalStage(StrEnum):
+    PRECLINICAL = "preclinical"
+    PHASE_1 = "phase-1"
+    PHASE_1_2 = "phase-1-2"
+    PHASE_2 = "phase-2"
+    PHASE_2_3 = "phase-2-3"
+    PHASE_3 = "phase-3"
+    REGULATORY_REVIEW = "regulatory-review"
+    APPROVED = "approved"
+
+
+NctId = Annotated[str, Field(pattern=r"^NCT\d{8}$")]
+
+
+class ClinicalAsset(Provenance):
+    """An AI-originated drug candidate, as its developer or a regulator reports it.
+
+    The record has one writer (a person or the extractor). Live trial status from
+    ClinicalTrials.gov is fetched data, so it goes in the store keyed by NCT id,
+    like papers, and the build compares it with `stage` instead of overwriting it.
+    """
+
+    id: Slug
+    name: str  # "Rentosertib", or a programme name when assets aren't disclosed
+    developer: str  # an Org id when the developer has a profile, otherwise free text
+    target: str = ""  # undisclosed for many programmes
+    indication: str
+    stage: ClinicalStage  # highest stage reached, as last reported
+    nct_ids: list[NctId] = []
+    discontinued: PartialDate | None = None  # when the programme was dropped
+    note: str = ""
 
 
 # --- Papers -----------------------------------------------------------------------
