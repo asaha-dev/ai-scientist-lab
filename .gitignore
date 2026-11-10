@@ -10,5 +10,6 @@ wandb/
 *.safetensors
 *.bin
 
-# private plans, never pushed
+# private, never pushed
 plans.md
+CLAUDE.md
