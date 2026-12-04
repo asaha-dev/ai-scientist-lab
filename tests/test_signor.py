@@ -9,6 +9,6 @@ def test_signed_assertion(tmp_path):
     )
     assertion, = parse_signor(path, "synthetic-test")
     assert assertion.sign == 1
-    assert assertion.subject == "UNIPROT:P1"
+    assert assertion.subject == "UniProt:P1"
     assert assertion.row()["id"] == assertion.id
     assert "123" in assertion.context
