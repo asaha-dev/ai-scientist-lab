@@ -1,0 +1,97 @@
+{
+  "notice": "Synthetic illustrative EGFR example; no imported evidence or clinical recommendation.",
+  "elements": [
+    {
+      "data": {
+        "id": "g",
+        "label": "EGFR",
+        "kind": "gene"
+      }
+    },
+    {
+      "data": {
+        "id": "p",
+        "label": "EGFR protein",
+        "kind": "protein"
+      }
+    },
+    {
+      "data": {
+        "id": "v",
+        "label": "EGFR L858R",
+        "kind": "variant"
+      }
+    },
+    {
+      "data": {
+        "id": "e",
+        "label": "Illustrative evidence",
+        "kind": "evidence"
+      }
+    },
+    {
+      "data": {
+        "id": "d",
+        "label": "NSCLC",
+        "kind": "disease"
+      }
+    },
+    {
+      "data": {
+        "id": "t",
+        "label": "Osimertinib",
+        "kind": "therapy"
+      }
+    },
+    {
+      "data": {
+        "id": "edge0",
+        "source": "g",
+        "target": "p",
+        "predicate": "ENCODES",
+        "provenance": "Synthetic demo",
+        "evidence_type": ""
+      }
+    },
+    {
+      "data": {
+        "id": "edge1",
+        "source": "v",
+        "target": "g",
+        "predicate": "HAS_GENE",
+        "provenance": "Synthetic demo",
+        "evidence_type": ""
+      }
+    },
+    {
+      "data": {
+        "id": "edge2",
+        "source": "e",
+        "target": "v",
+        "predicate": "BIOMARKER",
+        "provenance": "Synthetic demo",
+        "evidence_type": "Illustrative"
+      }
+    },
+    {
+      "data": {
+        "id": "edge3",
+        "source": "e",
+        "target": "d",
+        "predicate": "DISEASE_CONTEXT",
+        "provenance": "Synthetic demo",
+        "evidence_type": "Illustrative"
+      }
+    },
+    {
+      "data": {
+        "id": "edge4",
+        "source": "e",
+        "target": "t",
+        "predicate": "THERAPY",
+        "provenance": "Synthetic demo",
+        "evidence_type": "Illustrative"
+      }
+    }
+  ]
+}

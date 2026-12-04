@@ -1,0 +1,21 @@
+name: Research CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-packages
+      - run: uv run --all-packages pytest tests projects/biopharma-landscape/tests
+      - run: uv run ruff check packages tests
+      - run: docker compose -f infra/local/compose.yaml up -d --wait
+        env:
+          NEO4J_PASSWORD: ci-only-password
+      - run: docker compose -f infra/local/compose.yaml exec -T neo4j cypher-shell -u neo4j -p ci-only-password 'RETURN 1'
+      - if: always()
+        run: docker compose -f infra/local/compose.yaml down -v
+        env:
+          NEO4J_PASSWORD: ci-only-password

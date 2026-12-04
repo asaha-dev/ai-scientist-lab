@@ -7,8 +7,9 @@ from typing import Any
 
 from biopharma.models import Paper
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "biopharma.db"
+from lab_storage import LocalStorage
+
+DEFAULT_DB_PATH = LocalStorage().path("databases/biopharma.db")
 
 
 @contextmanager
