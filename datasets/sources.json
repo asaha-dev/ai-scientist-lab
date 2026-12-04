@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "name": "signor",
+      "homepage": "https://signor.uniroma2.it/"
+    },
+    {
+      "name": "omnipath",
+      "homepage": "https://omnipathdb.org/"
+    },
+    {
+      "name": "civic",
+      "homepage": "https://civicdb.org/"
+    }
+  ]
+}
