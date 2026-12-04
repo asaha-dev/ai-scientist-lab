@@ -17,13 +17,14 @@ A research monorepo for exploring AI systems, foundation models and computationa
 | [projects/](projects/) | Integrated scientific applications |
 | [packages/](packages/) | Shared Python libraries |
 | [datasets/](datasets/) | Dataset manifests and provenance |
+| `data/` | Shared local datasets, indexes, weights and results (Git ignored) |
 | [infra/](infra/) | Portable infrastructure definitions |
 | [configs/](configs/) | Environment configuration examples |
 | [docs/](docs/) | Architecture and engineering conventions |
 
 ## Design principles
 
-Local-first, cloud-ready. Keep datasets, weights and checkpoints outside Git; identify them by version and checksum. Separate scientific logic from storage, model serving and compute through explicit interfaces. Use independently reproducible environments when dependencies conflict. Prefer open tools and appropriately licensed data.
+Local-first, cloud-ready. Keep datasets, weights and checkpoints in the shared repository-root `data/` directory, outside Git version control; identify them by version and checksum. Resolve paths relative to the repository root; optionally override with `LAB_DATA_ROOT`. Separate scientific logic from storage, model serving and compute through explicit interfaces. Use independently reproducible environments when dependencies conflict. Prefer open tools and appropriately licensed data.
 
 ## Development
 
