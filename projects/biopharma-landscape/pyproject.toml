@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "A living AI backed state of affairs for biopharma"
 requires-python = ">=3.11"
 dependencies = [
+    "lab-storage",
     "httpx>=0.27,<1",
     "streamlit>=1.40,<2",
     "pandas>=2.2,<3",
@@ -19,6 +20,9 @@ dev = [
     "ruff>=0.14",
     "mypy>=1.15",
 ]
+
+[tool.uv.sources]
+lab-storage = { workspace = true }
 
 [tool.setuptools.packages.find]
 where = ["src"]
