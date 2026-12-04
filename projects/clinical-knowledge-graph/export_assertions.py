@@ -3,12 +3,14 @@ import argparse
 import json
 
 from lab_biomedical.civic import parse_civic
+from lab_biomedical.clinical import parse_clinical_evidence
+from lab_biomedical.crosswalk import parse_crosswalk
 from lab_biomedical.hgnc import parse_hgnc
 from lab_biomedical.omnipath import parse_omnipath
 from lab_biomedical.signor import parse_signor
 from lab_storage import LocalStorage
 
-PARSERS = {"signor": parse_signor, "omnipath": parse_omnipath, "civic": parse_civic, "hgnc": parse_hgnc}
+PARSERS = {"signor": parse_signor, "omnipath": parse_omnipath, "civic": parse_civic, "hgnc": parse_hgnc, "clinical": parse_clinical_evidence, "crosswalk": parse_crosswalk}
 
 
 def main() -> None:
