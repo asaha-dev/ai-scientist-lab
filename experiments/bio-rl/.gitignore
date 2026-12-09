@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*
+!data/.gitkeep
+outputs/*
+!outputs/.gitkeep
+wandb/
+*.safetensors
+*.bin
+
+# private, never pushed
+plans.md
+CLAUDE.md
