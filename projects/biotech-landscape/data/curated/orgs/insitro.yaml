@@ -1,0 +1,37 @@
+id: insitro
+name: insitro
+short: insitro
+group: biotech
+segment: virtual-cell-causal
+affiliations:
+- insitro
+thesis: 'iPSC phenomics plus ML: a “Virtual Human” for target discovery.'
+compute: Not disclosed.
+data: iPSC-derived cellular phenotypes at scale.
+modalities:
+- Target ID
+areas:
+- MASH
+- Cardiomyopathy
+- Neuro
+points:
+- 'AstraZeneca: $40M upfront, up to ~$1.5B (Oct 2026).'
+- An early Lilly TuneLab partner.
+progress: Preclinical.
+focus:
+  target-id:
+    level: 3
+    why: iPSC phenomics, Virtual Human
+  molecule-design:
+    level: 1
+  preclinical:
+    level: 0
+  clinical-dev:
+    level: 0
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: AZ deal
+  url: https://www.contractpharma.com/breaking-news/astrazeneca-insitro-sign-ai-drug-discovery-deal/

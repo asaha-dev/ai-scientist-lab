@@ -1,0 +1,44 @@
+id: abbvie
+name: AbbVie
+short: AbbVie
+group: pharma
+segment: renters
+affiliations:
+- AbbVie
+thesis: LLMs for operations, specialist vendors for chemistry.
+compute: Not disclosed.
+data: Not disclosed.
+modalities:
+- Small molecule
+areas:
+- Immunology
+- Neuroscience
+- Oncology
+points:
+- 'Iambic: multi-year small-molecule collaboration [terms undisclosed].'
+- Claude for Life Sciences launch customer.
+progress: No disclosed AI-originated clinical asset.
+focus:
+  target-id:
+    level: 0
+    why: Nothing found
+  molecule-design:
+    level: 2
+    why: Iambic small molecules
+  preclinical:
+    level: 0
+    why: Nothing found
+  clinical-dev:
+    level: 0
+    why: Nothing found
+  regulatory-ops:
+    level: 2
+    why: Claude for regulatory and compliance work
+  manufacturing:
+    level: 0
+    why: Nothing found
+sources:
+- label: Claude for Life Sciences
+  url: https://endpoints.news/interview-with-anthropics-life-sciences-head-on-ai-in-bio-product/
+- label: Deal tracker
+  url: https://www.biobucks.co/biotech-bdl-tracker-2026

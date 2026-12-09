@@ -1,0 +1,45 @@
+id: amgen
+name: Amgen
+short: Amgen
+group: pharma
+segment: builders
+affiliations:
+- Amgen
+- deCODE
+thesis: The strongest proprietary population genetics of any pharma, through deCODE.
+compute: 'Freyja SuperPOD at deCODE, Reykjavik: 248 H100s.'
+data: Over 200 PB of de-identified Icelandic genetic data; UKB-PPP member.
+modalities:
+- Antibody / biologic
+- Small molecule
+areas:
+- Cardiometabolic
+- Oncology
+- Inflammation
+points:
+- GPT-Rosalind launch partner (Apr 2026).
+progress: No disclosed AI-originated clinical asset.
+focus:
+  target-id:
+    level: 3
+    why: 'deCODE genetics: 200 PB on its own SuperPOD'
+  molecule-design:
+    level: 1
+    why: Biologics design
+  preclinical:
+    level: 0
+    why: Nothing found
+  clinical-dev:
+    level: 1
+    why: GPT-Rosalind research use
+  regulatory-ops:
+    level: 0
+    why: Nothing found
+  manufacturing:
+    level: 0
+    why: Nothing found
+sources:
+- label: Supercomputer comparison
+  url: https://www.rdworldonline.com/lilly-roche-and-bms-are-all-building-ai-supercomputers-heres-what-theyre-doing-differently/
+- label: GPT-Rosalind
+  url: https://openai.com/index/introducing-gpt-rosalind

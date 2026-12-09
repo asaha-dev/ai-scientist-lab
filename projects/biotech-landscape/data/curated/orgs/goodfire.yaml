@@ -1,0 +1,41 @@
+id: goodfire
+name: Goodfire
+short: Goodfire
+group: biotech
+segment: interpretability
+affiliations:
+- Goodfire
+thesis: Reverse-engineering what biology foundation models have learned, both to find new
+  science and to check models aren't learning shortcuts.
+compute: Not disclosed.
+data: Partner models and data (Arc's Evo 2, Mayo, Prima Mente).
+modalities:
+- Model interpretability
+areas:
+- Genomics
+- Alzheimer's biomarkers
+points:
+- $150M Series B at $1.25B (Feb 2026, B Capital).
+- Evo 2 sparse-autoencoder features with Arc (exon-intron boundaries, protein secondary structure).
+- 'Prima Mente: a reported new class of Alzheimer''s cfDNA-fragment-length biomarkers.'
+- No pharma deal found.
+progress: Research outputs, not drugs.
+focus:
+  target-id:
+    level: 1
+    why: Interpretable biomarkers (cfDNA), variant effects
+  molecule-design:
+    level: 0
+  preclinical:
+    level: 0
+  clinical-dev:
+    level: 0
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: Series B
+  url: https://www.goodfire.ai/blog/our-series-b
+- label: Evo 2 interpretability
+  url: https://www.goodfire.com/research/interpreting-evo-2

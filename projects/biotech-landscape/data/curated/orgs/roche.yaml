@@ -1,0 +1,49 @@
+id: roche
+name: Roche / Genentech
+short: Roche
+group: pharma
+segment: builders
+affiliations:
+- Roche
+- Genentech
+thesis: 'The deepest in-house ML: lab-in-the-loop on the largest known pharma GPU footprint.'
+compute: '>3,500 Blackwell GPUs in total; 2,176 added on-prem in a hybrid AI factory (Mar
+  2026).'
+data: Genentech experimental data feeding lab-in-the-loop; UKB-PPP member.
+modalities:
+- Small molecule
+- Antibody / biologic
+- Brain delivery
+areas:
+- Oncology
+- Neuroscience
+- Immunology
+points:
+- Reports say about 90% of eligible small-molecule programmes integrate AI [unverified].
+- 'Recursion (2021): $150M upfront, up to $12B.'
+- 'Manifold Bio: $55M upfront for AI-driven brain delivery.'
+progress: No public outcome tied to its compute yet.
+focus:
+  target-id:
+    level: 2
+    why: Lab-in-the-loop, Recursion
+  molecule-design:
+    level: 3
+    why: Prescient Design; NeurIPS-level generative work
+  preclinical:
+    level: 2
+    why: Lab-in-the-loop property and assay prediction; Manifold brain delivery
+  clinical-dev:
+    level: 1
+    why: Diagnostics and imaging
+  regulatory-ops:
+    level: 0
+    why: Nothing found
+  manufacturing:
+    level: 2
+    why: Omniverse digital twins for factory design
+sources:
+- label: NVIDIA deal
+  url: https://www.fiercebiotech.com/biotech/roche-inks-nvidia-deal-bolster-ai-factory-speed-drug-and-diagnostic-development
+- label: Supercomputer comparison
+  url: https://www.rdworldonline.com/lilly-roche-and-bms-are-all-building-ai-supercomputers-heres-what-theyre-doing-differently/

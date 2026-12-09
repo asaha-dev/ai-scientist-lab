@@ -1,0 +1,35 @@
+id: cspc
+name: CSPC Pharmaceutical
+short: CSPC
+group: biotech
+segment: generative-chemistry-with-assets
+thesis: A Chinese pharma with AI-assisted peptide and small-molecule discovery, out-licensed
+  westwards.
+compute: Not disclosed.
+data: Not disclosed.
+modalities:
+- Peptide
+- Small molecule
+areas:
+- Obesity / T2D
+- Immunology
+points:
+- 'AZ: $110M upfront, up to $5.3B (Jun 2025); eight obesity/T2D programmes (Jan 2026).'
+progress: Preclinical.
+focus:
+  target-id:
+    level: 0
+  molecule-design:
+    level: 3
+    why: AI peptide and small-molecule discovery
+  preclinical:
+    level: 1
+  clinical-dev:
+    level: 0
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: AZ
+  url: https://www.nasdaq.com/articles/astrazeneca-signs-nearly-53-bln-ai-enabled-research-deal-chinas-cspc-pharma

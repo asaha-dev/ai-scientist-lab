@@ -1,0 +1,48 @@
+id: bms
+name: Bristol Myers Squibb
+short: BMS
+group: pharma
+segment: builders
+affiliations:
+- Bristol Myers Squibb
+- Bristol-Myers Squibb
+thesis: Oncology imaging foundation models on owned compute, with design rented from Chai
+  and Schrödinger.
+compute: Owned DGX SuperPOD for about 3 years; a Vera Rubin expansion due Q1 2027, which BMS
+  calls the most powerful single-owned NVIDIA infrastructure in life sciences.
+data: Clinical trial imaging (lesion segmentation with MONAI); UKB-PPP member.
+modalities:
+- Antibody / biologic
+- Small molecule
+areas:
+- Oncology
+- Immunology
+points:
+- 'Chai (Aug 2026): non-exclusive access to antibody design models [terms unverified].'
+- Schrödinger strategic deal, including the Bunsen co-scientist.
+- Exscientia's EXS4318 was discontinued in Oct 2025.
+progress: One AI-derived asset discontinued (EXS4318).
+focus:
+  target-id:
+    level: 1
+    why: UKB-PPP
+  molecule-design:
+    level: 2
+    why: Chai antibodies, Schrödinger and Bunsen
+  preclinical:
+    level: 0
+    why: Nothing found
+  clinical-dev:
+    level: 2
+    why: Trial imaging FMs, lesion segmentation
+  regulatory-ops:
+    level: 0
+    why: Nothing found
+  manufacturing:
+    level: 0
+    why: Nothing found
+sources:
+- label: Supercomputer comparison
+  url: https://www.rdworldonline.com/lilly-roche-and-bms-are-all-building-ai-supercomputers-heres-what-theyre-doing-differently/
+- label: Deal tracker
+  url: https://www.biobucks.co/biotech-bdl-tracker-2026

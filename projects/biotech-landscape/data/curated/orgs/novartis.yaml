@@ -1,0 +1,49 @@
+id: novartis
+name: Novartis
+short: Novartis
+group: pharma
+segment: renters
+affiliations:
+- Novartis
+thesis: A multi-vendor portfolio plus a quiet investment in chemistry data infrastructure.
+compute: Not disclosed.
+data: Proprietary reaction data, now standardised with CAS (Sep 2026).
+modalities:
+- Small molecule
+- Antibody / biologic
+areas:
+- Undisclosed across deals
+points:
+- 'Isomorphic: $37.5M upfront, up to $1.2B, expanded to six programmes.'
+- 'Chai (Jul 2026): antibody discovery across multiple targets.'
+- Generate:Biomedicines (~$1B).
+- 'CAS: AI-ready reaction informatics.'
+progress: No disclosed AI-originated clinical asset.
+focus:
+  target-id:
+    level: 0
+    why: Nothing found
+  molecule-design:
+    level: 3
+    why: Isomorphic, Chai, Generate
+  preclinical:
+    level: 1
+    why: CAS reaction-data layer
+  clinical-dev:
+    level: 0
+    why: Nothing found
+  regulatory-ops:
+    level: 0
+    why: Nothing found
+  manufacturing:
+    level: 0
+    why: Nothing found
+sources:
+- label: Chai
+  url: https://www.businesswire.com/news/home/20260702507776/en/Chai-Discovery-Announces-Collaboration-with-Novartis-to-Advance-AI-Driven-Antibody-Discovery
+- label: CAS
+  url: https://www.cas.org/press-releases/cas-announces-collaboration-with-novartis-to-advance-ai-ready-reaction-informatics
+- label: Generate
+  url: https://pharmaphorum.com/news/ai-firm-generate-signs-1bn-discovery-deal-novartis
+- label: Isomorphic
+  url: https://www.rdworldonline.com/isomorphic-labs-president-says-all-drugs-will-be-ai-designed-as-first-trials-near-a-year-end-target/

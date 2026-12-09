@@ -1,0 +1,22 @@
+id: openai
+name: OpenAI
+short: OpenAI
+group: research
+segment: frontier-labs
+thesis: Enterprise partnerships plus a biology reasoning model behind trusted access.
+compute: —
+data: —
+modalities:
+- LLM / reasoning
+areas:
+- Cross-area
+points:
+- GPT-Rosalind (Apr 2026); partners include Amgen, Moderna, Thermo Fisher, the Allen Institute
+  and Novo.
+- Novo Nordisk strategic partnership; Sanofi + Formation Bio.
+progress: Terms undisclosed throughout; no molecule economics.
+sources:
+- label: GPT-Rosalind
+  url: https://openai.com/index/introducing-gpt-rosalind
+- label: Novo
+  url: https://www.cnbc.com/2026/04/14/novo-nordisk-openai-ai-drug-discovery-healthcare-nvo.html

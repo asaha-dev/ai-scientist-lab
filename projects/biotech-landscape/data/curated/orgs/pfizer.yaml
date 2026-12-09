@@ -1,0 +1,49 @@
+id: pfizer
+name: Pfizer
+short: Pfizer
+group: pharma
+segment: renters
+affiliations:
+- Pfizer
+thesis: License the best design model and fine-tune it on in-house data; keep compute in the
+  cloud.
+compute: AWS (PACT, since 2021). No owned AI supercomputer disclosed.
+data: Large clinical trial archive and antibody/ADC data; UKB-PPP member. Its 10-Q warns that
+  expected AI cost savings may not materialise.
+modalities:
+- Antibody / biologic
+- ADC
+areas:
+- Oncology
+- Immunology
+- Vaccines
+points:
+- 'Chai licence (Jun 2026): access to Chai-3, a model not previously disclosed, plus a bespoke
+  model trained on Pfizer data.'
+- PostEra ADC/AI lab expansion (Jan 2025).
+- XtalPi 10-year partnership and Boltz collaboration reported [unverified].
+progress: No disclosed AI-originated clinical asset.
+focus:
+  target-id:
+    level: 1
+    why: UKB-PPP
+  molecule-design:
+    level: 2
+    why: Chai-3 plus a bespoke model; PostEra
+  preclinical:
+    level: 1
+    why: PostEra ADC work
+  clinical-dev:
+    level: 1
+    why: Proxy cites AI in development and medical
+  regulatory-ops:
+    level: 1
+    why: Proxy cites regulatory
+  manufacturing:
+    level: 1
+    why: AWS PACT
+sources:
+- label: Chai licence
+  url: https://www.businesswire.com/news/home/20260602498831/en/Chai-Discovery-Announces-License-Agreement-with-Pfizer-to-Accelerate-Drug-Discovery-with-AI
+- label: Hyperscaler tracker
+  url: https://intuitionlabs.ai/articles/big-pharma-hyperscaler-ai-deals-tracker-2026

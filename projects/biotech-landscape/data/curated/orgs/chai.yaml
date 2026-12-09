@@ -1,0 +1,47 @@
+id: chai
+name: Chai Discovery
+short: Chai
+group: biotech
+segment: design-models
+affiliations:
+- Chai Discovery
+thesis: Zero-shot antibody and miniprotein design, sold as a platform plus custom fine-tunes
+  on each pharma's data.
+compute: Not disclosed.
+data: Public structures plus partners' proprietary data for bespoke models (Lilly, Pfizer).
+modalities:
+- Antibody
+- Miniprotein
+areas:
+- Platform, any area
+points:
+- 'Partners: Lilly (×2), GSK, Pfizer (Chai-3), Novartis, BMS.'
+- $130M Series B at $1.3B (Dec 2025); $400M Series C at $3.8B (Jul 2026).
+- GSK's wet-lab bake-off found binders for every target tested.
+progress: No disclosed clinical assets (it licenses rather than develops).
+focus:
+  target-id:
+    level: 0
+  molecule-design:
+    level: 3
+    why: Antibody and miniprotein design is the product
+  preclinical:
+    level: 1
+    why: Developability
+  clinical-dev:
+    level: 0
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: Lilly
+  url: https://www.morningstar.com/news/business-wire/20260108131261/chai-discovery-announces-collaboration-with-eli-lilly-and-company-to-accelerate-biologics-discovery
+- label: GSK
+  url: https://www.fiercebiotech.com/biotech/gsk-drinks-chai-discoverys-ai-models-after-wet-lab-validation
+- label: Pfizer
+  url: https://www.businesswire.com/news/home/20260602498831/en/Chai-Discovery-Announces-License-Agreement-with-Pfizer-to-Accelerate-Drug-Discovery-with-AI
+- label: Novartis
+  url: https://www.businesswire.com/news/home/20260702507776/en/Chai-Discovery-Announces-Collaboration-with-Novartis-to-Advance-AI-Driven-Antibody-Discovery
+- label: Series C
+  url: https://intuitionlabs.ai/articles/chai-discovery-series-c-valuation

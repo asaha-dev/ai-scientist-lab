@@ -1,0 +1,48 @@
+- id: roche-blackwell
+  org: roche
+  system: Blackwell, hybrid AI factory
+  gpus: 3500
+  ownership: owned
+  status: verified
+  sources:
+  - label: fiercebiotech.com
+    url: https://www.fiercebiotech.com/biotech/roche-inks-nvidia-deal-bolster-ai-factory-speed-drug-and-diagnostic-development
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: novo-gefion
+  org: novo
+  system: Gefion H100, DCAI-owned
+  gpus: 1528
+  ownership: shared
+  status: verified
+  sources:
+  - label: nvidianews.nvidia.com
+    url: https://nvidianews.nvidia.com/news/nvidia-partners-with-novo-nordisk-and-dcai-to-advance-drug-discovery
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-sferical
+  org: astrazeneca
+  system: Sferical GB300, 5-partner JV
+  gpus: 1152
+  ownership: shared
+  status: verified
+  sources:
+  - label: gurufocus.com
+    url: https://www.gurufocus.com/news/2887788/astrazeneca-azn-partners-in-swedens-largest-ai-supercomputer-initiative-azn-stock-news
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: lilly-lillypod
+  org: lilly
+  system: LillyPod B300, on-prem
+  gpus: 1016
+  ownership: owned
+  status: verified
+  sources:
+  - label: investor.lilly.com
+    url: https://investor.lilly.com/news-releases/news-release-details/lilly-partners-nvidia-build-industrys-most-powerful-ai
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false

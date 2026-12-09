@@ -1,0 +1,44 @@
+id: jnj
+name: Johnson & Johnson
+short: J&J
+group: pharma
+segment: renters
+affiliations:
+- Janssen
+- Johnson & Johnson
+thesis: One broad frontier-design bet with Isomorphic, across modalities.
+compute: Its NVIDIA work is on the MedTech side (surgery); nothing disclosed for pharma.
+data: UKB-PPP member.
+modalities:
+- Small molecule
+- Antibody / biologic
+- Peptide
+- Molecular glue
+areas:
+- Multi-target
+points:
+- 'Isomorphic (Jan 2026): a cross-modality, multi-target deal, the broadest modality scope
+  of any Isomorphic agreement.'
+progress: No disclosed AI-originated clinical asset.
+focus:
+  target-id:
+    level: 1
+    why: UKB-PPP
+  molecule-design:
+    level: 2
+    why: Isomorphic across modalities
+  preclinical:
+    level: 0
+    why: Nothing found
+  clinical-dev:
+    level: 0
+    why: Nothing found
+  regulatory-ops:
+    level: 0
+    why: Nothing found
+  manufacturing:
+    level: 0
+    why: Nothing found (NVIDIA work is MedTech)
+sources:
+- label: Isomorphic
+  url: https://pharmaphorum.com/news/jj-bets-isomorphic-ai-powered-drug-hunt

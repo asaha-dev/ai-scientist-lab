@@ -1,0 +1,32 @@
+id: modella
+name: Modella AI
+short: Modella
+group: biotech
+segment: clinical-and-pathology
+thesis: Pathology foundation models and agents (Mahmood Lab spin-out), now inside AZ.
+compute: AZ.
+data: Whole-slide pathology plus multimodal clinical data.
+modalities:
+- Pathology biomarkers
+areas:
+- Oncology
+points:
+- Acquired by AstraZeneca (Jan 2026).
+progress: Integrated into AZ oncology R&D.
+focus:
+  target-id:
+    level: 0
+  molecule-design:
+    level: 0
+  preclinical:
+    level: 0
+  clinical-dev:
+    level: 3
+    why: Pathology biomarkers, trial selection
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: Acquisition
+  url: https://www.businesswire.com/news/home/20260113561240/en/Modella-AI-Announces-Acquisition-by-AstraZeneca-to-Advance-AI-Driven-Oncology-RD-at-Global-Scale

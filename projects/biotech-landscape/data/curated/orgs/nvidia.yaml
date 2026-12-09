@@ -1,0 +1,22 @@
+id: nvidia
+name: NVIDIA
+short: NVIDIA
+group: research
+segment: compute-and-model-layer
+thesis: The compute and model layer underneath nearly every pharma AI build.
+compute: BioNeMo, Clara, FLARE; DGX SuperPODs.
+data: —
+modalities:
+- Infrastructure
+areas:
+- Cross-area
+points:
+- Lilly (up to $1B lab), Roche, BMS, Novo/Gefion, AZ/Sferical, Amgen.
+progress: No pharma has publicly tied a molecule to its GPUs yet.
+sources:
+- label: Lilly lab
+  url: https://nvidianews.nvidia.com/news/nvidia-and-lilly-announce-co-innovation-lab-to-reinvent-drug-discovery-in-the-age-of-ai
+- label: Supercomputer comparison
+  url: https://www.rdworldonline.com/lilly-roche-and-bms-are-all-building-ai-supercomputers-heres-what-theyre-doing-differently/
+- label: Tech+Bio
+  url: https://www.techlifesci.com/p/weekly-techbio-88-big-pharma-is-buying

@@ -1,0 +1,763 @@
+- id: lilly-nvidia-2026
+  pharma: lilly
+  partner: nvidia
+  announced: 2026-01
+  deal_types:
+  - compute
+  layer: Platform / infra
+  area: Discovery broadly
+  terms: Co-innovation lab, up to $1B joint over 5 yrs
+  headline:
+    millions: 1000
+  status: verified
+  sources:
+  - label: nvidianews.nvidia.com
+    url: https://nvidianews.nvidia.com/news/nvidia-and-lilly-announce-co-innovation-lab-to-reinvent-drug-discovery-in-the-age-of-ai
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: lilly-nvidia-2025
+  pharma: lilly
+  partner: nvidia
+  announced: 2025-10
+  deal_types:
+  - compute
+  layer: Platform / infra
+  area: Discovery broadly
+  terms: 'LillyPod: 1,016 B300 GPUs, owned; live Feb 2026'
+  status: verified
+  sources:
+  - label: investor.lilly.com
+    url: https://investor.lilly.com/news-releases/news-release-details/lilly-partners-nvidia-build-industrys-most-powerful-ai
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: lilly-insilico-2026
+  pharma: lilly
+  partner: insilico
+  announced: 2026-03
+  deal_types:
+  - asset-licence
+  - model-licence
+  layer: Small molecule
+  area: Undisclosed indications
+  terms: $115M upfront; up to $2.75B + royalties
+  upfront:
+    millions: 115
+  headline:
+    millions: 2750
+  status: verified
+  sources:
+  - label: cnbc.com
+    url: https://www.cnbc.com/2026/03/29/eli-lilly-reaches-deal-to-bring-ai-developed-drugs-to-global-market.html
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: lilly-chai-2026
+  pharma: lilly
+  partner: chai
+  announced: 2026-01
+  deal_types:
+  - model-licence
+  layer: Antibody / biologic
+  area: Portfolio-wide
+  terms: Custom model on Lilly data; mid-8-figure annual fee reported
+  status: unverified
+  sources:
+  - label: morningstar.com
+    url: https://www.morningstar.com/news/business-wire/20260108131261/chai-discovery-announces-collaboration-with-eli-lilly-and-company-to-accelerate-biologics-discovery
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: lilly-chai-2026-06
+  pharma: lilly
+  partner: chai
+  announced: 2026-06
+  deal_types:
+  - model-licence
+  layer: Antibody / biologic
+  area: Biotech access
+  terms: Miniprotein suite offered via TuneLab
+  status: verified
+  sources:
+  - label: businesswire.com
+    url: https://www.businesswire.com/news/home/20260616911559/en/Chai-Discovery-Collaborates-with-Lilly-TuneLab-to-Offer-AI-Capabilities-to-Select-Biotechs
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: lilly-tunelab-2025
+  pharma: lilly
+  partner: TuneLab network (Benchling, Schrödinger, Revvity, CDD, GenScript, Axcelead, insitro)
+  announced: 2025-09
+  deal_types:
+  - federated
+  layer: Platform / infra
+  area: ADMET, developability
+  terms: Federated models; data-for-access (Sep 2025 – 2026)
+  status: verified
+  sources:
+  - label: drugdiscoverytrends.com
+    url: https://www.drugdiscoverytrends.com/lilly-launches-tunelab-sharing-ai-drug-discovery-models-with-biotechs/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: lilly-superluminal-2025
+  pharma: lilly
+  partner: Superluminal
+  announced: 2025-08
+  deal_types:
+  - asset-licence
+  layer: Small molecule
+  area: Cardiometabolic / obesity
+  terms: Up to $1.3B
+  headline:
+    millions: 1300
+  status: verified
+  sources:
+  - label: drugdiscoverytrends.com
+    url: https://www.drugdiscoverytrends.com/lilly-launches-tunelab-sharing-ai-drug-discovery-models-with-biotechs/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: lilly-isomorphic-2024
+  pharma: lilly
+  partner: isomorphic
+  announced: 2024-01
+  deal_types:
+  - asset-licence
+  layer: Small molecule
+  area: Undisclosed
+  terms: $45M upfront; up to $1.7B
+  upfront:
+    millions: 45
+  headline:
+    millions: 1700
+  status: verified
+  sources:
+  - label: rdworldonline.com
+    url: https://www.rdworldonline.com/isomorphic-labs-president-says-all-drugs-will-be-ai-designed-as-first-trials-near-a-year-end-target/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-modella-2026
+  pharma: astrazeneca
+  partner: modella
+  announced: 2026-01
+  deal_types:
+  - acquisition
+  layer: Pathology / clinical
+  area: Oncology
+  terms: Acquisition; terms undisclosed
+  status: verified
+  sources:
+  - label: businesswire.com
+    url: https://www.businesswire.com/news/home/20260113561240/en/Modella-AI-Announces-Acquisition-by-AstraZeneca-to-Advance-AI-Driven-Oncology-RD-at-Global-Scale
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-insitro-2026
+  pharma: astrazeneca
+  partner: insitro
+  announced: 2026-10
+  deal_types:
+  - asset-licence
+  layer: Target ID
+  area: MASH, cardiomyopathy
+  terms: $40M upfront; up to ~$1.5B
+  upfront:
+    millions: 40
+  headline:
+    millions: 1500
+  status: verified
+  sources:
+  - label: contractpharma.com
+    url: https://www.contractpharma.com/breaking-news/astrazeneca-insitro-sign-ai-drug-discovery-deal/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-tempus-2025
+  pharma: astrazeneca
+  partner: Tempus + Pathos
+  announced: 2025-04
+  deal_types:
+  - data-licence
+  - model-licence
+  layer: Pathology / clinical
+  area: Oncology
+  terms: $200M data and model fees; shared multimodal FM
+  status: verified
+  sources:
+  - label: investors.tempus.com
+    url: https://investors.tempus.com/news-releases/news-release-details/tempus-signs-expanded-strategic-agreements-astrazeneca-and
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-cspc-2025
+  pharma: astrazeneca
+  partner: cspc
+  announced: 2025-06
+  deal_types:
+  - asset-licence
+  layer: Small molecule
+  area: Immunology, chronic disease
+  terms: $110M upfront; up to $5.3B
+  upfront:
+    millions: 110
+  headline:
+    millions: 5300
+  status: verified
+  sources:
+  - label: nasdaq.com
+    url: https://www.nasdaq.com/articles/astrazeneca-signs-nearly-53-bln-ai-enabled-research-deal-chinas-cspc-pharma
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-cspc-2026
+  pharma: astrazeneca
+  partner: cspc
+  announced: 2026-01
+  deal_types:
+  - asset-licence
+  layer: Peptide
+  area: Obesity / T2D
+  terms: Eight programmes; once-monthly obesity portfolio
+  status: verified
+  sources:
+  - label: nasdaq.com
+    url: https://www.nasdaq.com/articles/astrazeneca-signs-nearly-53-bln-ai-enabled-research-deal-chinas-cspc-pharma
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-algen-2025
+  pharma: astrazeneca
+  partner: algen
+  announced: 2025-10
+  deal_types:
+  - asset-licence
+  layer: Target ID
+  area: Immunology
+  terms: Undisclosed upfront; up to $555M
+  headline:
+    millions: 555
+  status: verified
+  sources:
+  - label: fiercebiotech.com
+    url: https://www.fiercebiotech.com/biotech/astrazeneca-algen-biotechnolgies-pen-555m-ai-pact-immunology-targets
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-sferical-2025
+  pharma: astrazeneca
+  partner: Sferical AI (JV)
+  announced: '2025'
+  deal_types:
+  - compute
+  - equity
+  layer: Platform / infra
+  area: Discovery broadly
+  terms: Co-owner; ~1,152 GB300 GPUs shared
+  status: verified
+  sources:
+  - label: gurufocus.com
+    url: https://www.gurufocus.com/news/2887788/astrazeneca-azn-partners-in-swedens-largest-ai-supercomputer-initiative-azn-stock-news
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-ukb-2025
+  pharma: astrazeneca
+  partner: ukb
+  announced: 2025-01
+  deal_types:
+  - consortium
+  layer: Target ID
+  area: Proteomics
+  terms: 14-member consortium; 9-month exclusivity
+  status: verified
+  sources:
+  - label: qmul.ac.uk
+    url: https://www.qmul.ac.uk/news/latest-news/2025/medicine-and-dentistry/fmd/uk-biobank-launches-the-worlds-largest-protein-study-to-unlock-new-medical-breakthroughs.html
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: astrazeneca-anthropic-2025
+  pharma: astrazeneca
+  partner: anthropic
+  announced: 2025-10
+  deal_types:
+  - enterprise-llm
+  layer: Platform / infra
+  area: Operations
+  terms: Claude for Life Sciences licence
+  status: unverified
+  sources:
+  - label: endpoints.news
+    url: https://endpoints.news/interview-with-anthropics-life-sciences-head-on-ai-in-bio-product/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: gsk-chai-2026
+  pharma: gsk
+  partner: chai
+  announced: 2026-10
+  deal_types:
+  - model-licence
+  layer: Antibody / biologic
+  area: Portfolio-wide
+  terms: After a wet-lab bake-off with binders for all targets; terms undisclosed
+  status: verified
+  sources:
+  - label: fiercebiotech.com
+    url: https://www.fiercebiotech.com/biotech/gsk-drinks-chai-discoverys-ai-models-after-wet-lab-validation
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: gsk-relation-2026
+  pharma: gsk
+  partner: relation
+  announced: 2026-07
+  deal_types:
+  - data-generation
+  layer: Target ID
+  area: Cell response prediction
+  terms: Up to $110M; funds perturbation data
+  headline:
+    millions: 110
+  status: verified
+  sources:
+  - label: bloomberg.com
+    url: https://www.bloomberg.com/news/articles/2026-07-30/gsk-strikes-ai-deal-with-uk-biotech-to-boost-early-pipeline
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: gsk-noetik-2026
+  pharma: gsk
+  partner: noetik
+  announced: 2026-01
+  deal_types:
+  - model-licence
+  layer: Target ID
+  area: Oncology (NSCLC, CRC)
+  terms: $50M upfront + near-term; annual licence fees; 5 yrs
+  upfront:
+    millions: 50
+  status: verified
+  sources:
+  - label: noetik.blog
+    url: https://www.noetik.blog/p/gsk-licenses-noetiks-octo-virtual-cell
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: gsk-ukb-2025
+  pharma: gsk
+  partner: ukb
+  announced: 2025-01
+  deal_types:
+  - consortium
+  layer: Target ID
+  area: Proteomics
+  terms: 14-member consortium
+  status: verified
+  sources:
+  - label: qmul.ac.uk
+    url: https://www.qmul.ac.uk/news/latest-news/2025/medicine-and-dentistry/fmd/uk-biobank-launches-the-worlds-largest-protein-study-to-unlock-new-medical-breakthroughs.html
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: gsk-tempus-2022
+  pharma: gsk
+  partner: tempus
+  announced: '2022'
+  deal_types:
+  - data-licence
+  layer: Pathology / clinical
+  area: Oncology
+  terms: $70M, 3 yrs + 2-yr option
+  status: verified
+  sources:
+  - label: fiercebiotech.com
+    url: https://www.fiercebiotech.com/biotech/gsk-decides-time-right-pay-tempus-70m-expand-access-patient-data-library
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: pfizer-chai-2026
+  pharma: pfizer
+  partner: chai
+  announced: 2026-06
+  deal_types:
+  - model-licence
+  layer: Antibody / biologic
+  area: Portfolio-wide
+  terms: Chai-3 access + bespoke model on Pfizer data
+  status: verified
+  sources:
+  - label: businesswire.com
+    url: https://www.businesswire.com/news/home/20260602498831/en/Chai-Discovery-Announces-License-Agreement-with-Pfizer-to-Accelerate-Drug-Discovery-with-AI
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: pfizer-ukb-2025
+  pharma: pfizer
+  partner: ukb
+  announced: 2025-01
+  deal_types:
+  - consortium
+  layer: Target ID
+  area: Proteomics
+  terms: 14-member consortium
+  status: verified
+  sources:
+  - label: qmul.ac.uk
+    url: https://www.qmul.ac.uk/news/latest-news/2025/medicine-and-dentistry/fmd/uk-biobank-launches-the-worlds-largest-protein-study-to-unlock-new-medical-breakthroughs.html
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: merck-protillion-2026
+  pharma: merck
+  partner: Protillion
+  announced: '2026'
+  deal_types:
+  - asset-licence
+  layer: Antibody / biologic
+  area: Undisclosed
+  terms: Undisclosed upfront; up to $510M
+  headline:
+    millions: 510
+  status: verified
+  sources:
+  - label: biospace.com
+    url: https://www.biospace.com/deals/merck-adds-to-biopharmas-ai-agenda-with-up-to-510m-protillion-pact
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: merck-google-2026
+  pharma: merck
+  partner: Google Cloud
+  announced: 2026-04
+  deal_types:
+  - compute
+  layer: Platform / infra
+  area: Enterprise-wide
+  terms: Up to $1B
+  headline:
+    millions: 1000
+  status: unverified
+  sources:
+  - label: intuitionlabs.ai
+    url: https://intuitionlabs.ai/articles/big-pharma-hyperscaler-ai-deals-tracker-2026
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: bms-chai-2026
+  pharma: bms
+  partner: chai
+  announced: 2026-08
+  deal_types:
+  - model-licence
+  layer: Antibody / biologic
+  area: Portfolio-wide
+  terms: Non-exclusive; terms undisclosed
+  status: unverified
+  sources:
+  - label: biobucks.co
+    url: https://www.biobucks.co/biotech-bdl-tracker-2026
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: bms-nvidia-2026
+  pharma: bms
+  partner: nvidia
+  announced: '2026'
+  deal_types:
+  - compute
+  layer: Platform / infra
+  area: Oncology
+  terms: Vera Rubin SuperPOD expansion, due Q1 2027
+  status: verified
+  sources:
+  - label: rdworldonline.com
+    url: https://www.rdworldonline.com/lilly-roche-and-bms-are-all-building-ai-supercomputers-heres-what-theyre-doing-differently/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: novartis-chai-2026
+  pharma: novartis
+  partner: chai
+  announced: 2026-07
+  deal_types:
+  - model-licence
+  layer: Antibody / biologic
+  area: Multiple targets
+  terms: Terms undisclosed
+  status: verified
+  sources:
+  - label: businesswire.com
+    url: https://www.businesswire.com/news/home/20260702507776/en/Chai-Discovery-Announces-Collaboration-with-Novartis-to-Advance-AI-Driven-Antibody-Discovery
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: novartis-isomorphic-2024
+  pharma: novartis
+  partner: isomorphic
+  announced: 2024-01
+  deal_types:
+  - asset-licence
+  layer: Small molecule
+  area: Undisclosed
+  terms: $37.5M upfront; up to $1.2B; six programmes (Jan 2024; exp. Feb 2025)
+  upfront:
+    millions: 37.5
+  headline:
+    millions: 1200
+  status: verified
+  sources:
+  - label: rdworldonline.com
+    url: https://www.rdworldonline.com/isomorphic-labs-president-says-all-drugs-will-be-ai-designed-as-first-trials-near-a-year-end-target/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: novartis-generate-2024
+  pharma: novartis
+  partner: generate
+  announced: '2024'
+  deal_types:
+  - asset-licence
+  layer: Antibody / biologic
+  area: Undisclosed
+  terms: ~$1B headline
+  headline:
+    millions: 1000
+  status: verified
+  sources:
+  - label: pharmaphorum.com
+    url: https://pharmaphorum.com/news/ai-firm-generate-signs-1bn-discovery-deal-novartis
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: novartis-cas-2026
+  pharma: novartis
+  partner: CAS
+  announced: 2026-09
+  deal_types:
+  - data-licence
+  layer: Platform / infra
+  area: Chemistry
+  terms: Reaction-data layer; terms undisclosed
+  status: verified
+  sources:
+  - label: cas.org
+    url: https://www.cas.org/press-releases/cas-announces-collaboration-with-novartis-to-advance-ai-ready-reaction-informatics
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: jnj-isomorphic-2026
+  pharma: jnj
+  partner: isomorphic
+  announced: 2026-01
+  deal_types:
+  - asset-licence
+  layer: Multi-modality
+  area: Multi-target
+  terms: Small mol, antibodies, peptides, glues; terms undisclosed
+  status: verified
+  sources:
+  - label: pharmaphorum.com
+    url: https://pharmaphorum.com/news/jj-bets-isomorphic-ai-powered-drug-hunt
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: abbvie-iambic-2026
+  pharma: abbvie
+  partner: Iambic
+  announced: '2026'
+  deal_types:
+  - asset-licence
+  layer: Small molecule
+  area: Immunology, neuro, oncology
+  terms: Upfront + milestones + royalties; undisclosed
+  status: unverified
+  sources:
+  - label: biobucks.co
+    url: https://www.biobucks.co/biotech-bdl-tracker-2026
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: abbvie-anthropic-2025
+  pharma: abbvie
+  partner: anthropic
+  announced: 2025-10
+  deal_types:
+  - enterprise-llm
+  layer: Platform / infra
+  area: Operations
+  terms: Claude for Life Sciences licence
+  status: verified
+  sources:
+  - label: endpoints.news
+    url: https://endpoints.news/interview-with-anthropics-life-sciences-head-on-ai-in-bio-product/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: novo-openai-2026
+  pharma: novo
+  partner: openai
+  announced: 2026-04
+  deal_types:
+  - enterprise-llm
+  layer: Platform / infra
+  area: Obesity / diabetes, enterprise
+  status: verified
+  sources:
+  - label: cnbc.com
+    url: https://www.cnbc.com/2026/04/14/novo-nordisk-openai-ai-drug-discovery-healthcare-nvo.html
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: novo-nvidia-2025
+  pharma: novo
+  partner: nvidia
+  announced: 2025-06
+  deal_types:
+  - compute
+  layer: Platform / infra
+  area: Discovery
+  terms: Gefion (DCAI-owned, 1,528 H100s) + BioNeMo
+  status: verified
+  sources:
+  - label: nvidianews.nvidia.com
+    url: https://nvidianews.nvidia.com/news/nvidia-partners-with-novo-nordisk-and-dcai-to-advance-drug-discovery
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: novo-anthropic-2025
+  pharma: novo
+  partner: anthropic
+  announced: 2025-10
+  deal_types:
+  - enterprise-llm
+  layer: Platform / infra
+  area: Clinical documentation
+  terms: Claude for Life Sciences licence
+  status: verified
+  sources:
+  - label: endpoints.news
+    url: https://endpoints.news/interview-with-anthropics-life-sciences-head-on-ai-in-bio-product/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: roche-nvidia-2026
+  pharma: roche
+  partner: nvidia
+  announced: 2026-03
+  deal_types:
+  - compute
+  layer: Platform / infra
+  area: Discovery, diagnostics, manufacturing
+  terms: 2,176 Blackwell added; >3,500 total
+  status: verified
+  sources:
+  - label: fiercebiotech.com
+    url: https://www.fiercebiotech.com/biotech/roche-inks-nvidia-deal-bolster-ai-factory-speed-drug-and-diagnostic-development
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: roche-recursion-2021
+  pharma: roche
+  partner: recursion
+  announced: '2021'
+  deal_types:
+  - data-generation
+  - asset-licence
+  layer: Small molecule
+  area: Neuro, oncology
+  terms: $150M upfront; up to $12B
+  upfront:
+    millions: 150
+  headline:
+    millions: 12000
+  status: verified
+  sources:
+  - label: intuitionlabs.ai
+    url: https://intuitionlabs.ai/articles/ai-discovered-drugs-clinical-trials-2026
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: sanofi-recursion-2026
+  pharma: sanofi
+  partner: recursion
+  announced: 2026-10
+  deal_types:
+  - asset-licence
+  layer: Small molecule
+  area: Undisclosed
+  terms: First candidate optioned; Phase 1 in 2027
+  status: verified
+  sources:
+  - label: sec.gov
+    url: https://www.sec.gov/Archives/edgar/data/0001601830/000160183026000128/rxrx-20261015.htm
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: sanofi-openai-2024
+  pharma: sanofi
+  partner: openai
+  announced: 2024-05
+  deal_types:
+  - enterprise-llm
+  layer: Platform / infra
+  area: Clinical development
+  terms: With Formation Bio; Muse recruitment tool
+  status: verified
+  sources:
+  - label: drugdiscoverytrends.com
+    url: https://www.drugdiscoverytrends.com/sanofi-openai-partnership-accelerates-ai-drug-discover/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: sanofi-anthropic-2025
+  pharma: sanofi
+  partner: anthropic
+  announced: 2025-10
+  deal_types:
+  - enterprise-llm
+  layer: Platform / infra
+  area: Enterprise-wide
+  terms: Claude for Life Sciences licence
+  status: verified
+  sources:
+  - label: endpoints.news
+    url: https://endpoints.news/interview-with-anthropics-life-sciences-head-on-ai-in-bio-product/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: sanofi-earendil-2026
+  pharma: sanofi
+  partner: Earendil Labs
+  announced: 2026-01
+  deal_types:
+  - asset-licence
+  layer: Antibody / biologic
+  area: Autoimmune (bispecifics)
+  terms: Heavily back-ended; upfront unverified
+  status: unverified
+  sources:
+  - label: biobucks.co
+    url: https://www.biobucks.co/biotech-bdl-tracker-2026
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: amgen-openai-2026
+  pharma: amgen
+  partner: openai
+  announced: 2026-04
+  deal_types:
+  - model-licence
+  layer: Platform / infra
+  area: Research
+  terms: GPT-Rosalind launch partner
+  status: verified
+  sources:
+  - label: openai.com
+    url: https://openai.com/index/introducing-gpt-rosalind
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false

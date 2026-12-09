@@ -1,0 +1,21 @@
+id: ukb
+name: UK Biobank PPP
+short: UK Biobank PPP
+group: research
+segment: consortia-and-institutes
+thesis: 'Shared proteomics on 600k samples: a natural experiment, since all 14 members get
+  the same data.'
+compute: —
+data: Up to 5,400 proteins × 600k samples; 9-month member exclusivity, then wider release
+  from 2026 to 2027.
+modalities:
+- Proteomics
+areas:
+- All
+points:
+- 'Members: AZ, GSK, Amgen, BMS, Calico, Roche, Isomorphic, J&J, MSD, Novo, Pfizer, Regeneron,
+  Takeda, Alden. Lilly is not listed.'
+progress: First wave of 300k samples underway.
+sources:
+- label: Launch
+  url: https://www.qmul.ac.uk/news/latest-news/2025/medicine-and-dentistry/fmd/uk-biobank-launches-the-worlds-largest-protein-study-to-unlock-new-medical-breakthroughs.html

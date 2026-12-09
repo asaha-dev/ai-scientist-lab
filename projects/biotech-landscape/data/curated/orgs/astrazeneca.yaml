@@ -1,0 +1,72 @@
+id: astrazeneca
+name: AstraZeneca
+short: AstraZeneca
+group: pharma
+segment: data-partnerers
+affiliations:
+- AstraZeneca
+thesis: Patient multimodal data, with pathology and genomics linked to trials, is where AI
+  pays off first.
+compute: 'Shared: one of five owners of Sferical AI in Sweden (Ericsson, Saab, SEB, Wallenberg),
+  two GB300 SuperPODs with about 1,152 GPUs. AWS SageMaker for genomics FMs (HyenaDNA fine-tunes).
+  No large owned cluster.'
+data: About 500k genomes from its own trials inside a 2M-genome programme (Centre for Genomics
+  Research; no current count public). Tempus + Pathos oncology multimodal FM ($200M). UK Biobank
+  proteomics (UKB-PPP) member. Oncology trial imaging and pathology.
+modalities:
+- Pathology biomarkers
+- Small molecule
+- Peptide
+- CRISPR-defined targets
+- ADCs (oncology)
+areas:
+- Oncology
+- MASH / cardiomyopathy
+- Obesity / T2D
+- Immunology
+points:
+- 'Modella AI acquisition (Jan 2026): pathology FMs and agents; AZ calls it the first big-pharma
+  acquisition of an AI company.'
+- Jorge Reis-Filho is Chief AI Officer for science; Jim Weatherall leads data science & AI.
+- 'Publications: MapDiff (Nat Mach Intell), Edge Set Attention (Nat Commun), and a Cancer
+  Discovery perspective on AI in oncology R&D.'
+- Internal multi-agent Development Assistant for querying clinical trial data.
+progress: No disclosed AI-originated clinical asset. The value shows up first in biomarker
+  and patient-selection work.
+focus:
+  target-id:
+    level: 2
+    why: CGR genomes, insitro, Algen, UKB-PPP
+  molecule-design:
+    level: 2
+    why: CSPC peptides and small molecules; MapDiff, Edge Set Attention
+  preclinical:
+    level: 1
+    why: Property prediction (ESA)
+  clinical-dev:
+    level: 3
+    why: Modella pathology FMs, Tempus/Pathos oncology FM, biomarkers and trial patient selection,
+      Development Assistant agent
+  regulatory-ops:
+    level: 1
+    why: Claude for Life Sciences [unverified]
+  manufacturing:
+    level: 0
+    why: Nothing found
+sources:
+- label: Modella
+  url: https://www.businesswire.com/news/home/20260113561240/en/Modella-AI-Announces-Acquisition-by-AstraZeneca-to-Advance-AI-Driven-Oncology-RD-at-Global-Scale
+- label: insitro
+  url: https://www.contractpharma.com/breaking-news/astrazeneca-insitro-sign-ai-drug-discovery-deal/
+- label: Tempus/Pathos
+  url: https://investors.tempus.com/news-releases/news-release-details/tempus-signs-expanded-strategic-agreements-astrazeneca-and
+- label: CSPC
+  url: https://www.nasdaq.com/articles/astrazeneca-signs-nearly-53-bln-ai-enabled-research-deal-chinas-cspc-pharma
+- label: Algen
+  url: https://www.fiercebiotech.com/biotech/astrazeneca-algen-biotechnolgies-pen-555m-ai-pact-immunology-targets
+- label: Sferical
+  url: https://www.gurufocus.com/news/2887788/astrazeneca-azn-partners-in-swedens-largest-ai-supercomputer-initiative-azn-stock-news
+- label: CGR genomes
+  url: https://www.astrazeneca.com/what-science-can-do/topics/disease-understanding/exploring-the-genome-to-find-novel-targets-for-chronic-diseases.html
+- label: MapDiff/ESA
+  url: https://www.astrazeneca.com/what-science-can-do/topics/data-science-ai/mapdiff-edge-set-attention-ai-protein-design-breakthroughs.html

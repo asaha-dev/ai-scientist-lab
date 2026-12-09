@@ -1,0 +1,132 @@
+- id: 2025-draft-guidance-ai-to-support
+  announced: 2025-01
+  regulators:
+  - fda
+  title: 'Draft guidance: AI to support regulatory decision-making'
+  summary: A 7-step, risk-based credibility framework tied to each model's context of use.
+    Covers AI that produces evidence on safety, effectiveness or quality. Explicitly excludes
+    early discovery and internal operational efficiency.
+  status: verified
+  sources:
+  - label: intuitionlabs.ai
+    url: https://intuitionlabs.ai/articles/fda-ai-drug-development-guidance
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: 2025-roadmap-to-reduce-animal-testing
+  announced: 2025-04
+  regulators:
+  - fda
+  title: Roadmap to reduce animal testing
+  summary: 'Starts with monoclonal antibodies: new approach methodologies (NAMs) including
+    computational and AI toxicity models, organoids and human-relevant assays. Aim: animal
+    studies become the exception within 3–5 years.'
+  status: verified
+  sources:
+  - label: morganlewis.com
+    url: https://www.morganlewis.com/blogs/asprescribed/2025/04/fdas-recent-release-of-a-roadmap-to-reduce-animal-testing
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: 2025-elsa-agency-wide-llm
+  announced: 2025-06
+  regulators:
+  - fda
+  title: 'Elsa: agency-wide LLM'
+  summary: Launched 2 June, ahead of schedule. FDA says it is not trained on industry submissions.
+    Commissioner Makary claims review tasks drop from days to minutes, and critics report
+    fabricated citations.
+  status: verified
+  sources:
+  - label: pharmavoice.com
+    url: https://www.pharmavoice.com/news/fda-elsa-ai-makary-pharma-drug/749840/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: 2025-agentic-ai-for-all-fda
+  announced: 2025-12
+  regulators:
+  - fda
+  title: Agentic AI for all FDA staff
+  summary: Optional agentic tools for pre-market review, post-market surveillance, inspections
+    and meeting management; Agentic AI Challenge for staff.
+  status: verified
+  sources:
+  - label: fiercebiotech.com
+    url: https://www.fiercebiotech.com/ai-and-machine-learning/fda-adopts-agentic-ai-latest-push-infuse-agency-artificial-intelligence
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: 2025-draft-guidance-streamlined-nonclinical-safety
+  announced: 2025-12
+  regulators:
+  - fda
+  title: 'Draft guidance: streamlined nonclinical safety for mAbs'
+  summary: Six-month primate tox studies could be reduced or dropped using computational models
+    and human-relevant systems in a weight-of-evidence package.
+  status: verified
+  sources:
+  - label: xtalks.com
+    url: https://xtalks.com/fda-animal-testing-phase-out-targets-monoclonal-antibodies-4191/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: 2026-fdaema-10-guiding-principles-of
+  announced: 2026-01
+  regulators:
+  - fda
+  - ema
+  title: 'FDA–EMA: 10 guiding principles of good AI practice'
+  summary: Joint and voluntary. Risk-based, human-centric; clear context of use, data governance
+    traceable to GxP, lifecycle management, and performance judged on the whole system including
+    the humans using it.
+  status: verified
+  sources:
+  - label: raps.org
+    url: https://www.raps.org/resource/ema-fda-issue-joint-ai-guiding-principles-for-drug.html
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: 2026-cder-guidance-agenda-adds-ai
+  announced: 2026-02
+  regulators:
+  - fda
+  title: CDER guidance agenda adds AI in manufacturing
+  summary: Planned guidance on software assurance for AI systems in manufacturing and clinical
+    investigations, and AI/ML quality in CMC.
+  status: verified
+  sources:
+  - label: raps.org
+    url: https://www.raps.org/resource/cder-plans-new-guidance-on-ai-electronic-safety-report-submissions-and-more.html
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: 2026-ich-m15-model-informed-drug
+  announced: 2026-06
+  regulators:
+  - fda
+  - ich
+  title: ICH M15 (model-informed drug development) final
+  summary: Final guidance on how modelling and simulation evidence is planned, assessed and
+    documented. Related to AI, but not the credibility guidance.
+  status: verified
+  sources:
+  - label: sakaradigital.com
+    url: https://sakaradigital.com/blog/fda-ai-credibility-guidance-still-draft-what-to-do/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false
+- id: 2026-credibility-guidance-still-in-draft
+  announced: 2026-09
+  regulators:
+  - fda
+  title: Credibility guidance still in draft
+  summary: Industry expected a final version in the first half of 2026. Reviewers already
+    apply it informally, so sponsors are advised to comply now.
+  status: verified
+  sources:
+  - label: sakaradigital.com
+    url: https://sakaradigital.com/blog/fda-ai-credibility-guidance-still-draft-what-to-do/
+  last_checked: 2026-11-09
+  extracted_by: page-import@1
+  reviewed: false

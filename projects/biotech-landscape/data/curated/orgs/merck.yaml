@@ -1,0 +1,47 @@
+id: merck
+name: Merck & Co (MSD)
+short: Merck & Co
+group: pharma
+segment: renters
+affiliations:
+- Merck & Co
+- Merck Sharp
+- MSD
+thesis: 'Hyperscaler-led: buy enterprise AI from Google and AWS, and design biologics through
+  vendors.'
+compute: Google Cloud collaboration of up to $1B (Gemini Enterprise across R&D, manufacturing
+  and commercial) [unverified]. AWS migration since 2021.
+data: UKB-PPP member. Mayo Clinic multimodal clinical data collaboration (Mar 2026).
+modalities:
+- Antibody / biologic
+areas:
+- Oncology
+- Vaccines
+- Cardiometabolic
+points:
+- 'Protillion: undisclosed upfront, up to $510M, for AI biologics design.'
+progress: No disclosed AI-originated clinical asset.
+focus:
+  target-id:
+    level: 1
+    why: UKB-PPP
+  molecule-design:
+    level: 2
+    why: Protillion biologics design
+  preclinical:
+    level: 0
+    why: Nothing found
+  clinical-dev:
+    level: 2
+    why: Mayo Clinic multimodal clinical data
+  regulatory-ops:
+    level: 2
+    why: Gemini Enterprise across functions
+  manufacturing:
+    level: 2
+    why: Google deal covers manufacturing
+sources:
+- label: Protillion
+  url: https://www.biospace.com/deals/merck-adds-to-biopharmas-ai-agenda-with-up-to-510m-protillion-pact
+- label: Tracker
+  url: https://intuitionlabs.ai/articles/big-pharma-hyperscaler-ai-deals-tracker-2026

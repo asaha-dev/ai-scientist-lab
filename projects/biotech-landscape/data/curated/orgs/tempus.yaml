@@ -1,0 +1,35 @@
+id: tempus
+name: Tempus
+short: Tempus
+group: biotech
+segment: clinical-and-pathology
+thesis: A de-identified oncology data library licensed to many pharmas.
+compute: Not disclosed.
+data: Clinical plus molecular oncology data from a large share of US oncologists.
+modalities:
+- Pathology / clinical
+areas:
+- Oncology
+points:
+- 'AZ + Pathos: $200M for a multimodal oncology FM (Apr 2025).'
+- 'GSK: $70M (2022).'
+progress: Data business; the model is in development.
+focus:
+  target-id:
+    level: 1
+  molecule-design:
+    level: 0
+  preclinical:
+    level: 0
+  clinical-dev:
+    level: 3
+    why: Real-world oncology data, trial matching
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: AZ/Pathos
+  url: https://investors.tempus.com/news-releases/news-release-details/tempus-signs-expanded-strategic-agreements-astrazeneca-and
+- label: GSK
+  url: https://www.fiercebiotech.com/biotech/gsk-decides-time-right-pay-tempus-70m-expand-access-patient-data-library

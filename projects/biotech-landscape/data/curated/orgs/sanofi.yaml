@@ -1,0 +1,49 @@
+id: sanofi
+name: Sanofi
+short: Sanofi
+group: pharma
+segment: llm-forward
+affiliations:
+- Sanofi
+thesis: Earliest to put LLMs in front of the whole company, with discovery through Recursion
+  and Earendil.
+compute: Not disclosed (AWS Digital Accelerator).
+data: Proprietary clinical data shared with OpenAI and Formation Bio.
+modalities:
+- Small molecule
+- Bispecific antibody
+areas:
+- Immunology / autoimmune
+- MS (Muse)
+points:
+- 'OpenAI + Formation Bio (2024): Muse for trial recruitment.'
+- Company-wide Claude use reported.
+- 'Recursion: first development candidate optioned Oct 2026, Phase 1 in 2027.'
+- 'Earendil: autoimmune bispecifics (Jan 2026).'
+progress: First Recursion-derived candidate heading to Phase 1 in 2027.
+focus:
+  target-id:
+    level: 1
+    why: Recursion
+  molecule-design:
+    level: 2
+    why: Recursion candidate, Earendil bispecifics
+  preclinical:
+    level: 0
+    why: Nothing found
+  clinical-dev:
+    level: 2
+    why: Muse for trial recruitment (OpenAI + Formation)
+  regulatory-ops:
+    level: 3
+    why: LLMs used daily by most staff
+  manufacturing:
+    level: 1
+    why: AWS digital accelerator
+sources:
+- label: OpenAI
+  url: https://www.drugdiscoverytrends.com/sanofi-openai-partnership-accelerates-ai-drug-discover/
+- label: Recursion 8-K
+  url: https://www.sec.gov/Archives/edgar/data/0001601830/000160183026000128/rxrx-20261015.htm
+- label: Claude
+  url: https://endpoints.news/interview-with-anthropics-life-sciences-head-on-ai-in-bio-product/

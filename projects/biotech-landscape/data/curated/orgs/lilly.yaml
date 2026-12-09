@@ -1,0 +1,64 @@
+id: lilly
+name: Eli Lilly
+short: Lilly
+group: pharma
+segment: builders
+affiliations:
+- Eli Lilly
+- Lilly Research
+thesis: Own the compute, and turn decades of preclinical data into a platform others pay into
+  with their own data.
+compute: 'Owns LillyPod: 1,016 Blackwell Ultra (B300) GPUs, on-prem in Indianapolis, live
+  Feb 2026, about 9 EF of AI compute. NVIDIA co-innovation lab in the Bay Area: up to $1B
+  over 5 years, Vera Rubin next.'
+data: Drug-disposition, safety and preclinical data on hundreds of thousands of molecules
+  (over $1B to generate). Incretin/obesity clinical data. Antibody developability. TuneLab
+  partners contribute data back through federated learning (NVIDIA FLARE).
+modalities:
+- Small molecule
+- Antibody / biologic
+- Miniprotein
+- Peptide (incretins)
+areas:
+- Cardiometabolic / obesity
+- Immunology
+- Neuroscience
+points:
+- 'TuneLab: 16 models (ADMET, developability; in vivo to come), distributed via Benchling,
+  Schrödinger, Revvity, CDD Vault, GenScript and Axcelead.'
+- LillyPod also runs open-weight LLMs company-wide; Lilly says it was the first pharma with
+  Nemotron 3 Ultra on-prem.
+- A 2026 report counts 16 AI partnerships since 2025 [unverified].
+progress: No disclosed AI-originated clinical asset. Insilico's licensed assets are preclinical.
+  The Isomorphic deal (2024) has no disclosed candidate.
+focus:
+  target-id:
+    level: 1
+    why: Genomics FMs trained on LillyPod
+  molecule-design:
+    level: 3
+    why: Chai custom model, Insilico, Superluminal, Isomorphic; diffusion and GNN models on
+      LillyPod
+  preclinical:
+    level: 3
+    why: TuneLab is built on ADMET and safety data; in vivo models planned
+  clinical-dev:
+    level: 1
+    why: Lilly's own plans name clinical development; publications here are mostly trial statistics
+  regulatory-ops:
+    level: 1
+    why: Open-weight LLMs company-wide on LillyPod
+  manufacturing:
+    level: 2
+    why: NVIDIA digital twins and robotics in the lab plan
+sources:
+- label: LillyPod
+  url: https://investor.lilly.com/news-releases/news-release-details/lilly-partners-nvidia-build-industrys-most-powerful-ai
+- label: NVIDIA lab
+  url: https://nvidianews.nvidia.com/news/nvidia-and-lilly-announce-co-innovation-lab-to-reinvent-drug-discovery-in-the-age-of-ai
+- label: TuneLab
+  url: https://www.drugdiscoverytrends.com/lilly-launches-tunelab-sharing-ai-drug-discovery-models-with-biotechs/
+- label: TuneLab data
+  url: https://www.biopharmatrend.com/post/1363-lilly-offers-biotechs-access-to-ai-models-trained-on-1b-in-proprietary-drug-discovery-data
+- label: Supercomputer comparison
+  url: https://www.rdworldonline.com/lilly-roche-and-bms-are-all-building-ai-supercomputers-heres-what-theyre-doing-differently/

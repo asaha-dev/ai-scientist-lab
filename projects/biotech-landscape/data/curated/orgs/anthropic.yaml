@@ -1,0 +1,22 @@
+id: anthropic
+name: Anthropic
+short: Anthropic
+group: research
+segment: frontier-labs
+thesis: Claude for Life Sciences and Healthcare as enterprise tools, plus a small bio team
+  acquisition.
+compute: —
+data: —
+modalities:
+- LLM / agents
+areas:
+- Cross-area
+points:
+- 'Claude for Life Sciences (Oct 2025): Sanofi, Novo Nordisk, AbbVie and Genmab named.'
+- Coefficient Bio acquisition, ~$400M in stock (Apr 2026).
+progress: Enterprise licences; no R&D co-development deals found.
+sources:
+- label: Launch
+  url: https://endpoints.news/interview-with-anthropics-life-sciences-head-on-ai-in-bio-product/
+- label: Coefficient
+  url: https://pharmaphorum.com/news/ai-giant-anthropic-buys-coefficient-bio-400m

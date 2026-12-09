@@ -1,0 +1,46 @@
+id: insilico
+name: Insilico Medicine
+short: Insilico
+group: biotech
+segment: generative-chemistry-with-assets
+affiliations:
+- Insilico Medicine
+thesis: End-to-end generative target and molecule discovery (Pharma.AI) with its own clinical
+  pipeline.
+compute: Not disclosed.
+data: Proprietary multi-omics and chemistry.
+modalities:
+- Small molecule
+areas:
+- Fibrosis
+- Oncology
+points:
+- 'Lilly: $115M upfront, up to $2.75B (Mar 2026).'
+- 'Rentosertib (TNIK, IPF): Phase 2a in Nature Medicine; Phase 3 began around Sept 2026.'
+- ISM6331 (pan-TEAD) is in Phase 1.
+progress: The most advanced generatively designed drug (Phase 3), though with liver-related
+  discontinuations in Phase 2a.
+focus:
+  target-id:
+    level: 2
+    why: PandaOmics target discovery
+  molecule-design:
+    level: 3
+    why: Chemistry42 generative design
+  preclinical:
+    level: 2
+    why: Own preclinical pipeline
+  clinical-dev:
+    level: 2
+    why: Rentosertib in Phase 3
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: Lilly deal
+  url: https://www.cnbc.com/2026/03/29/eli-lilly-reaches-deal-to-bring-ai-developed-drugs-to-global-market.html
+- label: Rentosertib
+  url: https://insilico.com/news/tnrecuxsc1-insilico-announces-nature-medicine-publi
+- label: AI trials
+  url: https://intuitionlabs.ai/articles/ai-discovered-drugs-clinical-trials-2026

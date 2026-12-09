@@ -1,0 +1,44 @@
+id: isomorphic
+name: Isomorphic Labs
+short: Isomorphic
+group: biotech
+segment: design-models
+affiliations:
+- Isomorphic Labs
+thesis: AlphaFold-lineage structure and design, with its own pipeline and pharma partnerships.
+compute: Google DeepMind lineage; not separately disclosed.
+data: UKB-PPP member.
+modalities:
+- Small molecule
+- Multi-modality (J&J)
+areas:
+- Oncology
+- Immunology
+points:
+- 'Partners: Lilly ($45M upfront, up to $1.7B), Novartis ($37.5M upfront, up to $1.2B, six
+  programmes), J&J (Jan 2026).'
+- $2.1B raised (May 2026); reportedly in talks for about $5B at about $50B.
+progress: No molecule in humans yet; the first-in-human target is end of 2026.
+focus:
+  target-id:
+    level: 1
+    why: Target structure work
+  molecule-design:
+    level: 3
+    why: Small-molecule and multi-modality design
+  preclinical:
+    level: 1
+  clinical-dev:
+    level: 0
+    why: First-in-human targeted for end 2026
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: Status
+  url: https://www.rdworldonline.com/isomorphic-labs-president-says-all-drugs-will-be-ai-designed-as-first-trials-near-a-year-end-target/
+- label: Funding
+  url: https://www.isomorphiclabs.com/press/isomorphic-labs-funding
+- label: J&J
+  url: https://pharmaphorum.com/news/jj-bets-isomorphic-ai-powered-drug-hunt

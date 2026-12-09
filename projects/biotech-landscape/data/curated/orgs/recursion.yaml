@@ -1,0 +1,41 @@
+id: recursion
+name: Recursion
+short: Recursion
+group: biotech
+segment: virtual-cell-causal
+affiliations:
+- Recursion Pharmaceuticals
+- Recursion
+thesis: Phenomics at scale (merged with Exscientia), with a pruned internal pipeline.
+compute: BioHive supercomputer (NVIDIA) [memory].
+data: Phenomic images at very large scale; Exscientia chemistry.
+modalities:
+- Small molecule
+areas:
+- Oncology
+- Rare disease
+points:
+- Roche ($150M upfront, up to $12B) and Sanofi (candidate optioned Oct 2026).
+- Dropped REC-994, REC-2282 and REC-3964 in May 2025.
+progress: Several Phase 1/2 assets (REC-4881, REC-617, REC-1245, REC-3565, REC-4539).
+focus:
+  target-id:
+    level: 3
+    why: Phenomics maps
+  molecule-design:
+    level: 2
+    why: Exscientia chemistry
+  preclinical:
+    level: 1
+  clinical-dev:
+    level: 2
+    why: Several Phase 1/2 assets
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: Sanofi option
+  url: https://www.sec.gov/Archives/edgar/data/0001601830/000160183026000128/rxrx-20261015.htm
+- label: AI trials
+  url: https://intuitionlabs.ai/articles/ai-discovered-drugs-clinical-trials-2026

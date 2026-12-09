@@ -1,0 +1,32 @@
+id: algen
+name: Algen Biotechnologies
+short: Algen
+group: biotech
+segment: virtual-cell-causal
+thesis: CRISPR functional genomics combined with AI for target discovery.
+compute: Not disclosed.
+data: CRISPR perturbation screens.
+modalities:
+- Target ID
+areas:
+- Immunology
+points:
+- 'AZ: undisclosed upfront, up to $555M (Oct 2025).'
+progress: Preclinical.
+focus:
+  target-id:
+    level: 3
+    why: CRISPR + AI target discovery
+  molecule-design:
+    level: 0
+  preclinical:
+    level: 0
+  clinical-dev:
+    level: 0
+  regulatory-ops:
+    level: 0
+  manufacturing:
+    level: 0
+sources:
+- label: AZ
+  url: https://www.fiercebiotech.com/biotech/astrazeneca-algen-biotechnolgies-pen-555m-ai-pact-immunology-targets

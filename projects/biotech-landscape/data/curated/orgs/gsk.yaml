@@ -1,0 +1,66 @@
+id: gsk
+name: GSK
+short: GSK
+group: pharma
+segment: data-partnerers
+affiliations:
+- GlaxoSmithKline
+- GSK
+thesis: 'Causal biology: human genetics, then perturbation data, then virtual cells, aimed
+  at Phase II attrition.'
+compute: Nothing new disclosed for 2024–26. Historically a founding user of NVIDIA Cambridge-1
+  (A100, 2021) with its own DGX A100s. This is the largest gap in the GSK picture.
+data: Genetics-led target portfolio (GSK says it has more than doubled early targets; 70%+
+  more genetically supported). In-house imaging and phenomics (Neural Phenotypic Fingerprint,
+  Image2Omics, Phenobind; omics generation cut at least threefold). Data platform Onyx. Tempus
+  ($70M, 2022), 23andMe (2018–23), UKB-PPP. Relation perturbation data, Noetik spatial tumour
+  models.
+modalities:
+- Target ID
+- Antibody / binder (via Chai)
+- Vaccines
+areas:
+- Oncology (NSCLC, CRC)
+- Respiratory
+- Immunology
+- Infectious disease
+points:
+- 'CSO Tony Wood at JPM 2026: AI as a near-term efficiency lever against Phase II attrition,
+  with a multimodal chain from genetics through phenotype to clinic, tied to offsetting the
+  2031 patent expiries.'
+- 'Chai: GSK ran a wet-lab bake-off before signing and found binders for every target it tested.'
+- AI/ML is led by Kim Branson; his current title is inconsistent across sources.
+progress: No disclosed AI-originated clinical asset. Its deals are smaller and weighted towards
+  data generation.
+focus:
+  target-id:
+    level: 3
+    why: Genetics-first portfolio; Relation perturbation data; Noetik virtual cells; imaging/phenomics
+  molecule-design:
+    level: 1
+    why: Chai binders
+  preclinical:
+    level: 1
+    why: Imaging models cutting omics generation
+  clinical-dev:
+    level: 2
+    why: Explicit aim to cut Phase II attrition; Tempus; polygenic risk scores for trial design
+  regulatory-ops:
+    level: 0
+    why: Nothing found
+  manufacturing:
+    level: 0
+    why: Nothing found
+sources:
+- label: JPM26
+  url: https://www.pharmaceutical-technology.com/news/jpm26-gsk-banks-on-recent-ai-deals-to-offset-patent-expiries/
+- label: Chai
+  url: https://www.fiercebiotech.com/biotech/gsk-drinks-chai-discoverys-ai-models-after-wet-lab-validation
+- label: Relation
+  url: https://www.bloomberg.com/news/articles/2026-07-30/gsk-strikes-ai-deal-with-uk-biotech-to-boost-early-pipeline
+- label: Noetik
+  url: https://www.noetik.blog/p/gsk-licenses-noetiks-octo-virtual-cell
+- label: Tempus 2022
+  url: https://www.fiercebiotech.com/biotech/gsk-decides-time-right-pay-tempus-70m-expand-access-patient-data-library
+- label: Cambridge-1
+  url: https://nvidianews.nvidia.com/news/nvidia-launches-uks-most-powerful-supercomputer-for-research-in-ai-and-healthcare

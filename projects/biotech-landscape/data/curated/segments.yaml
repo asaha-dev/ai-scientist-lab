@@ -1,0 +1,70 @@
+- id: builders
+  group: pharma
+  name: Builders
+  blurb: Own compute; build in-house models
+- id: data-partnerers
+  group: pharma
+  name: Data partnerers
+  blurb: Buy data and models; acquire selectively
+- id: renters
+  group: pharma
+  name: Renters
+  blurb: License design models; cloud compute
+- id: llm-forward
+  group: pharma
+  name: LLM-forward
+  blurb: Frontier LLMs across the enterprise
+- id: design-models
+  group: biotech
+  name: Design models
+  blurb: Structure → binder or molecule
+  also:
+  - Boltz
+  - Latent Labs
+  - EvolutionaryScale
+  - Xaira
+  - Protillion
+  - Iambic
+  - Earendil
+- id: virtual-cell-causal
+  group: biotech
+  name: Virtual cell / causal
+  blurb: Perturbation, phenomics, spatial
+- id: generative-chemistry-with-assets
+  group: biotech
+  name: Generative chemistry with assets
+  blurb: Their own molecules attached
+  also:
+  - Superluminal
+- id: clinical-and-pathology
+  group: biotech
+  name: Clinical & pathology
+  blurb: Patient multimodal data
+  also:
+  - Pathos
+- id: interpretability
+  group: biotech
+  name: Interpretability
+  blurb: What did the model learn?
+- id: frontier-labs
+  group: research
+  name: Frontier labs
+  blurb: Enterprise licences, reasoning models
+  also:
+  - Google DeepMind
+- id: compute-and-model-layer
+  group: research
+  name: Compute & model layer
+  blurb: GPUs, BioNeMo, federated learning
+  also:
+  - Sferical AI
+  - DCAI / Gefion
+- id: consortia-and-institutes
+  group: research
+  name: Consortia & institutes
+  blurb: Shared data, open models
+  also:
+  - Arc Institute (Evo 2)
+  - Mayo Clinic
+  - Prima Mente
+  - Broad Institute

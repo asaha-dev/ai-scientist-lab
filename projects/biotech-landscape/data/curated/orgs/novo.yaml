@@ -1,0 +1,47 @@
+id: novo
+name: Novo Nordisk
+short: Novo Nordisk
+group: pharma
+segment: llm-forward
+affiliations:
+- Novo Nordisk
+thesis: The most frontier-LLM-forward big pharma, using sovereign compute it does not own.
+compute: Uses Gefion (1,528 H100s), owned by DCAI and part-funded by the Novo Nordisk Foundation.
+data: Obesity/diabetes clinical data; UKB-PPP member.
+modalities:
+- Peptide (GLP-1)
+- Small molecule
+areas:
+- Obesity / diabetes
+- Cardiovascular
+points:
+- OpenAI strategic partnership (Apr 2026) across R&D, manufacturing and commercial; full integration
+  targeted by end of 2026.
+- Claude cut clinical study documentation from 10+ weeks to 10 minutes (Anthropic's claim).
+progress: Gains are operational so far.
+focus:
+  target-id:
+    level: 1
+    why: UKB-PPP
+  molecule-design:
+    level: 2
+    why: BioNeMo on Gefion
+  preclinical:
+    level: 0
+    why: Nothing found
+  clinical-dev:
+    level: 2
+    why: OpenAI pilots in R&D
+  regulatory-ops:
+    level: 3
+    why: Claude clinical documentation; OpenAI enterprise
+  manufacturing:
+    level: 2
+    why: OpenAI scope includes manufacturing and supply chain
+sources:
+- label: OpenAI
+  url: https://www.cnbc.com/2026/04/14/novo-nordisk-openai-ai-drug-discovery-healthcare-nvo.html
+- label: NVIDIA/Gefion
+  url: https://nvidianews.nvidia.com/news/nvidia-partners-with-novo-nordisk-and-dcai-to-advance-drug-discovery
+- label: Claude
+  url: https://endpoints.news/interview-with-anthropics-life-sciences-head-on-ai-in-bio-product/
