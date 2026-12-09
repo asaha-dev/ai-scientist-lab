@@ -30,3 +30,6 @@ Thumbs.db
 *.tfstate.*
 *.tfvars
 !*.example.tfvars
+
+# Generated experiment outputs.
+experiments/causal-treatment-effects/data/
