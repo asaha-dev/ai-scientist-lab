@@ -31,7 +31,7 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 
 ## Unresolved
 
-- biotech-landscape's curated company YAML and its test stay uncommitted until their content review is approved (locally excluded from staging). Before any page is published, records with `status: memory` must be re-verified or left out.
+- biotech-landscape's curated data was reviewed and committed. Ten records not yet backed by a source (one deal, one compute cluster, six clinical assets, two regulatory events) are held back locally until each is sourced; `assets.yaml` is empty until then. Six single-source deals and three profile points remain marked unverified.
 - biotech-landscape's CLI is a placeholder. When built, it should open `PaperStore` at `LocalStorage().path("databases/biotech-landscape.db")`.
 - The clinical-knowledge-graph explorer loads Cytoscape from a CDN, so it needs network access.
 
@@ -42,7 +42,7 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 | `uv sync --all-packages --locked` | ok |
 | `LocalStorage().initialize()` | ok |
 | root `pytest tests` | 14 passed |
-| `pytest projects/biotech-landscape/tests` | 192 passed without the uncommitted curated-data test (193 with it) |
+| `pytest projects/biotech-landscape/tests` | 193 passed, including the committed curated-data check |
 | `ruff check packages tests projects/biotech-landscape` | clean |
 | `experiments/bio-rl`: `uv sync --locked`, pytest, ruff, mypy | 5 passed, clean, clean |
 | `projects/research-radar`: `uv sync --locked`, pytest, ruff | 4 passed, clean |
