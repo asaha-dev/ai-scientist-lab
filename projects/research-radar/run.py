@@ -13,9 +13,10 @@ from pathlib import Path
 
 import yaml
 
-from fetchers import arxiv, github, rss, pubmed, semantic_scholar
+from fetchers import arxiv, github, pubmed, rss, semantic_scholar
 from fetchers.base import Item
-from pipeline import dedup, filter as pfilter
+from pipeline import dedup
+from pipeline import filter as pfilter
 
 CONFIG_PATH = Path(__file__).parent / "config.yaml"
 CANDIDATES_PATH = Path(__file__).parent / "store" / "candidates.json"
@@ -99,7 +100,7 @@ def main():
     dedup.save_seen(seen)
 
     print(f"  wrote {len(candidates)} candidates to store/candidates.json")
-    print(f"[done]")
+    print("[done]")
 
 
 if __name__ == "__main__":

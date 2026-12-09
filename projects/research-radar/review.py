@@ -153,7 +153,7 @@ def main():
     tabs = st.tabs(tab_labels)
     changed = False
 
-    for tab, (axis_id, _) in zip(tabs, AXES):
+    for tab, (axis_id, _) in zip(tabs, AXES, strict=True):
         with tab:
             axis_items = [i for i in filtered if i["axis"] == axis_id]
             if render_items(axis_items, all_items, show_reviewed):

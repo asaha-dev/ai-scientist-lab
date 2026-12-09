@@ -1,5 +1,7 @@
 import hashlib
+
 import feedparser
+
 from .base import Item
 
 ARXIV_FEED = "https://export.arxiv.org/api/query"

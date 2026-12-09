@@ -1,11 +1,18 @@
 import os
 import time
-import requests
 from datetime import datetime, timedelta
+
+import requests
+
 from .base import Item
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-EMAIL = os.getenv("PUBMED_EMAIL", "")  # required by NCBI
+# NCBI asks for a contact address; set PUBMED_EMAIL rather than hard-coding one.
+EMAIL = os.getenv("PUBMED_EMAIL")
+
+
+def _contact() -> dict[str, str]:
+    return {"email": EMAIL} if EMAIL else {}
 
 
 def _search(query: str, days_back: int = 14) -> list[str]:
@@ -19,7 +26,7 @@ def _search(query: str, days_back: int = 14) -> list[str]:
             "datetype": "pdat",
             "retmax": 50,
             "retmode": "json",
-            "email": EMAIL,
+            **_contact(),
         },
         timeout=20,
     )
@@ -36,7 +43,7 @@ def _fetch_details(pmids: list[str]) -> list[dict]:
             "db": "pubmed",
             "id": ",".join(pmids),
             "retmode": "json",
-            "email": EMAIL,
+            **_contact(),
         },
         timeout=20,
     )
@@ -52,10 +59,7 @@ def fetch(axis: str, config: dict) -> list[Item]:
     mesh_q = " AND ".join(f'"{t}"[MeSH]' for t in mesh_terms)
     kw_q = " OR ".join(f'"{k}"[Title/Abstract]' for k in keywords)
 
-    if mesh_q and kw_q:
-        query = f"({mesh_q}) AND ({kw_q})"
-    else:
-        query = mesh_q or kw_q
+    query = f"({mesh_q}) AND ({kw_q})" if mesh_q and kw_q else mesh_q or kw_q
 
     pmids = _search(query)
     time.sleep(0.4)  # NCBI rate limit: max 3 requests/sec without API key

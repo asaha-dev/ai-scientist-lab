@@ -1,7 +1,8 @@
 import os
-import hashlib
+from datetime import UTC, datetime, timedelta
+
 import requests
-from datetime import datetime, timedelta, timezone
+
 from .base import Item
 
 API = "https://api.github.com"
@@ -20,7 +21,7 @@ def _auth_headers() -> dict:
 
 def fetch(axis: str, config: dict, days_back: int = 14) -> list[Item]:
     orgs = config.get("orgs", [])
-    since = (datetime.now(timezone.utc) - timedelta(days=days_back)).strftime(
+    since = (datetime.now(UTC) - timedelta(days=days_back)).strftime(
         "%Y-%m-%dT%H:%M:%SZ"
     )
     items = []
