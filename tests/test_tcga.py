@@ -1,7 +1,6 @@
 from io import StringIO
 
 import pytest
-
 from lab_datasets.tcga import case_split, read_counts
 
 

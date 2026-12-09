@@ -4,7 +4,10 @@ import hashlib
 
 
 def read_counts(stream):
-    reader = csv.DictReader(line for line in stream if not line.startswith("#"))
+    # GDC STAR gene-count files are tab-separated.
+    reader = csv.DictReader(
+        (line for line in stream if not line.startswith("#")), delimiter="\t"
+    )
     if not {"gene_id", "unstranded"} <= set(reader.fieldnames or []):
         raise ValueError("Unexpected STAR schema")
     counts = {}

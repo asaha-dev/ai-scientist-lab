@@ -1,5 +1,4 @@
 import pytest
-
 from lab_biomedical.hgnc import parse_hgnc
 from lab_biomedical.identifiers import normalize_identifier
 
