@@ -1,0 +1,21 @@
+[project]
+name = "ai-scientist-lab"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["lab-storage", "lab-datasets", "lab-biomedical", "neo4j>=5.26,<6"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/storage", "packages/datasets", "packages/biomedical", "projects/biotech-landscape"]
+# Experiments with heavy or conflicting dependencies keep their own environment and lock.
+exclude = ["experiments/bio-rl", "projects/research-radar"]
+
+[tool.uv.sources]
+lab-storage = { workspace = true }
+lab-datasets = { workspace = true }
+lab-biomedical = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.14"]

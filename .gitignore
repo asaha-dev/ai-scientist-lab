@@ -1,35 +1,45 @@
-
-# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .ipynb_checkpoints/
-
-# Environments
 .venv/
 venv/
 .env
 .env.*
-
-# Model weights and large artifacts
+!.env.example
+/data/
+/models/
+/checkpoints/
+/outputs/
 *.safetensors
 *.ckpt
 *.pt
 *.pth
 *.gguf
-*.bin
-models/
-checkpoints/
-outputs/
-
-# Datasets and experiment logs
-data/
 wandb/
 mlruns/
-
-# Editor and OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.example.tfvars
 
+# Generated experiment outputs.
+experiments/causal-treatment-effects/data/
+
+# Logs, local databases and columnar data anywhere in the tree.
+*.log
+logs/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.parquet

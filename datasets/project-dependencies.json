@@ -1,0 +1,60 @@
+{
+  "clinical-knowledge-graph": [
+    "signor",
+    "omnipath",
+    "civic",
+    "hgnc",
+    "uniprot",
+    "disease-ontology",
+    "chembl",
+    "chebi"
+  ],
+  "causalbench": [
+    "replogle",
+    "norman"
+  ],
+  "scgpt": [
+    "replogle",
+    "norman"
+  ],
+  "causalvae": [
+    "replogle",
+    "norman"
+  ],
+  "oncology-foundation-model": [
+    "tcga",
+    "gtex",
+    "cptac"
+  ],
+  "target-discovery": [
+    "depmap",
+    "open-targets",
+    "gwas-catalog",
+    "finngen"
+  ],
+  "biotech-landscape": [
+    "openalex",
+    "pubmed",
+    "clinicaltrials"
+  ],
+  "tokenization": [
+    "tinystories",
+    "pubmed"
+  ],
+  "retrieval": [
+    "pubmed",
+    "pubmedqa",
+    "beir"
+  ],
+  "patient-model": [
+    "synthea",
+    "uk-biobank",
+    "all-of-us",
+    "mimic-iv"
+  ],
+  "bio-rl": [
+    "medmcqa",
+    "medqa-usmle-4-options",
+    "pubmedqa"
+  ]
+}

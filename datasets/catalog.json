@@ -1,0 +1,364 @@
+{
+  "datasets": [
+    {
+      "id": "tcga",
+      "domain": "oncology",
+      "priority": "P0",
+      "homepage": "https://portal.gdc.cancer.gov/",
+      "access": "mixed",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "gtex",
+      "domain": "expression",
+      "priority": "P0",
+      "homepage": "https://gtexportal.org/",
+      "access": "mixed",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "depmap",
+      "domain": "perturbation",
+      "priority": "P0",
+      "homepage": "https://depmap.org/portal/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "replogle",
+      "domain": "perturbation",
+      "priority": "P0",
+      "homepage": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183283",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "norman",
+      "domain": "perturbation",
+      "priority": "P0",
+      "homepage": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133344",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "signor",
+      "domain": "knowledge",
+      "priority": "P0",
+      "homepage": "https://signor.uniroma2.it/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "omnipath",
+      "domain": "knowledge",
+      "priority": "P0",
+      "homepage": "https://omnipathdb.org/",
+      "access": "mixed-license",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "civic",
+      "domain": "knowledge",
+      "priority": "P0",
+      "homepage": "https://civicdb.org/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "hgnc",
+      "domain": "mapping",
+      "priority": "P0",
+      "homepage": "https://www.genenames.org/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "uniprot",
+      "domain": "sequence",
+      "priority": "P0",
+      "homepage": "https://www.uniprot.org/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "open-targets",
+      "domain": "knowledge",
+      "priority": "P0",
+      "homepage": "https://platform.opentargets.org/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "pubmed",
+      "domain": "literature",
+      "priority": "P0",
+      "homepage": "https://pubmed.ncbi.nlm.nih.gov/",
+      "access": "mixed-license",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "openalex",
+      "domain": "literature",
+      "priority": "P0",
+      "homepage": "https://openalex.org/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "cptac",
+      "domain": "oncology",
+      "priority": "P1",
+      "homepage": "https://proteomic.datacommons.cancer.gov/",
+      "access": "mixed",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "htan",
+      "domain": "oncology",
+      "priority": "P1",
+      "homepage": "https://humantumoratlas.org/",
+      "access": "mixed",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "cellxgene",
+      "domain": "expression",
+      "priority": "P1",
+      "homepage": "https://cellxgene.cziscience.com/",
+      "access": "mixed-license",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "finngen",
+      "domain": "genetics",
+      "priority": "P1",
+      "homepage": "https://www.finngen.fi/",
+      "access": "aggregate",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "gwas-catalog",
+      "domain": "genetics",
+      "priority": "P1",
+      "homepage": "https://www.ebi.ac.uk/gwas/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "gnomad",
+      "domain": "genetics",
+      "priority": "P1",
+      "homepage": "https://gnomad.broadinstitute.org/",
+      "access": "aggregate",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "genie",
+      "domain": "oncology",
+      "priority": "P1",
+      "homepage": "https://www.aacr.org/professionals/research/aacr-project-genie/",
+      "access": "registration",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "synthea",
+      "domain": "clinical",
+      "priority": "P1",
+      "homepage": "https://synthea.mitre.org/",
+      "access": "synthetic",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "reactome",
+      "domain": "knowledge",
+      "priority": "P1",
+      "homepage": "https://reactome.org/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "chembl",
+      "domain": "mapping",
+      "priority": "P1",
+      "homepage": "https://www.ebi.ac.uk/chembl/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "chebi",
+      "domain": "mapping",
+      "priority": "P1",
+      "homepage": "https://www.ebi.ac.uk/chebi/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "disease-ontology",
+      "domain": "mapping",
+      "priority": "P1",
+      "homepage": "https://disease-ontology.org/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "clinicaltrials",
+      "domain": "literature",
+      "priority": "P1",
+      "homepage": "https://clinicaltrials.gov/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "tinystories",
+      "domain": "language",
+      "priority": "P1",
+      "homepage": "https://huggingface.co/datasets/roneneldan/TinyStories",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "pubmedqa",
+      "domain": "evaluation",
+      "priority": "P1",
+      "homepage": "https://huggingface.co/datasets/qiaojin/PubMedQA",
+      "access": "public-release",
+      "readiness": "D2",
+      "release": "hf:qiaojin/PubMedQA/pqa_labeled@9001f2853fb87cab8d220904e0de81ac6973b318",
+      "license": "MIT"
+    },
+    {
+      "id": "beir",
+      "domain": "evaluation",
+      "priority": "P1",
+      "homepage": "https://github.com/beir-cellar/beir",
+      "access": "mixed-license",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "uk-biobank",
+      "domain": "clinical",
+      "priority": "P2",
+      "homepage": "https://www.ukbiobank.ac.uk/",
+      "access": "controlled",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "all-of-us",
+      "domain": "clinical",
+      "priority": "P2",
+      "homepage": "https://www.researchallofus.org/",
+      "access": "controlled",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "mimic-iv",
+      "domain": "clinical",
+      "priority": "P2",
+      "homepage": "https://physionet.org/",
+      "access": "controlled",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "fineweb-edu",
+      "domain": "language",
+      "priority": "P2",
+      "homepage": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+      "access": "mixed-license",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "lincs",
+      "domain": "perturbation",
+      "priority": "P1",
+      "homepage": "https://lincsproject.org/",
+      "access": "public-release",
+      "readiness": "D0",
+      "release": null,
+      "license": null
+    },
+    {
+      "id": "medmcqa",
+      "domain": "evaluation",
+      "priority": "P1",
+      "homepage": "https://huggingface.co/datasets/openlifescienceai/medmcqa",
+      "access": "public-release",
+      "readiness": "D2",
+      "release": "hf:openlifescienceai/medmcqa@91c6572c454088bf71b679ad90aa8dffcd0d5868",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "medqa-usmle-4-options",
+      "domain": "evaluation",
+      "priority": "P1",
+      "homepage": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options",
+      "access": "public-release",
+      "readiness": "D2",
+      "release": "hf:GBaker/MedQA-USMLE-4-options@0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

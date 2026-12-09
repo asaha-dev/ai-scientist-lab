@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "OrgGroup": {
+      "enum": [
+        "pharma",
+        "biotech",
+        "research"
+      ],
+      "title": "OrgGroup",
+      "type": "string"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "description": "A landscape grouping such as \"Builders\" or \"Design models\".",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "group": {
+          "$ref": "#/$defs/OrgGroup"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "blurb": {
+          "title": "Blurb",
+          "type": "string"
+        },
+        "also": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Also",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "group",
+        "name",
+        "blurb"
+      ],
+      "title": "Segment",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Segment"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "segments.yaml"
+}

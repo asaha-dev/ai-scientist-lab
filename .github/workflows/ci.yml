@@ -1,0 +1,39 @@
+name: Research CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      # Throwaway password for the CI-only Neo4j container; every Compose command
+      # interpolates infra/local/compose.yaml, so all of them need it.
+      NEO4J_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+
+      # Root workspace: shared packages and biotech-landscape.
+      - run: uv sync --all-packages --locked
+      - run: uv run --all-packages pytest tests projects/biotech-landscape/tests
+      - run: uv run ruff check packages tests projects/biotech-landscape
+
+      # Experiments with their own environments and locks.
+      - name: bio-rl
+        working-directory: experiments/bio-rl
+        run: |
+          uv sync --locked
+          uv run pytest -q
+          uv run ruff check .
+          uv run mypy src
+      - name: research-radar
+        working-directory: projects/research-radar
+        run: |
+          uv sync --locked
+          uv run pytest -q
+          uv run ruff check .
+
+      - run: docker compose -f infra/local/compose.yaml up -d --wait
+      - run: docker compose -f infra/local/compose.yaml exec -T neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" 'RETURN 1'
+      - if: always()
+        run: docker compose -f infra/local/compose.yaml down -v
