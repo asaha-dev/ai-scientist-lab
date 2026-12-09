@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "Focus": {
+      "additionalProperties": false,
+      "description": "How much of an org's AI effort sits at one value-chain stage, and why.",
+      "properties": {
+        "level": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Level",
+          "type": "integer"
+        },
+        "why": {
+          "default": "",
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "Focus",
+      "type": "object"
+    },
+    "OrgGroup": {
+      "enum": [
+        "pharma",
+        "biotech",
+        "research"
+      ],
+      "title": "OrgGroup",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "ValueChainStage": {
+      "enum": [
+        "target-id",
+        "molecule-design",
+        "preclinical",
+        "clinical-dev",
+        "regulatory-ops",
+        "manufacturing"
+      ],
+      "title": "ValueChainStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A profile. Editorial content: regenerated on request, never by the extractor.",
+  "properties": {
+    "id": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "short": {
+      "title": "Short",
+      "type": "string"
+    },
+    "group": {
+      "$ref": "#/$defs/OrgGroup"
+    },
+    "segment": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Segment",
+      "type": "string"
+    },
+    "affiliations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Affiliations",
+      "type": "array"
+    },
+    "thesis": {
+      "default": "",
+      "title": "Thesis",
+      "type": "string"
+    },
+    "compute": {
+      "default": "",
+      "title": "Compute",
+      "type": "string"
+    },
+    "data": {
+      "default": "",
+      "title": "Data",
+      "type": "string"
+    },
+    "modalities": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Modalities",
+      "type": "array"
+    },
+    "areas": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Areas",
+      "type": "array"
+    },
+    "points": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Points",
+      "type": "array"
+    },
+    "progress": {
+      "default": "",
+      "title": "Progress",
+      "type": "string"
+    },
+    "focus": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Focus"
+      },
+      "default": {},
+      "propertyNames": {
+        "$ref": "#/$defs/ValueChainStage"
+      },
+      "title": "Focus",
+      "type": "object"
+    },
+    "sources": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "short",
+    "group",
+    "segment"
+  ],
+  "title": "orgs/<id>.yaml",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
