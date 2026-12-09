@@ -10,7 +10,7 @@ package = false
 [tool.uv.workspace]
 members = ["packages/storage", "packages/datasets", "packages/biomedical", "projects/biopharma-landscape"]
 # Experiments with heavy or conflicting dependencies keep their own environment and lock.
-exclude = ["experiments/bio-rl", "projects/research-radar"]
+exclude = ["experiments/bio-rl", "projects/research-radar", "projects/biotech-landscape"]
 
 [tool.uv.sources]
 lab-storage = { workspace = true }

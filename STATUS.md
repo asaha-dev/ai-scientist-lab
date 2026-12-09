@@ -15,6 +15,7 @@ Working state for resuming development. Research plans live in a separate privat
 | standalone `bio-rl` repo (3 commits + pending mypy override) | `experiments/bio-rl/` | `git subtree add`, history preserved; own uv env and lock |
 | standalone `research-radar` (never committed) | `projects/research-radar/` | copied; generated `store/*.json` Git-ignored |
 | untracked `projects/causal-treatment-effects/` on `main` | `experiments/causal-treatment-effects/` | copied; generated `data/` Git-ignored |
+| standalone `biotech-landscape` repo (7 commits, 2 previously unpushed) | `projects/biotech-landscape/` | `git subtree add`, history preserved; own env for now; to be merged with `biopharma-landscape` |
 | `projects/biopharma-landscape/data/biopharma.db` | `data/databases/biopharma.db` | SQLite backup API; integrity ok, 25/25 papers; original kept |
 
 `experiments/bio-rl` and `projects/research-radar` are excluded from the root uv workspace because they need their own dependency sets (bio-rl requires Python 3.12+ and will add training libraries).
@@ -26,6 +27,8 @@ Working state for resuming development. Research plans live in a separate privat
 - Stale paths in `experiments/bio-rl/notes/setup.md` and one tokenization notebook output.
 
 ## Unresolved
+
+- `projects/biotech-landscape` and `projects/biopharma-landscape` overlap; merge design pending. Its curated YAML (`data/curated/`) and `tests/test_curated_data.py` are copied in but not yet committed (work in progress).
 
 - The local staged edit to `projects/biopharma-landscape/plan.md` on `main` (removing one date line) conflicts with the refactor's deletion of that file. The plan now lives in the private planning repository, so the edit is dropped.
 - `experiments/bio-rl` keeps its raw data in its own Git-ignored `data/raw`; move it to the shared `data/` root via `lab_storage` when convenient.
