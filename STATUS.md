@@ -4,9 +4,8 @@ Working state for resuming development. Research plans live in a separate privat
 
 ## Branch
 
-- Remote: `refactor/research-monorepo` (PR #1, open, not merged) is at `83b8c9a`, which contains the consolidation below. `main` is unchanged at `e949172`.
-- Local: `integration/local-reconcile` = `83b8c9a` plus local, unpushed commits with the engineering fixes listed under "Since the last push".
-- Before PR #1 is merged, the owner is reviewing the branch's public history for confidentiality; do not push or merge until that review is approved.
+- Remote: `refactor/research-monorepo` (PR #1, open, not merged) carries the consolidation and the fixes below. `main` is unchanged at `e949172`.
+- PR #1 is merged only with the owner's approval.
 
 ## Consolidated layout
 
@@ -21,7 +20,7 @@ Working state for resuming development. Research plans live in a separate privat
 
 The root workspace (Python 3.12, `.python-version`) holds the shared packages and `projects/biotech-landscape`. `experiments/bio-rl` and `projects/research-radar` keep their own `pyproject.toml` and `uv.lock`.
 
-## Since the last push (committed locally, not pushed)
+## Fixes on the PR branch
 
 - CI: `NEO4J_PASSWORD` set at job level (run #15 failed the Cypher step because Compose could not interpolate it); root sync uses `--locked`; biotech-landscape added to lint; bio-rl (pytest, ruff, mypy) and research-radar (pytest, ruff) run in their own locked environments.
 - bio-rl data now lives in the shared root through `lab_storage` (`raw/bio-rl`, `processed/bio-rl`, `results/bio-rl`, `checkpoints/bio-rl`). Existing downloads were copied, not re-fetched, and match the manifest checksums. The downloader skips any source whose files already match the manifest.
@@ -62,4 +61,4 @@ Not yet verified: the Neo4j steps after the fix (Docker is not installed locally
 
 ## Next task
 
-After the confidentiality review is approved: commit and push the fixes, confirm CI is green including Neo4j, then merge PR #1. Then install Docker in WSL2, verify Neo4j and schema loading, and move SIGNOR, OmniPath, CIViC and HGNC from D0 to D2.
+Confirm CI is green including Neo4j, then merge PR #1 once approved. Then install Docker in WSL2, verify Neo4j and schema loading, and move SIGNOR, OmniPath, CIViC and HGNC from D0 to D2.
