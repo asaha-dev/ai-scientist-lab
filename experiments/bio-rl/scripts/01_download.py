@@ -1,4 +1,7 @@
-"""Download the raw QA datasets into data/raw (see bio_rl.data.download)."""
+"""Download the raw QA datasets into the shared data root, under raw/bio-rl.
+
+Sources already on disk with matching checksums are skipped (see bio_rl.data.download).
+"""
 
 import argparse
 

@@ -1,9 +1,14 @@
-from pathlib import Path
+"""Where bio-rl reads and writes data: the monorepo's shared, Git-ignored data root.
 
-# src/bio_rl/paths.py -> parents[2] is the repo root
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = PROJECT_ROOT / "data"
-RAW_DIR = DATA_DIR / "raw"
-PROCESSED_DIR = DATA_DIR / "processed"
-LOCKED_DIR = DATA_DIR / "locked"
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
+Resolved through lab_storage, so LAB_DATA_ROOT can move everything elsewhere.
+"""
+
+from lab_storage import LocalStorage
+
+_storage = LocalStorage()
+
+RAW_DIR = _storage.path("raw/bio-rl")
+PROCESSED_DIR = _storage.path("processed/bio-rl")
+LOCKED_DIR = PROCESSED_DIR / "locked"
+OUTPUTS_DIR = _storage.path("results/bio-rl")
+CHECKPOINTS_DIR = _storage.path("checkpoints/bio-rl")

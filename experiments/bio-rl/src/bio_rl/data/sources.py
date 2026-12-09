@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Source:
-    name: str  # folder under data/raw
+    name: str  # folder under raw/bio-rl in the shared data root
     hf_id: str
     config: str | None
     # Pinned Hub commit: re-runs fetch exactly the same rows, so the locked
