@@ -1,0 +1,206 @@
+axes:
+
+  capability_frontier:
+    arxiv:
+      categories: [cs.LG, cs.CL, cs.AI]
+      keywords:
+        - frontier model
+        - mixture of experts
+        - MoE
+        - quantization
+        - inference efficiency
+        - scaling law
+        - post-training
+    github:
+      orgs:
+        - meta-llama
+        - google-deepmind
+        - mistralai
+        - deepseek-ai
+        - QwenLM
+        - vllm-project
+        - sgl-project
+        - open-mmlab
+    rss:
+      - url: https://openai.com/blog/rss.xml
+        source: OpenAI
+        type: blog
+      - url: https://www.anthropic.com/rss.xml
+        source: Anthropic
+        type: blog
+      - url: https://blogs.nvidia.com/feed/
+        source: NVIDIA AI
+        type: blog
+
+  agentic_systems:
+    arxiv:
+      categories: [cs.AI, cs.LG, cs.MA]
+      keywords:
+        - agentic
+        - autonomous agent
+        - tool use
+        - retrieval augmented
+        - RAG
+        - memory
+        - evals
+        - multi-agent
+        - MCP
+        - model context protocol
+    github:
+      orgs:
+        - langchain-ai
+        - crewAIInc
+        - run-llama
+        - microsoft
+        - anthropics
+    rss:
+      - url: https://blog.langchain.dev/rss/
+        source: LangChain
+        type: blog
+
+  healthcare_onco_ai:
+    arxiv:
+      categories: [cs.LG, q-bio.GN, q-bio.QM]
+      keywords:
+        - oncology
+        - pathology
+        - radiology
+        - clinical
+        - EHR
+        - genomics
+        - foundation model
+        - medical imaging
+        - digital pathology
+    pubmed:
+      mesh_terms:
+        - Artificial Intelligence
+        - Neoplasms
+      keywords:
+        - deep learning
+        - large language model
+        - foundation model
+    semantic_scholar:
+      author_ids:
+        - 2109736690  # Faisal Mahmood
+        - 2109318969  # Marzyeh Ghassemi
+        - 145420951   # David Sontag
+        - 2152989614  # Peter Szolovits (Kohane lab adjacent)
+        - 2060438     # Manolis Kellis
+    journal_rss:
+      - url: https://www.nejm.org/action/showFeed?jc=nejm&type=etoc&feed=rss
+        source: NEJM
+        type: paper
+      - url: https://www.nature.com/nm.rss
+        source: Nature Medicine
+        type: paper
+      - url: https://www.nature.com/natmachintell.rss
+        source: Nature Machine Intelligence
+        type: paper
+      - url: https://www.thelancet.com/rssfeed/landig_current.xml
+        source: Lancet Digital Health
+        type: paper
+      - url: https://www.nature.com/npjdigitalmed.rss
+        source: npj Digital Medicine
+        type: paper
+
+  ai_for_science:
+    arxiv:
+      categories: [cs.LG, q-bio.BM, q-bio.GN, physics.bio-ph]
+      keywords:
+        - protein structure
+        - drug discovery
+        - molecular
+        - AlphaFold
+        - protein language model
+        - co-scientist
+        - biological
+        - genomics foundation
+    github:
+      orgs:
+        - google-deepmind
+        - facebookresearch
+        - RosettaCommons
+        - recursionpharma
+        - OwkinScience
+        - future-house
+        - isomorphiclabs
+
+  platform_engineering:
+    arxiv:
+      categories: [cs.DC, cs.LG]
+      keywords:
+        - MLOps
+        - distributed training
+        - inference serving
+        - GPU cluster
+        - model deployment
+        - pipeline orchestration
+    github:
+      orgs:
+        - GoogleCloudPlatform
+        - kubeflow
+        - ray-project
+    rss:
+      - url: https://cloud.google.com/blog/products/ai-machine-learning/rss
+        source: Google Cloud AI
+        type: blog
+
+  strategic_landscape:
+    rss:
+      - url: https://www.biopharmadive.com/feeds/news/
+        source: BioPharma Dive
+        type: blog
+      - url: https://www.statnews.com/feed/
+        source: STAT News
+        type: blog
+      - url: https://www.fiercebiotech.com/rss/xml
+        source: FierceBiotech
+        type: blog
+      - url: https://www.nist.gov/blogs/cybersecurity-insights/rss.xml
+        source: NIST
+        type: policy
+    keywords:
+      - AI regulation
+      - FDA
+      - EU AI Act
+      - healthcare AI
+      - oncology AI
+      - startup funding
+      - Series A
+      - acquisition
+
+  leadership_craft:
+    rss:
+      - url: https://simonwillison.net/atom/everything/
+        source: Simon Willison
+        type: blog
+      - url: https://karpathy.github.io/feed.xml
+        source: Andrej Karpathy
+        type: blog
+      - url: https://ethanevans.substack.com/feed
+        source: Ethan Evans
+        type: essay
+      - url: https://lethain.com/feeds/
+        source: Will Larson
+        type: essay
+      - url: https://www.lennysnewsletter.com/feed
+        source: Lenny Rachitsky
+        type: essay
+      - url: https://shreyas.com/rss
+        source: Shreyas Doshi
+        type: essay
+      - url: https://eugeneyan.com/atom.xml
+        source: Eugene Yan
+        type: blog
+      - url: https://hamel.dev/feed.xml
+        source: Hamel Husain
+        type: blog
+      - url: https://huyenchip.com/feed.xml
+        source: Chip Huyen
+        type: blog
+      - url: https://charity.wtf/feed/
+        source: Charity Majors
+        type: essay
+      - url: https://www.juliezhuo.com/feed.xml
+        source: Julie Zhuo
+        type: essay
