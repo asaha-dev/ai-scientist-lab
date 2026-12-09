@@ -1,3 +1,64 @@
 {
-  "datasets": []
+  "datasets": [
+    {
+      "id": "medmcqa",
+      "source": "huggingface:openlifescienceai/medmcqa",
+      "revision": "91c6572c454088bf71b679ad90aa8dffcd0d5868",
+      "license": "Apache-2.0",
+      "license_basis": "Hugging Face dataset card metadata, checked 2026-12-09",
+      "storage_key": "raw/bio-rl/medmcqa",
+      "files": [
+        {
+          "path": "raw/bio-rl/medmcqa/train.parquet",
+          "rows": 182822,
+          "sha256": "9dcf6b1e135d4f66741c3e0cf52f0f976829f5cbcd0762ca158174b1690e5639"
+        },
+        {
+          "path": "raw/bio-rl/medmcqa/test.parquet",
+          "rows": 6150,
+          "sha256": "34349a6a22f8738afe6cb2f88e21f52a41878a299d3c2657eff2ececf8a444ed"
+        },
+        {
+          "path": "raw/bio-rl/medmcqa/validation.parquet",
+          "rows": 4183,
+          "sha256": "0a0fd90206bd2df903a61e7b75bc92c6e937e665f5152580c8bebf996c66b71e"
+        }
+      ]
+    },
+    {
+      "id": "medqa-usmle-4-options",
+      "source": "huggingface:GBaker/MedQA-USMLE-4-options",
+      "revision": "0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18",
+      "license": "CC-BY-4.0",
+      "license_basis": "Hugging Face dataset card metadata, checked 2026-12-09",
+      "storage_key": "raw/bio-rl/medqa_usmle4",
+      "files": [
+        {
+          "path": "raw/bio-rl/medqa_usmle4/train.parquet",
+          "rows": 10178,
+          "sha256": "9b4b3a11dec9010bf41b228487c1ba60f46cb0868b685f07176196695aadba1c"
+        },
+        {
+          "path": "raw/bio-rl/medqa_usmle4/test.parquet",
+          "rows": 1273,
+          "sha256": "14a259a799eeaaa93c72261582ef33ee4a7a02f1026cdf840a8f47f2d57018fc"
+        }
+      ]
+    },
+    {
+      "id": "pubmedqa",
+      "source": "huggingface:qiaojin/PubMedQA/pqa_labeled",
+      "revision": "9001f2853fb87cab8d220904e0de81ac6973b318",
+      "license": "MIT",
+      "license_basis": "Hugging Face dataset card metadata, checked 2026-12-09",
+      "storage_key": "raw/bio-rl/pubmedqa_labeled",
+      "files": [
+        {
+          "path": "raw/bio-rl/pubmedqa_labeled/train.parquet",
+          "rows": 1000,
+          "sha256": "363416aa0e54efce454951bd633b25e8efcc3af616e0cd4fa3d3aa48a905c435"
+        }
+      ]
+    }
+  ]
 }

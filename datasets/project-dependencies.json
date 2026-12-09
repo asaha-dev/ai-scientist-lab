@@ -51,5 +51,10 @@
     "uk-biobank",
     "all-of-us",
     "mimic-iv"
+  ],
+  "bio-rl": [
+    "medmcqa",
+    "medqa-usmle-4-options",
+    "pubmedqa"
   ]
 }

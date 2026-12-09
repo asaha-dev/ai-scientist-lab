@@ -274,11 +274,11 @@
       "id": "pubmedqa",
       "domain": "evaluation",
       "priority": "P1",
-      "homepage": "https://pubmedqa.github.io/",
+      "homepage": "https://huggingface.co/datasets/qiaojin/PubMedQA",
       "access": "public-release",
-      "readiness": "D0",
-      "release": null,
-      "license": null
+      "readiness": "D2",
+      "release": "hf:qiaojin/PubMedQA/pqa_labeled@9001f2853fb87cab8d220904e0de81ac6973b318",
+      "license": "MIT"
     },
     {
       "id": "beir",
@@ -339,6 +339,26 @@
       "readiness": "D0",
       "release": null,
       "license": null
+    },
+    {
+      "id": "medmcqa",
+      "domain": "evaluation",
+      "priority": "P1",
+      "homepage": "https://huggingface.co/datasets/openlifescienceai/medmcqa",
+      "access": "public-release",
+      "readiness": "D2",
+      "release": "hf:openlifescienceai/medmcqa@91c6572c454088bf71b679ad90aa8dffcd0d5868",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "medqa-usmle-4-options",
+      "domain": "evaluation",
+      "priority": "P1",
+      "homepage": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options",
+      "access": "public-release",
+      "readiness": "D2",
+      "release": "hf:GBaker/MedQA-USMLE-4-options@0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18",
+      "license": "CC-BY-4.0"
     }
   ]
 }
