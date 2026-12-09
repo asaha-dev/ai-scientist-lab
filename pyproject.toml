@@ -19,3 +19,6 @@ lab-biomedical = { workspace = true }
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.14"]
+
+[tool.pytest.ini_options]
+markers = ["neo4j: needs a running Neo4j (set NEO4J_URI and NEO4J_PASSWORD)"]

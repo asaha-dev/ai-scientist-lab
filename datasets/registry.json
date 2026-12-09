@@ -59,6 +59,103 @@
           "sha256": "363416aa0e54efce454951bd633b25e8efcc3af616e0cd4fa3d3aa48a905c435"
         }
       ]
+    },
+    {
+      "id": "hgnc",
+      "source": "https://www.genenames.org/download/archive/",
+      "revision": "quarterly-2026-10-06",
+      "license": "CC0-1.0",
+      "license_basis": "genenames.org/about/license: 'all data is released under the Creative Commons Public Domain (CC0) License'; attribution recommended, not required; checked 2026-12-09",
+      "citation": "Seal RL et al. Genenames.org: the HGNC and PGNC resources in 2026. Nucleic Acids Res. PMID 41287213; RRID:SCR_002827",
+      "redistribution": "permitted (CC0)",
+      "storage_key": "raw/hgnc/2026-10-06",
+      "files": [
+        {
+          "path": "raw/hgnc/2026-10-06/hgnc_complete_set_2026-10-06.tsv",
+          "url": "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/quarterly/tsv/hgnc_complete_set_2026-10-06.tsv",
+          "publisher_md5_base64": "r0P9VqZK1XwPzHLW72XlFg==",
+          "bytes": 16973125,
+          "sha256": "8bf6f686e640dbc864a346484626953621b0500d900d26cd085a35c2782d725d"
+        }
+      ]
+    },
+    {
+      "id": "signor",
+      "source": "https://signor.uniroma2.it/downloads.php",
+      "revision": "Oct2026",
+      "license": "CC-BY-4.0",
+      "license_basis": "signor.uniroma2.it/about and /documentation: 'SIGNOR 4.0 is licensed under Creative Commons Attribution 4.0 International'; checked 2026-12-09",
+      "citation": "SIGNOR 4.0: the 2025 update with focus on phosphorylation data. Nucleic Acids Res. 2025; doi:10.1093/nar/gkaf1237; PMID 41243950",
+      "redistribution": "permitted with attribution (CC BY 4.0)",
+      "storage_key": "raw/signor/Oct2026",
+      "files": [
+        {
+          "path": "raw/signor/Oct2026/Oct2026_release.txt",
+          "url": "https://signor.uniroma2.it/releases/Oct2026_release.txt",
+          "bytes": 21425930,
+          "sha256": "63db6f65e9148e81354f564c3c3cdfc9ee45dc421553bd0926e5fae511ef9d06"
+        }
+      ]
+    },
+    {
+      "id": "civic",
+      "source": "https://civicdb.org/releases (file list from the CIViC GraphQL dataReleases query)",
+      "revision": "01-Dec-2026",
+      "license": "CC0-1.0",
+      "license_basis": "civic.readthedocs.io/en/latest/about/faq.html: content 'released under the Creative Commons Public Domain Dedication (CC0 1.0 Universal)'; checked 2026-12-09",
+      "citation": "Griffith M et al. CIViC is a community knowledgebase for expert crowdsourcing the clinical interpretation of variants in cancer. Nat Genet. 2017;49:170-174. doi:10.1038/ng.3774",
+      "redistribution": "permitted (CC0)",
+      "storage_key": "raw/civic/01-Dec-2026",
+      "files": [
+        {
+          "path": "raw/civic/01-Dec-2026/01-Dec-2026-AcceptedClinicalEvidenceSummaries.tsv",
+          "url": "https://civicdb.org/downloads/01-Dec-2026/01-Dec-2026-AcceptedClinicalEvidenceSummaries.tsv",
+          "bytes": 4257293,
+          "sha256": "f0939052f19ee64154061ed6183a9cdc1e406a96db90fccce14fcddcda427d08"
+        },
+        {
+          "path": "raw/civic/01-Dec-2026/01-Dec-2026-AcceptedAssertionSummaries.tsv",
+          "url": "https://civicdb.org/downloads/01-Dec-2026/01-Dec-2026-AcceptedAssertionSummaries.tsv",
+          "bytes": 248831,
+          "sha256": "06aec5f093f876651be12498e3f15117a65bd783f8e0af16a2661f8e6cf9a51a"
+        },
+        {
+          "path": "raw/civic/01-Dec-2026/01-Dec-2026-MolecularProfileSummaries.tsv",
+          "url": "https://civicdb.org/downloads/01-Dec-2026/01-Dec-2026-MolecularProfileSummaries.tsv",
+          "bytes": 702326,
+          "sha256": "006c2b2e5e8c9adecf95c5845c60561319667f10018a3d250b77a168f213c556"
+        },
+        {
+          "path": "raw/civic/01-Dec-2026/01-Dec-2026-VariantSummaries.tsv",
+          "url": "https://civicdb.org/downloads/01-Dec-2026/01-Dec-2026-VariantSummaries.tsv",
+          "bytes": 601620,
+          "sha256": "4562874130f39bf96fd76d309aea793c859e20b5f449b81587e1a896ab70ffe4"
+        },
+        {
+          "path": "raw/civic/01-Dec-2026/01-Dec-2026-FeatureSummaries.tsv",
+          "url": "https://civicdb.org/downloads/01-Dec-2026/01-Dec-2026-FeatureSummaries.tsv",
+          "bytes": 187902,
+          "sha256": "3b6e0967e4d6ed6d0d7207d2b335466fd5cae2fd858aab7c0d3aa4194a092963"
+        }
+      ]
+    },
+    {
+      "id": "omnipath",
+      "source": "https://omnipathdb.org/ web service (omnipath-server 0.1.5); unversioned, so the snapshot is identified by retrieval date and sha256",
+      "revision": "webservice-2026-12-09",
+      "license": "per-resource (mixed, includes non-commercial)",
+      "license_basis": "omnipathdb.org FAQ: 'The data redistributed by the OmniPath web service doesn't have a license, each original resource carries over its license'; terms-of-use page is a draft not in force; per-resource licences at omnipathdb.org/info; the license=commercial filter returned output identical to license=academic, so it is not relied on; checked 2026-12-09",
+      "citation": "T\u00fcrei D et al. OmniPath: integrated knowledgebase for multi-omics analysis. Nucleic Acids Res. 2026;54(D1):D652-D660. doi:10.1093/nar/gkaf1126",
+      "redistribution": "local research use only until each contributing resource's licence is checked; do not export",
+      "storage_key": "raw/omnipath/webservice-2026-12-09",
+      "files": [
+        {
+          "path": "raw/omnipath/webservice-2026-12-09/interactions_omnipath_9606.tsv",
+          "url": "https://omnipathdb.org/interactions?datasets=omnipath&organisms=9606&genesymbols=yes&fields=sources,references,curation_effort,type&format=tsv",
+          "bytes": 15014760,
+          "sha256": "d49a6dea08cfb368a594dbc601f938e06a3c9feafd1c6f362e0e9522fdb6550d"
+        }
+      ]
     }
   ]
 }
