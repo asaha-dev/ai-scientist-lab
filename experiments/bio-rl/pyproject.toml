@@ -27,3 +27,7 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM"]
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[[tool.mypy.overrides]]
+module = ["datasets", "datasets.*"]
+ignore_missing_imports = true
