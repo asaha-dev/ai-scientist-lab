@@ -1,59 +1,59 @@
 # AI Scientist Lab
 
-A personal research monorepo for exploring AI systems, foundation models and computational biology through reproducible experiments and scientific applications. Everything here is built from public data, public models and published literature; it contains no employer data, methods or assessments.
+A personal research lab for exploring modern AI systems, foundation models, computational biology and scientific discovery.
 
-## Goals
+## Vision
 
-- Understand model architectures, training, inference and evaluation through implementation.
-- Explore knowledge representation, retrieval, biological modeling and scientific reasoning.
-- Build reusable data and compute infrastructure for reproducible research.
-- Keep scientific implementations portable across local machines and cloud environments.
+I am interested in how AI systems can move beyond learning patterns from data toward representing knowledge, reasoning about biological mechanisms and causality, and contributing to scientific discovery.
 
-## What is here
+My approach is to understand these systems through implementation, reproduce interesting findings from the literature, and explore questions that emerge along the way.
 
-| Path | What it is |
-| --- | --- |
-| [experiments/tokenization](experiments/tokenization/) | How BPE tokenizers split biomedical terms (notebooks) |
-| [experiments/model-serving](experiments/model-serving/) | Running and serving small open-weight models locally |
-| [experiments/bio-rl](experiments/bio-rl/) | SFT and GRPO post-training of a small model on public medical multiple-choice QA |
-| [experiments/causal-treatment-effects](experiments/causal-treatment-effects/) | Synthetic cohort with known treatment effects, for testing CATE estimators |
-| [projects/biotech-landscape](projects/biotech-landscape/) | Independent study of publicly reported AI activity in biomedical research and industry: publications, partnerships, compute and regulation, each fact cited |
-| [projects/clinical-knowledge-graph](projects/clinical-knowledge-graph/) | Evidence-backed molecular and clinical assertions in Neo4j, with a static explorer |
-| [projects/research-radar](projects/research-radar/) | Weekly literature and release monitor with a review app |
-| [packages/](packages/) | Shared libraries: `lab_storage` (data root), `lab_datasets` (GDC/TCGA), `lab_biomedical` (SIGNOR, OmniPath, CIViC, HGNC adapters) |
-| [datasets/](datasets/) | Dataset catalog, pinned registry, sources and project dependencies |
-| `data/` | Shared local datasets, databases, results and checkpoints (Git-ignored) |
-| [infra/](infra/), [configs/](configs/), [scripts/](scripts/), [docs/](docs/) | Local infrastructure, configuration examples, bootstrap and ingestion scripts, documentation |
+The broader question is how foundation models, structured knowledge, causal reasoning and agentic systems can come together to support scientific research.
 
-## How it fits together
+## Architecture
 
-```text
-              datasets/catalog.json ── registry.json (pinned revisions + sha256)
-                         │
-experiments/* ─┐         ▼
-projects/*  ───┼──► lab_storage ──► data/  raw/ processed/ databases/ results/ checkpoints/
-packages/*  ───┘   (LAB_DATA_ROOT overrides the location)
-```
+The repository is organized as a research monorepo, with independently reproducible experiments built on shared data, libraries and infrastructure.
 
-Environments: the root uv workspace (Python 3.12, one `uv.lock`) holds the shared packages and `biotech-landscape`. Experiments whose dependencies would conflict keep their own `pyproject.toml` and `uv.lock` (`experiments/bio-rl`, `projects/research-radar`); bio-rl still uses `lab_storage` as a path dependency so its data lands in the shared root.
+### Experiments and evaluation
 
-## Design principles
+Experiments explore different aspects of AI, from understanding the mechanics of language models to their applications in biology and medicine. Examples include model architectures, reinforcement learning, biological knowledge representation, causal inference and scientific reasoning.
 
-Local-first, cloud-ready. Keep datasets, weights and checkpoints in the shared repository-root `data/` directory, outside Git version control; identify them by version and checksum. Resolve paths relative to the repository root; optionally override with `LAB_DATA_ROOT`. Separate scientific logic from storage, model serving and compute through explicit interfaces. Use independently reproducible environments when dependencies conflict. Prefer open tools and appropriately licensed data.
+The emphasis is on understanding why methods work, their underlying assumptions, and where they fail. Where possible, experiments include appropriate baselines, controlled comparisons and reproducible evaluation.
 
-## Running the checks
+### Shared libraries
 
-```bash
-uv sync --all-packages
-uv run --all-packages pytest tests projects/biotech-landscape/tests
-uv run ruff check packages tests projects/biotech-landscape
+Common functionality is separated from individual experiments into reusable libraries. This includes data acquisition, preprocessing, storage, biomedical identifier normalization and knowledge representation.
 
-(cd experiments/bio-rl && uv sync && uv run pytest -q && uv run ruff check . && uv run mypy src)
-(cd projects/research-radar && uv sync && uv run pytest -q && uv run ruff check .)
-```
+The intent is to make it easier to explore new research questions without repeatedly building the same infrastructure.
 
-CI runs the same commands with `--locked`, then starts Neo4j from `infra/local/compose.yaml` and checks connectivity. Current state, verification results and next steps are in [STATUS.md](STATUS.md).
+### Shared data layer
+
+Data is managed as a common resource across experiments and projects. Datasets are identified by their source, version, licence and checksum, with raw and processed data maintained separately.
+
+Datasets, databases, knowledge graphs, embeddings, model checkpoints and experimental results are stored outside Git. A configurable data root (`LAB_DATA_ROOT`) allows experiments to access the same resources across different environments.
+
+### Compute and infrastructure
+
+The architecture is local-first and cloud-ready. I prefer to develop and validate experiments locally before scaling to larger compute environments.
+
+Storage, model execution and compute are separated through explicit interfaces. Experiments with different dependency requirements can maintain independent environments while sharing libraries and data.
+
+## Research principles
+
+- **Understand through implementation.** Reproduce methods to understand their assumptions, behavior and limitations.
+- **Separate association from causation.** Predictive performance alone does not establish biological mechanisms.
+- **Preserve evidence and provenance.** Scientific assertions should remain traceable to their supporting sources.
+- **Evaluate systematically.** Use appropriate baselines, controlled experiments and meaningful evaluation metrics.
+- **Build for reuse and reproducibility.** Share data and infrastructure, and document experimental methods and results.
+
+## Development
+
+The repository uses Python, uv, Ruff and pytest, with GitHub Actions for automated validation. Dependencies are versioned, and individual experiments document their methods, execution requirements and findings.
+
+## About this work
+
+This is an independent research and learning initiative based on publicly available data, models and scientific literature. The repository evolves as I explore new ideas and questions.
 
 ## Licence
 
-Code is under the [MIT licence](LICENSE). Curated data and generated pages in `projects/biotech-landscape` are under CC BY 4.0 (see that project's README). Third-party datasets are not redistributed here; they are downloaded into `data/` under their own licences, recorded in `datasets/catalog.json` and `datasets/registry.json`.
+Code is available under the [MIT licence](LICENSE). Third-party datasets, models and other resources remain subject to their respective licences.
