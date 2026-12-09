@@ -4,8 +4,8 @@ Working state for resuming development. Research plans live in a separate privat
 
 ## Branch
 
-- Remote: `refactor/research-monorepo` (PR #1, open, not merged) carries the consolidation and the fixes below. `main` is unchanged at `e949172`.
-- PR #1 is merged only with the owner's approval.
+- `main`: PR #1 (the consolidation and the fixes below) was merged on 2026-12-09 as `de8561c`, with a merge commit so the imported histories are kept. CI on `main` is green.
+- Work on feature branches; merge to `main` only with the owner's approval.
 
 ## Consolidated layout
 
@@ -20,7 +20,7 @@ Working state for resuming development. Research plans live in a separate privat
 
 The root workspace (Python 3.12, `.python-version`) holds the shared packages and `projects/biotech-landscape`. `experiments/bio-rl` and `projects/research-radar` keep their own `pyproject.toml` and `uv.lock`.
 
-## Fixes on the PR branch
+## Fixes merged with PR #1
 
 - CI: `NEO4J_PASSWORD` set at job level (run #15 failed the Cypher step because Compose could not interpolate it); root sync uses `--locked`; biotech-landscape added to lint; bio-rl (pytest, ruff, mypy) and research-radar (pytest, ruff) run in their own locked environments.
 - bio-rl data now lives in the shared root through `lab_storage` (`raw/bio-rl`, `processed/bio-rl`, `results/bio-rl`, `checkpoints/bio-rl`). Existing downloads were copied, not re-fetched, and match the manifest checksums. The downloader skips any source whose files already match the manifest.
@@ -48,9 +48,9 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 | `projects/research-radar`: `uv sync --locked`, pytest, ruff | 4 passed, clean |
 | bio-rl data in `data/raw/bio-rl` against manifest | all files match sha256 |
 | `scripts/data_catalog.py --project bio-rl` | 3 datasets at D2 |
-| GitHub Actions run #15 on `83b8c9a` | sync, tests, lint and Docker start passed; Neo4j Cypher step failed (fixed locally, not yet run) |
+| GitHub Actions on PR #1 head and on `main` after merge | all steps passed, including Neo4j start and the Cypher connectivity check (run #15 had failed only the Cypher step) |
 
-Not yet verified: the Neo4j steps after the fix (Docker is not installed locally; needs a CI run), schema loading, the explorer in a browser, the Streamlit app, notebooks.
+Not yet verified: Neo4j schema loading (Docker is not installed locally), the explorer in a browser, the Streamlit app, notebooks.
 
 ## Dataset readiness
 
@@ -61,4 +61,4 @@ Not yet verified: the Neo4j steps after the fix (Docker is not installed locally
 
 ## Next task
 
-Confirm CI is green including Neo4j, then merge PR #1 once approved. Then install Docker in WSL2, verify Neo4j and schema loading, and move SIGNOR, OmniPath, CIViC and HGNC from D0 to D2.
+Install Docker in WSL2, verify Neo4j and schema loading, and move SIGNOR, OmniPath, CIViC and HGNC from D0 to D2.
