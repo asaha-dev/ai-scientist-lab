@@ -33,3 +33,13 @@ Thumbs.db
 
 # Generated experiment outputs.
 experiments/causal-treatment-effects/data/
+
+# Logs, local databases and columnar data anywhere in the tree.
+*.log
+logs/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.parquet

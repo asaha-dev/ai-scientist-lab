@@ -2,6 +2,8 @@
 
 A refreshable map of how large pharmaceutical companies and AI-native biotechs are using AI: which partnerships they sign and on what terms, what compute and data they have access to, which modalities and disease areas they target, what they publish, how far their AI-derived molecules have progressed, and how regulators are responding.
 
+It is an independent, general-purpose study built only from publicly available information. It is not affiliated with, commissioned by or written from the perspective of any company it covers, and it carries no employer data, criteria or recommendations.
+
 The output is a single self-contained HTML page with an industry overview, one tab per organisation, a sortable deal ledger and cross-cutting views (deal structures, compute, value-chain focus, publications, clinical progress, FDA).
 
 ## How it works
