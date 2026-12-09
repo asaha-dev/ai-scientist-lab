@@ -15,10 +15,10 @@ Working state for resuming development. Research plans live in a separate privat
 | standalone `bio-rl` repo (3 commits + pending mypy override) | `experiments/bio-rl/` | `git subtree add`, history preserved; own uv env and lock |
 | standalone `research-radar` (never committed) | `projects/research-radar/` | copied; generated `store/*.json` Git-ignored |
 | untracked `projects/causal-treatment-effects/` on `main` | `experiments/causal-treatment-effects/` | copied; generated `data/` Git-ignored |
-| standalone `biotech-landscape` repo (7 commits, 2 previously unpushed) | `projects/biotech-landscape/` | `git subtree add`, history preserved; own env for now; to be merged with `biopharma-landscape` |
-| `projects/biopharma-landscape/data/biopharma.db` | `data/databases/biopharma.db` | SQLite backup API; integrity ok, 25/25 papers; original kept |
+| standalone `biotech-landscape` repo (7 commits, 2 previously unpushed) | `projects/biotech-landscape/` | `git subtree add`, history preserved; root workspace member |
+| `projects/biopharma-landscape` (from the refactor) | retired into `projects/biotech-landscape` | removed; its OpenAlex fetch is covered by biotech-landscape's sources and its one-page Streamlit paper search was dropped (in Git history). Its 25-paper `biopharma.db` was not carried over; a backup is kept outside the repo. |
 
-`experiments/bio-rl` and `projects/research-radar` are excluded from the root uv workspace because they need their own dependency sets (bio-rl requires Python 3.12+ and will add training libraries).
+The root workspace (Python 3.12, pinned in `.python-version`) holds the shared packages and `projects/biotech-landscape`. `experiments/bio-rl` and `projects/research-radar` are excluded because they need their own dependency sets (bio-rl will add training libraries).
 
 ## Fixes made during reconciliation
 
@@ -28,8 +28,8 @@ Working state for resuming development. Research plans live in a separate privat
 
 ## Unresolved
 
-- `projects/biotech-landscape` and `projects/biopharma-landscape` overlap; merge design pending. Its curated YAML (`data/curated/`) and `tests/test_curated_data.py` are copied in but not yet committed (work in progress).
-
+- biotech-landscape's curated YAML (`data/curated/`) and `tests/test_curated_data.py` are copied in but not yet committed (step 7, work in progress, awaiting review).
+- biotech-landscape's CLI is a placeholder. When built, it should open `PaperStore` at `LocalStorage().path("databases/biotech-landscape.db")` so the store lives in the shared data root.
 - The local staged edit to `projects/biopharma-landscape/plan.md` on `main` (removing one date line) conflicts with the refactor's deletion of that file. The plan now lives in the private planning repository, so the edit is dropped.
 - `experiments/bio-rl` keeps its raw data in its own Git-ignored `data/raw`; move it to the shared `data/` root via `lab_storage` when convenient.
 - Explorer loads Cytoscape from a CDN, so it needs network access.
@@ -40,16 +40,16 @@ Working state for resuming development. Research plans live in a separate privat
 | --- | --- |
 | `uv sync --all-packages` | ok |
 | `LocalStorage().initialize()` | ok |
-| `uv run --all-packages pytest tests projects/biopharma-landscape/tests` | 18 passed |
-| `uv run ruff check packages tests` | clean |
+| `uv run --all-packages pytest tests projects/biotech-landscape/tests` | 206 passed (13 + 193) |
+| `uv run ruff check packages tests projects/biotech-landscape` | clean |
+| `mypy src/` in `projects/biotech-landscape` (strict) | clean |
 | `experiments/bio-rl`: `uv run pytest`, `uv run ruff check .` | 2 passed, clean |
 | `scripts/data_catalog.py --priority P0` | lists 13 datasets |
-| biopharma DB via `DEFAULT_DB_PATH` | resolves to shared `data/databases/`, 25 rows |
 | explorer `index.html` and `demo.json` served over HTTP | 200; not rendered in a browser |
 | `causal-treatment-effects` `generate_patients` | runs |
 | `research-radar` imports (its existing environment) | ok; no live fetch run |
 
-Not yet verified: Neo4j via `infra/local/compose.yaml` (Docker not installed in this WSL environment), schema loading, the explorer in a browser, the Streamlit apps, notebooks, GitHub Actions on the new commits.
+Not yet verified: Neo4j via `infra/local/compose.yaml` (Docker not installed in this WSL environment), schema loading, the explorer in a browser, the research-radar Streamlit app, notebooks, GitHub Actions on the new commits.
 
 ## Dataset readiness
 

@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --all-packages
-      - run: uv run --all-packages pytest tests projects/biopharma-landscape/tests
+      - run: uv run --all-packages pytest tests projects/biotech-landscape/tests
       - run: uv run ruff check packages tests
       - run: docker compose -f infra/local/compose.yaml up -d --wait
         env:
