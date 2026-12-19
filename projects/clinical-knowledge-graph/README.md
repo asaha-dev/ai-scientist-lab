@@ -27,16 +27,20 @@ Genes and proteins are distinct entities, linked by HGNC `ENCODES` assertions. I
 
 Release URLs, file sizes and SHA-256 checksums are pinned in `datasets/registry.json`. `scripts/fetch_sources.py` downloads into the shared data root and verifies against them. OmniPath carries over the licence of each resource it integrates, and some of those are non-commercial. Its web service's licence filter returned identical output for the academic and commercial settings, so OmniPath data stays local until each contributing resource is checked.
 
-## What the first validation found
+## What real releases revealed
 
-I ran each pinned release through the existing adapter (`validate_sources.py`):
+Running each pinned release through the original adapters showed that the synthetic tests had hidden their assumptions:
 
-- HGNC parsed completely, giving 20,377 gene to protein links.
-- SIGNOR failed on its first record. Chemicals are written as database `ChEBI` with id `CHEBI:17747`, and the identifier normaliser rejects the doubled namespace.
-- CIViC stopped after 3,436 of 5,030 evidence items. Functional evidence has no disease by design, and the adapter treated a disease as mandatory. A further 310 items have no Disease Ontology id.
-- OmniPath parsed every row but mislabelled 53,646 complex endpoints (`COMPLEX:…`) as UniProt accessions, and its human query returned only directed interactions.
+- SIGNOR failed on its first record. Chemicals arrive as database `ChEBI` with id `CHEBI:17747`, and the identifier normaliser rejected the doubled namespace.
+- CIViC stopped after 3,436 of 5,030 evidence items. Functional evidence has no disease by design, and the adapter treated a disease as mandatory.
+- OmniPath parsed every row but turned 53,646 complex endpoints (`COMPLEX:…`) into UniProt accessions.
 
-None of these are data errors; they are assumptions in the adapters that synthetic tests could not expose. The next step is to fix them with an explicit data-quality report per source, before any real records are loaded.
+HGNC and SIGNOR are now normalised and profiled (`quality_report.py`):
+
+- **HGNC (2026-10-06).** 45,233 approved loci give 20,377 gene to protein links. No accession is malformed, but 71 UniProt entries are shared by several genes, including readthrough loci and paralogues with identical products (not yet counted by cause). A further 1,012 pseudogene, lncRNA, immunoglobulin and T-cell receptor loci carry UniProt ids. The graph keeps every link, records the locus type on it, and never resolves a protein to a single gene.
+- **SIGNOR (Oct2026).** 43,711 of 43,727 records become assertions. The 16 rejects are 10 PubChem substance ids filed under ChEBI and 6 records with an empty required field. 77% of assertions are human, 13% carry no species, and the rest come from mouse, rat and primate cell lines; species, BTO cell and tissue context, mechanism, residue, directness and PubMed ids are queryable on every assertion. 98% cite PubMed; the remainder cite NCBI Bookshelf or nothing more specific than "Other". All but 60 of the 8,290 proteins map to an HGNC gene; the exceptions I have looked at (accessions such as P03186) look like viral proteins, which I have not yet checked systematically.
+
+The first EGFR-centred queries already show why contradictions must be kept. SIGNOR has 308 assertions on EGFR (P00533), 178 activating and 122 inhibitory, and 263 entity pairs across the release carry opposite signs. For USP8 → EGFR the records separate cleanly by mechanism: deubiquitination stabilises the receptor, while a distinct destabilisation record runs the other way. For PTPRG → EGFR both signs share the same mechanism and lack species annotation, so resolving them needs the papers rather than the graph.
 
 ## Running
 
@@ -44,11 +48,13 @@ None of these are data errors; they are assumptions in the adapters that synthet
 uv run python scripts/fetch_sources.py hgnc signor civic omnipath   # verify or fetch pinned files
 uv run python projects/clinical-knowledge-graph/validate_sources.py # adapter report per source
 uv run python projects/clinical-knowledge-graph/export_assertions.py hgnc 2026-10-06 hgnc_complete_set_2026-10-06.tsv
-uv run python projects/clinical-knowledge-graph/load_graph.py processed/hgnc/2026-10-06/assertions.jsonl
+uv run python projects/clinical-knowledge-graph/quality_report.py hgnc
+uv run python projects/clinical-knowledge-graph/load_graph.py processed/hgnc/2026-10-06/assertions.jsonl \
+  --entities processed/hgnc/2026-10-06/entities.jsonl --replace
 ```
 
 Neo4j setup and the integration tests are described in `infra/README.md`. The queries in `queries/` cover an entity's immediate neighbourhood, conflicting signs and a source-restricted export; `explorer/` is a static Cytoscape viewer that currently shows a synthetic example.
 
 ## Limitations
 
-So far only HGNC runs end to end on a real release. Its 20,377 assertions load into a local Neo4j as 40,539 entities, and loading the same release again changes nothing. The other three sources wait on the adapter fixes above, so there is no EGFR signalling or clinical subgraph yet. Patient-level data is out of scope; synthetic patient trajectories will be modelled separately. Nothing here is clinical guidance.
+HGNC and SIGNOR load end to end into a local Neo4j; CIViC and OmniPath still wait on their adapter fixes, so there is no clinical layer yet. `--replace` deletes a release's assertions before reloading it and is not atomic with the reload. Entity labels are descriptive only, so a protein may show SIGNOR's label while its gene shows HGNC's symbol. Patient-level data is out of scope; synthetic patient trajectories will be modelled separately. Nothing here is clinical guidance.

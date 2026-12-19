@@ -58,6 +58,23 @@ def load_rows(
     return sent
 
 
+DELETE_RELEASE = """
+MATCH (a:Assertion)-[:SUPPORTED_BY]->(:Source {id: $source_id})
+DETACH DELETE a
+RETURN count(a) AS deleted
+"""
+
+
+def delete_release(driver: QueryDriver, source_id: str, database: str = "neo4j") -> int:
+    """Remove one release's assertions so a re-normalised export can replace them.
+
+    Entities are kept: other sources and entity attributes may still use them.
+    Not atomic with the reload that follows; rerun the load if it fails.
+    """
+    (row,) = run_query(driver, DELETE_RELEASE, {"source_id": source_id}, database)
+    return int(row["deleted"])
+
+
 def run_query(
     driver: QueryDriver,
     cypher: str,
@@ -66,3 +83,31 @@ def run_query(
 ) -> list[dict[str, Any]]:
     records, _, _ = driver.execute_query(cypher, parameters or {}, database_=database)
     return [record.data() for record in records]
+
+
+def export_rows(
+    driver: QueryDriver, export_cypher: str, sources: list[str], database: str = "neo4j"
+) -> list[dict[str, Any]]:
+    """Rebuild canonical assertion rows (as ``Assertion.row()``) for given sources."""
+    rows = []
+    for record in run_query(driver, export_cypher, {"sources": sources}, database):
+        properties = dict(record["assertion"])
+        rows.append(
+            {
+                "id": properties.pop("id"),
+                "subject": record["subject"],
+                "predicate": properties.pop("predicate"),
+                "object": record["object"],
+                "source": record["source"],
+                "release": record["release"],
+                "record_id": record["record_id"],
+                "context": properties.pop("context", ""),
+                "sign": properties.pop("sign", None),
+                "attributes": {
+                    key: value
+                    for key, value in properties.items()
+                    if key not in {"source", "release", "record_id"}
+                },
+            }
+        )
+    return rows

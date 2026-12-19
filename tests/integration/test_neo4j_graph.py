@@ -11,7 +11,14 @@ from pathlib import Path
 
 import pytest
 from lab_biomedical import Assertion
-from lab_biomedical.graph import apply_schema, load_rows, run_query
+from lab_biomedical.entities import EntityRecord
+from lab_biomedical.graph import (
+    apply_schema,
+    delete_release,
+    export_rows,
+    load_rows,
+    run_query,
+)
 from neo4j import GraphDatabase
 
 pytestmark = pytest.mark.neo4j
@@ -31,6 +38,7 @@ FIXTURE = [
         "A1",
         '{"pmid": "1"}',
         1,
+        {"pmids": ["1"], "taxon": "NCBITaxon:9606", "direct": True},
     ),
     Assertion(
         "PytestGene:2",
@@ -172,9 +180,45 @@ def test_conflicting_signs_are_kept_and_reported(loaded):
 
 
 def test_export_round_trips_canonical_rows(loaded):
-    exported = run_query(loaded, query_text("export.cypher"), {"sources": SOURCES})
+    exported = export_rows(loaded, query_text("export.cypher"), SOURCES)
     assert exported == sorted(ROWS, key=lambda row: row["id"])
-    only_a = run_query(
-        loaded, query_text("export.cypher"), {"sources": ["pytest-a:r1"]}
-    )
+    only_a = export_rows(loaded, query_text("export.cypher"), ["pytest-a:r1"])
     assert {row["record_id"] for row in only_a} == {"A1", "A2"}
+
+
+def test_entity_attributes_attach_without_new_nodes(loaded):
+    before = counts(loaded)
+    attributes = EntityRecord(
+        "PytestGene:1", "gene", "PG1", "pytest-a", "r1", synonyms=("OLD1",)
+    )
+    load_rows(
+        loaded,
+        (PROJECT / "upsert_entities.cypher").read_text(),
+        [attributes.row(), attributes.row()],
+    )
+    assert counts(loaded) == before
+    (row,) = run_query(
+        loaded,
+        "MATCH (e:Entity {id: 'PytestGene:1'}) "
+        "RETURN e.label AS label, e.kind AS kind, e.synonyms AS synonyms",
+    )
+    assert row == {"label": "PG1", "kind": "gene", "synonyms": ["OLD1"]}
+
+
+def test_replacing_a_release_removes_stale_assertions(loaded):
+    renormalised = Assertion(
+        "PytestGene:1",
+        "up-regulates",
+        "PytestGene:2",
+        "pytest-a",
+        "r1",
+        "A1",
+        '{"pmid": "1", "species": "9606"}',
+        1,
+    )
+    assert delete_release(loaded, "pytest-a:r1") == 2
+    load_rows(loaded, (PROJECT / "upsert.cypher").read_text(), [renormalised.row()])
+    exported = export_rows(loaded, query_text("export.cypher"), ["pytest-a:r1"])
+    assert exported == [renormalised.row()]
+    other = export_rows(loaded, query_text("export.cypher"), ["pytest-b:r1"])
+    assert len(other) == 3

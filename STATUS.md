@@ -6,7 +6,8 @@ Working state for resuming development. Research plans live in a separate privat
 
 - `main`: PR #1 (the consolidation and the fixes below) was merged on 2026-12-09 as `de8561c`, with a merge commit so the imported histories are kept. CI on `main` is green.
 - Work on feature branches; merge to `main` only with the owner's approval.
-- `kg-04-05-neo4j-datasets` (2026-12-09, uncommitted at time of writing): KG-04 Neo4j validation and KG-05 source acquisition. Not merged.
+- `kg-04-05-neo4j-datasets` (2026-12-09, `2390647`, pushed; CI run 48367248442 green including the Compose Neo4j integration tests): KG-04 and KG-05. Not merged.
+- `kg-06-normalisation` (stacked on the branch above, uncommitted at time of writing): KG-06 for HGNC and SIGNOR.
 
 ## Consolidated layout
 
@@ -39,12 +40,22 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 - HGNC, SIGNOR, CIViC and OmniPath pinned in `datasets/registry.json` (URL, bytes, sha256, licence basis, citation, redistribution) and moved to D2.
 - `validate_sources.py` runs each release through its existing adapter; findings below.
 
+## KG-06 progress (branch `kg-06-normalisation`)
+
+- `Assertion` gains `attributes`: normalised, queryable qualifiers stored as node properties (`SET a += row.attributes`), while `context` keeps the original record. Assertion ids hash attributes too, so all assertion ids changed; reload with `--replace`.
+- `Reject` records and `rejects.jsonl`: an adapter given a rejects list counts unrepresentable rows instead of aborting (strict mode still raises).
+- `EntityRecord` and `upsert_entities.cypher`: labels, kinds, synonyms and cross-references as entity properties, never used to merge. HGNC supplies gene symbols; SIGNOR supplies endpoint labels and types.
+- `load_graph.py --replace` deletes a release's assertions before reloading (found when a re-normalised HGNC export doubled the release to 40,754 assertions); `--entities` loads entity attributes.
+- `export.cypher` returns node properties and `lab_biomedical.graph.export_rows` rebuilds canonical rows, attributes included.
+- SIGNOR adapter rewritten: namespaces per source database (UniProt, CHEBI, PubChem.compound, SIGNOR, RNAcentral, DrugBank), complexes/families/phenotypes kept as SIGNOR entities (not expanded to members), species/BTO/mechanism/residue/directness/PubMed as attributes, `evidence_class = molecular_mechanistic`.
+- `lab_biomedical.quality.profile_assertions` and `quality_report.py` write per-source reports to `data/results/clinical-knowledge-graph/quality/`.
+
 ## Unresolved
 
 - biotech-landscape's curated data was reviewed and committed. Ten records not yet backed by a source (one deal, one compute cluster, six clinical assets, two regulatory events) are held back locally until each is sourced; `assets.yaml` is empty until then. Six single-source deals and three profile points remain marked unverified.
 - biotech-landscape's CLI is a placeholder. When built, it should open `PaperStore` at `LocalStorage().path("databases/biotech-landscape.db")`.
 - The clinical-knowledge-graph explorer loads Cytoscape from a CDN, so it needs network access.
-- Adapter failures on real releases (KG-06): SIGNOR stops on its first record (`ChEBI` + `CHEBI:17747` makes a doubled namespace); CIViC stops after 3,436 of 5,030 items (Functional evidence has no disease; 310 items lack a DOID); OmniPath turns 53,646 `COMPLEX:` endpoints into `UniProt:COMPLEX:` without error. HGNC parses cleanly.
+- Remaining adapter failures (KG-06): CIViC stops after 3,436 of 5,030 items (Functional evidence has no disease; 310 items lack a DOID); OmniPath turns 53,646 `COMPLEX:` endpoints into `UniProt:COMPLEX:` without error. SIGNOR is fixed: 16 of 43,727 records rejected (10 PubChem substance ids filed under ChEBI, 6 with an empty required field).
 - OmniPath has no licence of its own and integrates non-commercial resources; `license=commercial` and `license=academic` returned identical files. Local use only until per-resource licences are filtered.
 - Docker is not installed in WSL (`sudo` needs the owner's password). Neo4j was validated with the Neo4j 5.26.23 Community tarball and Temurin JDK 21 in a temporary directory, not with `infra/local/compose.yaml`; CI covers the Compose path.
 - `export_signor.py` duplicates `export_assertions.py signor`. The CIViC raw adapter emits `clinical_evidence` while `clinical_evidence.cypher` expects the interchange adapter's `BIOMARKER`. `export_explorer.py` sets neither `kind` nor `evidence_type`, which the explorer's styling and filters expect. `lab_datasets.load_registry` reads a flat schema that `datasets/registry.json` does not use.
@@ -78,19 +89,30 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 | `fetch_sources.py hgnc signor civic omnipath`, second run | all files reused and checksum-verified |
 | HGNC file md5 against the GCS object hash | match |
 | HGNC 2026-10-06 export and load into Neo4j, twice | 20,377 assertions, 40,539 entities, unchanged on reload |
-| GitHub Actions on this branch | not run (branch not pushed) |
+| GitHub Actions on `kg-04-05-neo4j-datasets` | run 48367248442 green, including Neo4j integration tests on the Compose service |
+
+### 2026-12-09, branch `kg-06-normalisation`
+
+| Check | Result |
+| --- | --- |
+| root and biotech-landscape `pytest` with local Neo4j | 232 passed (8 Neo4j integration) |
+| `ruff check packages tests scripts projects/biotech-landscape projects/clinical-knowledge-graph` | clean |
+| HGNC quality report | 45,233 approved loci, 20,377 links, 0 malformed accessions, 71 accessions shared by several genes, 1,012 non-coding loci with UniProt ids, 0 rejects |
+| SIGNOR export and quality report | 43,711 assertions, 16 rejects, 263 pairs with opposite signs, 60 of 8,290 proteins without an HGNC gene, 308 EGFR assertions |
+| Neo4j load of HGNC and SIGNOR with `--replace`, then plain reload | 20,377 + 43,711 assertions, unchanged on reload |
+| EGFR neighbourhood query | 322 rows (165 upstream, 156 downstream SIGNOR; 1 HGNC) |
 
 ## Dataset readiness
 
 | Dataset | Readiness | Basis |
 | --- | --- | --- |
 | MedMCQA, MedQA-USMLE-4-options, PubMedQA (labelled) | D2 | pinned Hub revision, licence from the dataset card, files checksummed |
-| HGNC quarterly 2026-10-06 | D2 | CC0; parses with existing adapter (D3 needs the quality report) |
-| SIGNOR Oct2026 | D2 | CC BY 4.0; adapter fails on chemical identifiers |
+| HGNC quarterly 2026-10-06 | D3 | CC0; normalised, quality report, loaded |
+| SIGNOR Oct2026 | D3 | CC BY 4.0; normalised with 16 counted rejects, quality report, loaded |
 | CIViC 01-Dec-2026 (5 TSVs) | D2 | CC0; adapter stops on evidence without a disease |
 | OmniPath web service 2026-12-09 | D2 | per-resource licences, local only; complex identifiers mislabelled |
 | All other catalog entries | D0 | identified only |
 
 ## Next task
 
-KG-06: fix the SIGNOR, CIViC and OmniPath adapters against the recorded failures, write a data-quality report per source (unmapped and ambiguous identifiers, parse errors, unsupported relationship types, species/tissue context), and move sources that pass to D3. Separately, install Docker in WSL and run the integration tests through `infra/local/compose.yaml`.
+KG-06 for CIViC: accept evidence without a disease, map molecular profiles to variants and genes from the release's `MolecularProfileSummaries` and `VariantSummaries`, identify therapies, keep clinical evidence as `evidence_class = clinical`, and write the quality report. Then OmniPath (complex namespace, per-resource licence filter). Separately, install Docker in WSL and run the integration tests through `infra/local/compose.yaml`.

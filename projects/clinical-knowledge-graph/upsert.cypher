@@ -7,6 +7,7 @@ SET src.name = row.source, src.release = row.release
 MERGE (a:Assertion {id: row.id})
 SET a.predicate = row.predicate, a.sign = row.sign, a.context = row.context,
     a.source = row.source, a.release = row.release, a.record_id = row.record_id
+SET a += row.attributes
 MERGE (a)-[:SUBJECT]->(s)
 MERGE (a)-[:OBJECT]->(o)
 MERGE (a)-[:SUPPORTED_BY {record_id: row.record_id}]->(src)
