@@ -1,4 +1,5 @@
 """Export a locally staged SIGNOR release to graph-ready JSON Lines."""
+
 import argparse
 import json
 

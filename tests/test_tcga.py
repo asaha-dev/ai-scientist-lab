@@ -5,7 +5,9 @@ from lab_datasets.tcga import case_split, read_counts
 
 
 def test_counts():
-    assert read_counts(StringIO("# metadata\ngene_id\tunstranded\nN_unmapped\t1\nENSG1.1\t4\n")) == {"ENSG1.1": 4}
+    assert read_counts(
+        StringIO("# metadata\ngene_id\tunstranded\nN_unmapped\t1\nENSG1.1\t4\n")
+    ) == {"ENSG1.1": 4}
 
 
 def test_duplicate():

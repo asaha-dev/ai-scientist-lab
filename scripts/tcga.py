@@ -23,7 +23,12 @@ def main():
         manifest.parent.mkdir(parents=True, exist_ok=True)
         with manifest.open("x") as stream:
             json.dump(data, stream, indent=2)
-        print(len(data["files"]), "files;", sum(r["file_size"] for r in data["files"]), "bytes")
+        print(
+            len(data["files"]),
+            "files;",
+            sum(r["file_size"] for r in data["files"]),
+            "bytes",
+        )
         return
     rows = json.loads(manifest.read_text())["files"]
     for row in rows:
@@ -31,7 +36,11 @@ def main():
     root = storage.path("raw/tcga")
     root.mkdir(parents=True, exist_ok=True)
     total = sum(r["file_size"] for r in rows)
-    if not math.isfinite(a.max_gb) or not 0 < a.max_gb <= 1000 or total > min(a.max_gb * 10**9, shutil.disk_usage(root).free):
+    if (
+        not math.isfinite(a.max_gb)
+        or not 0 < a.max_gb <= 1000
+        or total > min(a.max_gb * 10**9, shutil.disk_usage(root).free)
+    ):
         p.error("Download exceeds budget or free disk")
     for row in rows:
         print(download(row, root))

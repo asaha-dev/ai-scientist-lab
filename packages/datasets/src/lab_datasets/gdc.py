@@ -1,4 +1,5 @@
 """Bounded open-access GDC acquisition."""
+
 import hashlib
 import json
 import re
@@ -9,7 +10,10 @@ from uuid import UUID
 
 API = "https://api.gdc.cancer.gov"
 MODALITIES = {
-    "rna": {"data_type": "Gene Expression Quantification", "analysis.workflow_type": "STAR - Counts"},
+    "rna": {
+        "data_type": "Gene Expression Quantification",
+        "analysis.workflow_type": "STAR - Counts",
+    },
     "mutation": {"data_type": "Masked Somatic Mutation"},
     "copy-number": {"data_type": "Gene Level Copy Number"},
     "clinical": {"data_category": "Clinical"},
@@ -17,7 +21,11 @@ MODALITIES = {
 
 
 def query(endpoint, payload=None):
-    req = Request(API + endpoint, data=json.dumps(payload).encode() if payload is not None else None, headers={"Content-Type": "application/json"})
+    req = Request(
+        API + endpoint,
+        data=json.dumps(payload).encode() if payload is not None else None,
+        headers={"Content-Type": "application/json"},
+    )
     with urlopen(req, timeout=60) as response:
         return json.load(response)
 
@@ -28,19 +36,40 @@ def validate(row):
     name = row["file_name"]
     if not name or name in (".", "..") or "/" in name or chr(92) in name:
         raise ValueError("Unsafe filename")
-    if not re.fullmatch("[0-9a-fA-F]{32}", row["md5sum"]) or type(row["file_size"]) is not int or row["file_size"] < 0:
+    if (
+        not re.fullmatch("[0-9a-fA-F]{32}", row["md5sum"])
+        or type(row["file_size"]) is not int
+        or row["file_size"] < 0
+    ):
         raise ValueError("Invalid checksum or size")
 
 
 def discover(project, modality, limit):
     if not re.fullmatch("TCGA-[A-Z0-9]+", project) or not 1 <= limit <= 10000:
         raise ValueError("Invalid project or limit")
-    filters = {"access": "open", "cases.project.project_id": project, **MODALITIES[modality]}
-    payload = {"filters": {"op": "and", "content": [{"op": "in", "content": {"field": k, "value": [v]}} for k, v in filters.items()]}, "fields": "file_id,file_name,file_size,md5sum,access,data_type,cases.case_id,cases.submitter_id,associated_entities.entity_id,associated_entities.entity_type,associated_entities.case_id", "sort": "file_id:asc"}
+    filters = {
+        "access": "open",
+        "cases.project.project_id": project,
+        **MODALITIES[modality],
+    }
+    payload = {
+        "filters": {
+            "op": "and",
+            "content": [
+                {"op": "in", "content": {"field": k, "value": [v]}}
+                for k, v in filters.items()
+            ],
+        },
+        "fields": "file_id,file_name,file_size,md5sum,access,data_type,cases.case_id,cases.submitter_id,associated_entities.entity_id,associated_entities.entity_type,associated_entities.case_id",
+        "sort": "file_id:asc",
+    }
     status = query("/status")
     rows = []
     while len(rows) < limit:
-        data = query("/files", {**payload, "from": len(rows), "size": min(500, limit - len(rows))})["data"]
+        data = query(
+            "/files",
+            {**payload, "from": len(rows), "size": min(500, limit - len(rows))},
+        )["data"]
         rows.extend(data["hits"])
         if not data["hits"] or len(rows) >= data["pagination"]["total"]:
             break
@@ -50,7 +79,13 @@ def discover(project, modality, limit):
         validate(row)
     if len({r["file_id"] for r in rows}) != len(rows):
         raise ValueError("Duplicate files")
-    return {"project": project, "modality": modality, "status": status, "query": payload, "files": rows}
+    return {
+        "project": project,
+        "modality": modality,
+        "status": status,
+        "query": payload,
+        "files": rows,
+    }
 
 
 def verified(path, row):

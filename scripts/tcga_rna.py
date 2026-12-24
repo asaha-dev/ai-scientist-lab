@@ -1,4 +1,5 @@
 """Export verified STAR counts to a gene-by-file matrix and case mapping."""
+
 import argparse
 import csv
 import json
@@ -38,7 +39,14 @@ def main():
         if columns and counts.keys() != columns[0].keys():
             raise ValueError("Gene sets differ")
         columns.append(counts)
-        rows.append({"file_id": row["file_id"], "case_id": case, "split": case_split(case), "associated_entities": row.get("associated_entities", [])})
+        rows.append(
+            {
+                "file_id": row["file_id"],
+                "case_id": case,
+                "split": case_split(case),
+                "associated_entities": row.get("associated_entities", []),
+            }
+        )
     if not rows or len({r["file_id"] for r in rows}) != len(rows):
         raise ValueError("Empty or duplicate files")
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -51,7 +59,16 @@ def main():
                 writer.writerow([gene, *[c[gene] for c in columns]])
         (stage / "samples.json").write_text(json.dumps(rows, indent=2))
         (stage / "manifest.json").write_text(json.dumps(data, indent=2))
-        (stage / "qc.json").write_text(json.dumps({"genes": len(columns[0]), "files": len(rows), "cases": len({r["case_id"] for r in rows})}, indent=2))
+        (stage / "qc.json").write_text(
+            json.dumps(
+                {
+                    "genes": len(columns[0]),
+                    "files": len(rows),
+                    "cases": len({r["case_id"] for r in rows}),
+                },
+                indent=2,
+            )
+        )
         stage.rename(output)
 
 

@@ -17,6 +17,7 @@ jobs:
       - run: uv sync --all-packages --locked
       - run: uv run --all-packages pytest tests projects/biotech-landscape/tests
       - run: uv run ruff check packages tests scripts projects/biotech-landscape projects/biomedical-knowledge-graph
+      - run: uv run ruff format --check packages tests scripts projects/biotech-landscape projects/biomedical-knowledge-graph
 
       # Experiments with their own environments and locks.
       - name: bio-rl

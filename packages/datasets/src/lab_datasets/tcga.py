@@ -1,4 +1,5 @@
 """RNA parsing and stable case-level split assignment."""
+
 import csv
 import hashlib
 
@@ -25,5 +26,7 @@ def read_counts(stream):
 
 
 def case_split(case_id, seed="tcga-v1"):
-    value = int(hashlib.sha256(f"{seed}:{case_id}".encode()).hexdigest()[:16], 16) / 2**64
+    value = (
+        int(hashlib.sha256(f"{seed}:{case_id}".encode()).hexdigest()[:16], 16) / 2**64
+    )
     return "train" if value < 0.8 else "validation" if value < 0.9 else "test"

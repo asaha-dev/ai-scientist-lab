@@ -27,5 +27,15 @@ class LocalStorage:
         return result
 
     def initialize(self) -> None:
-        for name in ("raw", "processed", "indexes", "databases", "models", "checkpoints", "graphs", "results", "backups"):
+        for name in (
+            "raw",
+            "processed",
+            "indexes",
+            "databases",
+            "models",
+            "checkpoints",
+            "graphs",
+            "results",
+            "backups",
+        ):
             self.path(name).mkdir(parents=True, exist_ok=True)
