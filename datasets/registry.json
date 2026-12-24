@@ -162,6 +162,24 @@
           "sha256": "d49a6dea08cfb368a594dbc601f938e06a3c9feafd1c6f362e0e9522fdb6550d"
         }
       ]
+    },
+    {
+      "id": "drug-crosswalk",
+      "source": "NCI EVS REST API (https://api-evsrest.nci.nih.gov/api/v1/concept/ncit) and Wikidata Query Service (https://query.wikidata.org/sparql)",
+      "revision": "2026-12-24",
+      "license": "CC-BY-4.0 (NCIt properties); CC0-1.0 (Wikidata)",
+      "license_basis": "evs.nci.nih.gov/ftp1/NCI_Thesaurus/ThesaurusTermsofUse.htm: 'The NCI Thesaurus is released under the Creative Commons Attribution 4.0 International license (CC BY 4.0)'; checked 2026-12-24. Wikidata structured data is CC0 (wikidata.org/wiki/Wikidata:Licensing).",
+      "citation": "NCI Thesaurus, National Cancer Institute Enterprise Vocabulary Services (CC BY 4.0); Wikidata (CC0). Identifier cross-references only.",
+      "redistribution": "permitted (CC BY 4.0 with attribution to NCIt; CC0)",
+      "storage_key": "raw/drug-crosswalk/2026-12-24",
+      "files": [
+        {
+          "path": "raw/drug-crosswalk/2026-12-24/ncit-wikidata.json",
+          "retrieval": "projects/clinical-knowledge-graph/fetch_drug_crosswalk.py (NCIt CHEBI_ID and FDA_UNII_Code for CIViC 01-Dec-2026 therapy NCIt codes; Wikidata items by UNII; retrieved 2026-12-24)",
+          "bytes": 71249,
+          "sha256": "abad7b1a1f1764edf9e8da822d3163c6cb3fb5b880187e33e04f2715a1c47fcc"
+        }
+      ]
     }
   ]
 }

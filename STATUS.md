@@ -65,6 +65,14 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 - Explorer: `--clinical` adds EGFR's CIViC layer (variants, profiles, 210 projected edges); Layer filter; clinical colours; CIViC evidence links; species filter applies to molecular records only; rings by hop distance from the focus.
 - `quality_report.py civic` adds a CIViC profile (evidence types and levels, disease and therapy coverage, compound profiles, gene mapping, sensitivity/resistance conflicts, EGFR subset).
 
+## Drug crosswalk (uncommitted, on `kg-09-egfr-explorer`)
+
+- `fetch_drug_crosswalk.py`: dated snapshot (2026-12-24, 71,249 bytes, pinned with a `retrieval` field) of NCIt CHEBI_ID and FDA UNII properties for the 365 NCIt codes on CIViC therapies (NCI EVS API, CC BY 4.0, licence page checked 2026-12-24) and the Wikidata items carrying those UNIIs (CC0).
+- `lab_biomedical.drug_crosswalk`: SAME_AS assertions from CIViC therapies to SIGNOR drugs; identifiers only, links only to exported entities, a therapy reaching two graph entities is rejected. Export: `export_assertions.py drug-crosswalk 2026-12-24 --civic ... --targets ...`.
+- `queries/mechanism_to_clinic.cypher`: SIGNOR inhibition of a protein joined through SAME_AS to CIViC predictive evidence on the gene's profiles (excluded variants not followed).
+- Explorer: `--crosswalk` draws a linked CIViC therapy and SIGNOR drug as one node ("Same drug in CIViC").
+- `pyproject.toml`: `pythonpath = ["tests"]`, so the integration tests import the adapter fixtures when run on their own (previously they depended on the full suite importing them first).
+
 ## Unresolved
 
 - biotech-landscape's curated data was reviewed and committed. Ten records not yet backed by a source (one deal, one compute cluster, six clinical assets, two regulatory events) are held back locally until each is sourced; `assets.yaml` is empty until then. Six single-source deals and three profile points remain marked unverified.
@@ -132,6 +140,20 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 | jsdom + headless Cytoscape on lab and blog explorer pages | layer, species, relation and conflict counts match the export; CIViC links; gene ← variant ← profile chain |
 | Explorer viewed in a browser by the owner | molecular layer checked; clinical layer not yet viewed |
 
+### 2026-12-24, drug crosswalk (local Neo4j 5.26.23 tarball, reinstalled)
+
+| Check | Result |
+| --- | --- |
+| `ruff check` (CI scope), `ruff format --check` on changed files | clean |
+| root and biotech-landscape `pytest` with local Neo4j | 251 passed (10 Neo4j integration, incl. the mechanism-to-clinic join and its removal without SAME_AS) |
+| same, no Neo4j | 241 passed, 1 skipped (integration module) |
+| Crosswalk export | 146 SAME_AS of 365 NCIt-coded therapies, 0 rejects; 60 both routes (agreeing), 85 Wikidata only, 1 NCIt only; targets 127 ChEBI, 11 DrugBank, 8 PubChem |
+| `fetch_sources.py hgnc signor civic drug-crosswalk` | 9 files verified against pinned sha256 |
+| Neo4j load of all four with `--replace`, then integration tests | 160,859 nodes, 247,761 relationships (78,268 entities, 82,587 assertions, 4 sources); unchanged after reload and after the test run |
+| `mechanism_to_clinic.cypher`, EGFR, levels A–B | 10 drug–significance groups over 69 evidence items (gefitinib, erlotinib, afatinib, lapatinib, cetuximab, panitumumab); identical to a plain-Python join over the JSONL |
+| Explorer export with `--crosswalk` | 446 nodes (8 drugs shown once instead of twice), 806 edges, no dangling endpoints |
+| Entity-graph shape (networkx over the four processed releases; throwaway script, not yet in the repo) | 53,329 of 78,268 entities linked; 72,284 entity pairs; degree median 1, mean 2.7, p99 24, max 625 (DOID:14175); 11,996 components, largest 28,961; median shortest path 6 (300 sources, seed 0); 178 / 3,031 / 11,272 / 19,779 entities within 1–4 hops of EGFR; Neo4j store 174 MB |
+
 ## Dataset readiness
 
 | Dataset | Readiness | Basis |
@@ -140,9 +162,10 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 | HGNC quarterly 2026-10-06 | D3 | CC0; normalised, quality report, loaded |
 | SIGNOR Oct2026 | D3 | CC BY 4.0; normalised with 16 counted rejects, quality report, loaded |
 | CIViC 01-Dec-2026 (5 TSVs) + API therapy snapshot 2026-12-19 | D3 | CC0; evidence-centred adapter, 1 counted reject, quality report, loaded |
+| Drug crosswalk snapshot 2026-12-24 (NCIt + Wikidata) | D3 | CC BY 4.0 / CC0; identifier-only adapter, 0 rejects, loaded |
 | OmniPath web service 2026-12-09 | D2 | per-resource licences, local only; complex identifiers mislabelled |
 | All other catalog entries | D0 | identified only |
 
 ## Next task
 
-View the clinical layer in the browser; commit the explorer and CIViC work as two commits; extend the EGFR post with the clinical layer before publishing. Then Then OmniPath (complex namespace, per-resource licence filter), and install Docker in WSL for the Compose path.
+View the clinical layer in the browser; commit the explorer, CIViC and drug-crosswalk work as three commits; finish the EGFR post review before publishing. Then KG-08 validation against a mechanism reference, Then OmniPath (complex namespace, per-resource licence filter), and install Docker in WSL for the Compose path.

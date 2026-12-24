@@ -24,6 +24,7 @@ Genes and proteins are distinct entities, linked by HGNC `ENCODES` assertions. I
 | SIGNOR | Oct2026 | CC BY 4.0 | signed, directed, curated causal interactions |
 | CIViC | monthly 01-Dec-2026 | CC0 | clinical evidence for cancer variants |
 | OmniPath | web service snapshot 2026-12-09 | per original resource | integrated signalling interactions |
+| Drug crosswalk | NCIt and Wikidata snapshot 2026-12-24 | CC BY 4.0 (NCIt), CC0 (Wikidata) | CIViC therapy to SIGNOR drug identity links |
 
 Release URLs, file sizes and SHA-256 checksums are pinned in `datasets/registry.json`. `scripts/fetch_sources.py` downloads into the shared data root and verifies against them. OmniPath carries over the licence of each resource it integrates, and some of those are non-commercial. Its web service's licence filter returned identical output for the academic and commercial settings, so OmniPath data stays local until each contributing resource is checked.
 
@@ -46,21 +47,38 @@ The first EGFR-centred queries already show why contradictions must be kept. SIG
 
 For algorithms and views that need simple edges, `queries/clinical_projection.cypher` (and `lab_biomedical.subgraph.clinical_layer` in Python) projects evidence nodes to profile → therapy edges under an explicit rule (evidence types, levels). On level A–B predictive evidence it reproduces the expected EGFR picture: L858R and exon 19 deletions with sensitivity to gefitinib, erlotinib and afatinib; T790M with resistance to gefitinib and response to osimertinib. Eleven profile–therapy–disease groups across CIViC carry both sensitivity and resistance; three involve EGFR, including T790M with afatinib and with dacomitinib in non-small cell lung cancer.
 
+CIViC and SIGNOR identify drugs in different namespaces (NCIt codes against ChEBI, PubChem and DrugBank ids), so without a link the two layers meet only at genes. `fetch_drug_crosswalk.py` snapshots two published identifier routes (NCIt's own ChEBI property, and NCIt → FDA UNII → Wikidata → ChEBI, DrugBank or PubChem), and `lab_biomedical.drug_crosswalk` turns them into `SAME_AS` assertions: no name comparison, links only to entities already in the graph, and a therapy reaching two graph entities is rejected. The 2026-12-24 snapshot links 146 of the 365 NCIt-coded therapies with no rejects; 60 links are reached by both routes, which agree. `queries/mechanism_to_clinic.cypher` then joins SIGNOR inhibition to CIViC evidence: for EGFR at levels A–B it returns gefitinib, erlotinib, afatinib, lapatinib, cetuximab and panitumumab across 69 evidence items, each row carrying the SIGNOR records and the CIViC evidence behind it. Details and known misses are in `docs/clinical-crosswalks.md`.
+
 ## Running
 
+The full build, in dependency order (about 45 MB of downloads). The two API snapshots are produced by scripts rather than downloaded; `fetch_sources.py` verifies them when present and otherwise names the script, and a new snapshot gets its own date and checksum.
+
 ```bash
-uv run python scripts/fetch_sources.py hgnc signor civic omnipath   # verify or fetch pinned files
-uv run python projects/clinical-knowledge-graph/validate_sources.py # adapter report per source
-uv run python projects/clinical-knowledge-graph/export_assertions.py hgnc 2026-10-06 hgnc_complete_set_2026-10-06.tsv
-uv run python projects/clinical-knowledge-graph/quality_report.py hgnc
-uv run python projects/clinical-knowledge-graph/export_assertions.py civic 01-Dec-2026 \
+K=projects/clinical-knowledge-graph
+uv sync --all-packages
+uv run python scripts/fetch_sources.py hgnc signor civic drug-crosswalk  # fetch + verify sha256
+uv run python $K/fetch_civic_therapies.py                    # only if the CIViC snapshot is absent
+uv run python $K/export_assertions.py hgnc 2026-10-06 hgnc_complete_set_2026-10-06.tsv
+uv run python $K/export_assertions.py signor Oct2026 Oct2026_release.txt
+uv run python $K/export_assertions.py civic 01-Dec-2026 \
   --therapies raw/civic/api-2026-12-19/evidence-therapies.json
-uv run python projects/clinical-knowledge-graph/load_graph.py processed/hgnc/2026-10-06/assertions.jsonl \
-  --entities processed/hgnc/2026-10-06/entities.jsonl --replace
+uv run python $K/fetch_drug_crosswalk.py --civic processed/civic/01-Dec-2026  # only if absent
+uv run python $K/export_assertions.py drug-crosswalk 2026-12-24 \
+  --civic processed/civic/01-Dec-2026 --targets processed/signor/Oct2026
+uv run python $K/quality_report.py signor                     # optional profiles per source
+
+# Neo4j (infra/README.md): NEO4J_URI and NEO4J_PASSWORD in the environment
+for s in hgnc/2026-10-06 signor/Oct2026 civic/01-Dec-2026; do
+  uv run --all-packages python $K/load_graph.py processed/$s/assertions.jsonl \
+    --entities processed/$s/entities.jsonl --replace
+done
+uv run --all-packages python $K/load_graph.py processed/drug-crosswalk/2026-12-24/assertions.jsonl --replace
 ```
+
+The loaded graph has 160,859 nodes and 247,761 relationships (78,268 entities, 82,587 assertions, 4 sources); reloading any release leaves the counts unchanged.
 
 Neo4j setup and the integration tests are described in `infra/README.md`. The queries in `queries/` cover an entity's immediate neighbourhood, conflicting signs and a source-restricted export; `explorer/` is a static Cytoscape viewer; `export_explorer.py` writes a licence-checked neighbourhood for it (see `explorer/README.md`). The EGFR export has a molecular layer (309 SIGNOR and HGNC assertions; it makes the USP8–EGFR feedback visible: EGFR activates USP8 while USP8 both stabilises and down-regulates EGFR) and a clinical layer (EGFR's CIViC variants and profiles, with 210 projected profile → therapy edges that each summarise their evidence items).
 
 ## Limitations
 
-HGNC, SIGNOR and CIViC load end to end into a local Neo4j; OmniPath still waits on its adapter fix and per-resource licence filter. CIViC profile logic is read from profile names, which covers AND, OR, NOT and brackets in this release but is not a full parser. EGFR fusions reach the gene through `FUSION_PARTNER` and are not yet in the explorer's clinical layer. `--replace` deletes a release's assertions before reloading it and is not atomic with the reload. Entity labels are descriptive only, so a protein may show SIGNOR's label while its gene shows HGNC's symbol. Patient-level data is out of scope; synthetic patient trajectories will be modelled separately. Nothing here is clinical guidance.
+HGNC, SIGNOR, CIViC and the drug crosswalk load end to end into a local Neo4j; the crosswalk covers 146 of 447 CIViC therapies, and drugs absent from SIGNOR (osimertinib among them) stay clinical-only; OmniPath still waits on its adapter fix and per-resource licence filter. CIViC profile logic is read from profile names, which covers AND, OR, NOT and brackets in this release but is not a full parser. EGFR fusions reach the gene through `FUSION_PARTNER` and are not yet in the explorer's clinical layer. `--replace` deletes a release's assertions before reloading it and is not atomic with the reload. Entity labels are descriptive only, so a protein may show SIGNOR's label while its gene shows HGNC's symbol. Patient-level data is out of scope; synthetic patient trajectories will be modelled separately. Nothing here is clinical guidance.

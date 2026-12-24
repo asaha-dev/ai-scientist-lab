@@ -257,3 +257,53 @@ def test_clinical_projection_keeps_combinations_flagged(driver):
         assert projected[0]["diseases"] == ["PytestDOID:1324"]
     finally:
         driver.execute_query(CLEANUP)
+
+
+def test_mechanism_to_clinic_joins_through_same_as(driver):
+    """A drug inhibiting EGFR (molecular fixture) reaches CIViC-shaped evidence on an
+    EGFR profile only through its SAME_AS link; ids are moved into Pytest*."""
+    from lab_biomedical import Assertion
+    from lab_biomedical.civic import parse_civic
+    from lab_biomedical.drug_crosswalk import parse_drug_crosswalk
+    from test_biomedical_adapters import ENTREZ, RELEASE, THERAPIES
+
+    snapshot = {
+        "ncit": {"concepts": {"C1": {"name": "Drug A", "CHEBI_ID": "CHEBI:1"}}},
+        "wikidata": {"rows": []},
+    }
+    inhibition = Assertion("CHEBI:1", "down-regulates activity", "UniProt:P00533",
+                           "pytest-signor", "r1", "PYTEST-1", sign=-1)  # fmt: skip
+    links = parse_drug_crosswalk(
+        snapshot, {"CIViC.therapy:7": "C1"}, {"CHEBI:1"}, "r1", []
+    )
+    assertions = [*parse_civic(RELEASE, THERAPIES, ENTREZ, "r1", []), inhibition]
+    rows = []
+    for assertion in [*assertions, *links]:
+        row = assertion.row()
+        row |= {
+            "subject": "Pytest" + row["subject"],
+            "object": "Pytest" + row["object"],
+        }
+        if not row["source"].startswith("pytest-"):  # so CLEANUP removes it
+            row["source"] = "pytest-" + row["source"]
+        rows.append(row)
+    driver.execute_query(CLEANUP)
+    try:
+        apply_schema(driver, (PROJECT / "schema.cypher").read_text())
+        load_rows(driver, (PROJECT / "upsert.cypher").read_text(), rows)
+        params = {"target": "PytestUniProt:P00533", "gene": "PytestHGNC:3236",
+                  "levels": ["B"]}  # fmt: skip
+        found = run_query(driver, query_text("mechanism_to_clinic.cypher"), params)
+        assert [(r["drug"], r["significance"], r["evidence_items"]) for r in found] == [
+            ("PytestCHEBI:1", "Sensitivity/Response", 1)
+        ]
+        assert found[0]["mechanism_records"] == ["pytest-signor:PYTEST-1"]
+        assert found[0]["link_routes"] == ["ncit"]
+        driver.execute_query(
+            "MATCH (a:Assertion {predicate: 'SAME_AS'})-[:SUBJECT]->(e:Entity) "
+            "WHERE e.id STARTS WITH 'Pytest' DETACH DELETE a"
+        )
+        unlinked = run_query(driver, query_text("mechanism_to_clinic.cypher"), params)
+        assert unlinked == []  # no name matching: without the link, no join
+    finally:
+        driver.execute_query(CLEANUP)

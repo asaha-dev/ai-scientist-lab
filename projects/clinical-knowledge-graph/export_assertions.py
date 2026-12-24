@@ -4,6 +4,9 @@ Most sources are a single file: `export_assertions.py signor Oct2026 Oct2026_rel
 CIViC reads its whole release directory plus a therapy snapshot and HGNC's
 Entrez cross-references:
 `export_assertions.py civic 01-Dec-2026 --therapies raw/civic/api-2026-12-19/evidence-therapies.json`
+The drug crosswalk links exported CIViC therapies to exported molecular-layer
+drugs, so it runs after both:
+`export_assertions.py drug-crosswalk 2026-12-24 --civic processed/civic/01-Dec-2026 --targets processed/signor/Oct2026`
 """
 
 import argparse
@@ -19,6 +22,7 @@ from lab_biomedical.civic import (
 )
 from lab_biomedical.clinical import parse_clinical_evidence
 from lab_biomedical.crosswalk import parse_crosswalk
+from lab_biomedical.drug_crosswalk import parse_drug_crosswalk, therapy_ncit
 from lab_biomedical.hgnc import parse_hgnc, parse_hgnc_genes
 from lab_biomedical.omnipath import parse_omnipath
 from lab_biomedical.signor import parse_signor, parse_signor_entities
@@ -35,7 +39,7 @@ PARSERS = {
     "clinical": parse_clinical_evidence,
     "crosswalk": parse_crosswalk,
 }
-SOURCES = [*PARSERS, "civic"]
+SOURCES = [*PARSERS, "civic", "drug-crosswalk"]
 
 
 def write_jsonl(target, rows) -> None:
@@ -74,6 +78,25 @@ def export_civic(storage, release: str, therapies_key: str, hgnc_release: str, r
     return assertions, parse_civic_entities(data, therapies, release)
 
 
+def read_jsonl(path):
+    with path.open(encoding="utf-8") as stream:
+        yield from (json.loads(line) for line in stream if line.strip())
+
+
+def export_drug_crosswalk(
+    storage, release: str, civic: str, targets: list[str], rejects
+):
+    snapshot_path = storage.path(f"raw/drug-crosswalk/{release}/ncit-wikidata.json")
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    therapies = therapy_ncit(read_jsonl(storage.path(f"{civic}/entities.jsonl")))
+    known = {
+        entity["id"]
+        for key in targets
+        for entity in read_jsonl(storage.path(f"{key}/entities.jsonl"))
+    }
+    return parse_drug_crosswalk(snapshot, therapies, known, release, rejects)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("source", choices=SOURCES)
@@ -81,6 +104,12 @@ def main() -> None:
     parser.add_argument("filename", nargs="?", help="input file (not used for civic)")
     parser.add_argument("--therapies", help="civic: API therapy snapshot key")
     parser.add_argument("--hgnc-release", default="2026-10-06")
+    parser.add_argument("--civic", help="drug-crosswalk: processed/civic/<release>")
+    parser.add_argument(
+        "--targets",
+        action="append",
+        help="drug-crosswalk: processed/<source>/<release>",
+    )
     args = parser.parse_args()
     storage = LocalStorage()
     output = f"processed/{args.source}/{args.release}"
@@ -91,6 +120,14 @@ def main() -> None:
             parser.error("civic needs --therapies")
         assertions, entities = export_civic(
             storage, args.release, args.therapies, args.hgnc_release, rejects
+        )
+    elif args.source == "drug-crosswalk":
+        if not (args.civic and args.targets):
+            parser.error("drug-crosswalk needs --civic and --targets")
+        assertions = list(
+            export_drug_crosswalk(
+                storage, args.release, args.civic, args.targets, rejects
+            )
         )
     else:
         if not args.filename:

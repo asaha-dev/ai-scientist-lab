@@ -126,3 +126,29 @@ def test_civic_snapshot_follows_cursor_and_surfaces_api_errors():
     assert cursors == [None, "c1"]
     with pytest.raises(RuntimeError, match="CIViC API error"):
         fetcher.fetch_items(lambda payload: {"errors": ["boom"]})
+
+
+def test_linked_drug_is_one_node_only_when_both_are_exported():
+    elements = [
+        {"data": {"id": "CHEBI:1", "label": "drug"}},
+        {"data": {"id": "CIViC.therapy:9", "label": "Drug"}},
+        {"data": {"id": "CIViC.profile:5", "label": "profile"}},
+        {
+            "data": {
+                "id": "e1",
+                "source": "CIViC.profile:5",
+                "target": "CIViC.therapy:9",
+            }
+        },
+    ]
+    links = [
+        {"subject": "CIViC.therapy:9", "predicate": "SAME_AS", "object": "CHEBI:1"},
+        {"subject": "CIViC.therapy:8", "predicate": "SAME_AS", "object": "CHEBI:2"},
+    ]
+    merged = export_explorer.merge_linked(elements, links)
+    nodes = {e["data"]["id"]: e["data"] for e in merged if "source" not in e["data"]}
+    edge = next(e["data"] for e in merged if "source" in e["data"])
+    assert set(nodes) == {"CHEBI:1", "CIViC.profile:5"}
+    assert nodes["CHEBI:1"]["same_as"] == ["CIViC.therapy:9"]
+    assert edge["target"] == "CHEBI:1"
+    assert elements[1]["data"]["id"] == "CIViC.therapy:9"  # input left unmodified

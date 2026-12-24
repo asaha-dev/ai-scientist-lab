@@ -124,6 +124,40 @@ def projected_elements(
     return elements
 
 
+def merge_linked(
+    elements: list[dict[str, Any]], links: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Show a CIViC therapy and its SAME_AS molecular drug as one node.
+
+    Only when both are in the export: the molecular id is kept, the therapy id
+    is listed under same_as, and edges are re-pointed. The graph itself keeps
+    the two entities and the SAME_AS assertion; this is a display choice.
+    """
+    present = {e["data"]["id"] for e in elements if "source" not in e["data"]}
+    merged = {
+        row["subject"]: row["object"]
+        for row in links
+        if row["predicate"] == "SAME_AS"
+        and row["subject"] in present
+        and row["object"] in present
+    }
+    aliases: dict[str, list[str]] = {}
+    for therapy, drug in sorted(merged.items()):
+        aliases.setdefault(drug, []).append(therapy)
+    result = []
+    for element in elements:
+        data = dict(element["data"])
+        if "source" in data:
+            data["source"] = merged.get(data["source"], data["source"])
+            data["target"] = merged.get(data["target"], data["target"])
+        elif data["id"] in merged:
+            continue
+        elif data["id"] in aliases:
+            data["same_as"] = aliases[data["id"]]
+        result.append({**element, "data": data})
+    return result
+
+
 def unique_nodes(elements: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Keep the first element per node id; Cytoscape rejects duplicate ids."""
     seen: set[str] = set()
@@ -161,6 +195,10 @@ def main() -> None:
     parser.add_argument(
         "--clinical",
         help="processed/civic/<release>: add the clinical layer for the focus genes",
+    )
+    parser.add_argument(
+        "--crosswalk",
+        help="processed/drug-crosswalk/<release>: show linked drugs as one node",
     )
     parser.add_argument("--limit", type=int, default=2000)
     args = parser.parse_args()
@@ -206,6 +244,15 @@ def main() -> None:
             {"source": source, "release": release, "licence": entry["license"],
              "citation": entry["citation"], "homepage": entry["source"]}
         )  # fmt: skip
+    links: list[dict[str, Any]] = []
+    if args.crosswalk:
+        _, source, release = Path(args.crosswalk).parts[-3:]
+        entry = permitted_release(registry, source, release)
+        links = list(read_jsonl(storage.path(args.crosswalk) / "assertions.jsonl"))
+        sources.append(
+            {"source": source, "release": release, "licence": entry["license"],
+             "citation": entry["citation"], "homepage": entry["source"]}
+        )  # fmt: skip
     if len(rows) + len(clinical) > args.limit:
         raise SystemExit(
             f"{len(rows)} assertions exceed --limit {args.limit}; narrow the focus"
@@ -218,8 +265,11 @@ def main() -> None:
         "focus": sorted(focus),
         "sources": sources,
         "elements": unique_nodes(
-            to_elements(rows, labels, focus)
-            + projected_elements(clinical, labels, focus)
+            merge_linked(
+                to_elements(rows, labels, focus)
+                + projected_elements(clinical, labels, focus),
+                links,
+            )
         ),
     }
     target = storage.path(args.output)

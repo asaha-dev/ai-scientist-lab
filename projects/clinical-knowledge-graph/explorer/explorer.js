@@ -127,6 +127,10 @@ function identifierLink(id) {
   return document.createTextNode(id);
 }
 
+/* Linked by identifier (NCIt, with ChEBI, DrugBank or PubChem via NCIt and
+   Wikidata); see the drug-crosswalk source in the footer. */
+function civicTherapyLabel(id) { return id.replace("CIViC.therapy:", "CIViC therapy "); }
+
 function row(list, term, value) {
   if (value === undefined || value === null || value === "" ||
       (Array.isArray(value) && value.length === 0)) return;
@@ -142,6 +146,7 @@ function showDetails(element) {
   if (element.isNode()) {
     row(list, "Label", d.label);
     row(list, "Identifier", identifierLink(d.id));
+    row(list, "Same drug in CIViC", d.same_as ? d.same_as.map(civicTherapyLabel).join(", ") : "");
     row(list, "Kind", d.kind);
     row(list, "Assertions (loaded)", element.connectedEdges().length);
   } else if (d.projected) {

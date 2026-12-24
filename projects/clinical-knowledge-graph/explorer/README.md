@@ -2,13 +2,14 @@
 
 A read-only Cytoscape view of a bounded export in two layers. Molecular edges are single source assertions, coloured by sign (green activating, red inhibitory with a flat head, grey unsigned). Clinical edges (`--clinical`) are projections of CIViC evidence for each profile and therapy (teal response, orange resistance), reached from the focus gene through dotted variant and profile links; excluded variants (`AND NOT …`) are never followed. Dashed lines mark pairs with opposite sign or significance. Filters cover layer, source release, relationship, sign, species (molecular records only) and conflicts; selecting an edge shows mechanism, residue, species, BTO cell and tissue context, PubMed links and the source record. There are no live Neo4j queries. Cytoscape.js 3.30.4 loads from a CDN, so the page needs network access unless it is vendored.
 
-Export a neighbourhood from processed releases (run `export_assertions.py` first). The exporter only accepts releases pinned in `datasets/registry.json` with redistribution permitted, refuses OmniPath, and embeds each source's licence and citation:
+Export a neighbourhood from processed releases (run `export_assertions.py` first). The exporter only accepts releases pinned in `datasets/registry.json` with redistribution permitted, refuses OmniPath, and embeds each source's licence and citation. With `--crosswalk`, a CIViC therapy and its SAME_AS molecular drug are drawn as one node when both are in the export (the node lists the CIViC therapy under "Same drug in CIViC"); the graph keeps both entities and the link:
 
 ```bash
 uv run python projects/clinical-knowledge-graph/export_explorer.py \
   results/clinical-knowledge-graph/explorer/egfr.json \
   --input processed/signor/Oct2026 --input processed/hgnc/2026-10-06 \
   --clinical processed/civic/01-Dec-2026 \
+  --crosswalk processed/drug-crosswalk/2026-12-24 \
   --focus UniProt:P00533 --focus HGNC:3236
 ```
 
