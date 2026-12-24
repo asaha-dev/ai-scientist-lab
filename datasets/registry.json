@@ -139,6 +139,7 @@
         },
         {
           "path": "raw/civic/api-2026-12-19/evidence-therapies.json",
+          "url": "https://github.com/asaha-dev/ai-scientist-lab/releases/download/kg-snapshots-2026-12-24/civic-evidence-therapies-2026-12-19.json",
           "retrieval": "projects/clinical-knowledge-graph/fetch_civic_therapies.py (CIViC GraphQL evidenceItems, accepted, retrieved 2026-12-19); joined to the 01-Dec-2026 release by evidence id",
           "bytes": 719645,
           "sha256": "97cb6bf15ff0b71431962a71f5a586ecfb8b71d4639a46e2fdfae4614c370c66"
@@ -175,6 +176,7 @@
       "files": [
         {
           "path": "raw/drug-crosswalk/2026-12-24/ncit-wikidata.json",
+          "url": "https://github.com/asaha-dev/ai-scientist-lab/releases/download/kg-snapshots-2026-12-24/drug-crosswalk-ncit-wikidata-2026-12-24.json",
           "retrieval": "projects/clinical-knowledge-graph/fetch_drug_crosswalk.py (NCIt CHEBI_ID and FDA_UNII_Code for CIViC 01-Dec-2026 therapy NCIt codes; Wikidata items by UNII; retrieved 2026-12-24)",
           "bytes": 71249,
           "sha256": "abad7b1a1f1764edf9e8da822d3163c6cb3fb5b880187e33e04f2715a1c47fcc"

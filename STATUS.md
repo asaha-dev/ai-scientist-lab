@@ -57,7 +57,7 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 - Explorer page: colour by entity kind and sign, dashed conflicting pairs, filters for source, relationship, sign, species and conflicts, details with PubMed/UniProt/HGNC/ChEBI links built from validated ids, source attribution. `?data=` takes a same-origin relative path; `explorer/local` is a Git-ignored symlink to the export folder.
 - Checked with jsdom and headless Cytoscape 3.30.4 against the real EGFR export (load, every filter, details links, text-only rendering of hostile input); not yet viewed in a real browser.
 
-## CIViC clinical layer (uncommitted, on `kg-09-egfr-explorer` alongside the explorer work)
+## CIViC clinical layer (merged to `main` 2026-12-24, `8a9b6e4`)
 
 - `lab_biomedical.civic` rewritten: each accepted evidence item is a node with HAS_PROFILE, IN_DISEASE and WITH_THERAPY assertions carrying type, direction, significance, level and citation (`evidence_class = clinical`, unsigned); profile -HAS_VARIANT-> variant (role component/excluded, profile logic read from names with AND, OR, NOT and brackets) -VARIANT_OF-> HGNC gene via Entrez cross-references; fusions -FUSION_PARTNER-> partner genes. Pure functions over read rows; rejects counted.
 - `fetch_civic_therapies.py`: dated GraphQL snapshot of accepted evidence therapies (5,061 items, `raw/civic/api-2026-12-19/evidence-therapies.json`, pinned in the registry with a `retrieval` field; `fetch_sources.py` verifies such files instead of downloading them). Joined to the release by evidence id; therapy names are compared by comma-split pieces because three names contain commas.
@@ -65,7 +65,7 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 - Explorer: `--clinical` adds EGFR's CIViC layer (variants, profiles, 210 projected edges); Layer filter; clinical colours; CIViC evidence links; species filter applies to molecular records only; rings by hop distance from the focus.
 - `quality_report.py civic` adds a CIViC profile (evidence types and levels, disease and therapy coverage, compound profiles, gene mapping, sensitivity/resistance conflicts, EGFR subset).
 
-## Drug crosswalk (uncommitted, on `kg-09-egfr-explorer`)
+## Drug crosswalk (merged to `main` 2026-12-24, `8a9b6e4`)
 
 - `fetch_drug_crosswalk.py`: dated snapshot (2026-12-24, 71,249 bytes, pinned with a `retrieval` field) of NCIt CHEBI_ID and FDA UNII properties for the 365 NCIt codes on CIViC therapies (NCI EVS API, CC BY 4.0, licence page checked 2026-12-24) and the Wikidata items carrying those UNIIs (CC0).
 - `lab_biomedical.drug_crosswalk`: SAME_AS assertions from CIViC therapies to SIGNOR drugs; identifiers only, links only to exported entities, a therapy reaching two graph entities is rejected. Export: `export_assertions.py drug-crosswalk 2026-12-24 --civic ... --targets ...`.
@@ -154,6 +154,17 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 | Explorer export with `--crosswalk` | 446 nodes (8 drugs shown once instead of twice), 806 edges, no dangling endpoints |
 | Entity-graph shape (`graph_shape.py`, four processed releases, seed 0) | 53,329 of 78,268 entities linked; 72,001 entity pairs (717 self-link assertions apart); 5,484 pairs with several assertions; degree median 1, mean 2.7, p99 24, max 625 (DOID:14175); 11,996 components, largest 28,961; median shortest path 6, longest observed 20 (300 sources); 177 / 3,030 / 11,271 / 19,778 entities within 1–4 hops of EGFR; Neo4j store 174 MB |
 
+## Published snapshots (2026-12-24)
+
+- The two API snapshots are attached to the release [`kg-snapshots-2026-12-24`](https://github.com/asaha-dev/ai-scientist-lab/releases/tag/kg-snapshots-2026-12-24) (CIViC CC0; NCIt CC BY 4.0 with attribution, Wikidata CC0), and their registry entries carry the asset URLs.
+- `fetch_sources.py` downloads a script-produced file when it has a published URL and verifies its sha256; a file with a `retrieval` field and no URL is still verified when present and otherwise names its script. A new snapshot still gets its own date and checksum.
+
+| Check | Result |
+| --- | --- |
+| Release assets downloaded with `curl` | sha256 match the registry for both files |
+| `fetch_sources.py drug-crosswalk` and `civic` into an empty `LAB_DATA_ROOT` | both snapshots downloaded and verified |
+| `tests/test_fetch_sources.py` | 3 passed |
+
 ## Dataset readiness
 
 | Dataset | Readiness | Basis |
@@ -168,4 +179,4 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 
 ## Next task
 
-View the clinical layer in the browser; commit the explorer, CIViC and drug-crosswalk work as three commits; finish the EGFR post review before publishing. Then KG-08 validation against a mechanism reference, Then OmniPath (complex namespace, per-resource licence filter), and install Docker in WSL for the Compose path.
+View the clinical layer in the browser. Then KG-08 validation against a mechanism reference, then OmniPath (complex namespace, per-resource licence filter), and install Docker in WSL for the Compose path.

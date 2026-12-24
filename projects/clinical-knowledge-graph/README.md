@@ -51,18 +51,16 @@ CIViC and SIGNOR identify drugs in different namespaces (NCIt codes against ChEB
 
 ## Running
 
-The full build, in dependency order (about 45 MB of downloads). The two API snapshots are produced by scripts rather than downloaded; `fetch_sources.py` verifies them when present and otherwise names the script, and a new snapshot gets its own date and checksum.
+The full build, in dependency order (about 45 MB of downloads). The two API snapshots were produced by scripts; the pinned copies are published on the release [`kg-snapshots-2026-12-24`](https://github.com/asaha-dev/ai-scientist-lab/releases/tag/kg-snapshots-2026-12-24), and `fetch_sources.py` downloads and verifies them like the other files. The snapshot scripts take a new snapshot, which gets its own date and checksum.
 
 ```bash
 K=projects/clinical-knowledge-graph
 uv sync --all-packages
 uv run python scripts/fetch_sources.py hgnc signor civic drug-crosswalk  # fetch + verify sha256
-uv run python $K/fetch_civic_therapies.py                    # only if the CIViC snapshot is absent
 uv run python $K/export_assertions.py hgnc 2026-10-06 hgnc_complete_set_2026-10-06.tsv
 uv run python $K/export_assertions.py signor Oct2026 Oct2026_release.txt
 uv run python $K/export_assertions.py civic 01-Dec-2026 \
   --therapies raw/civic/api-2026-12-19/evidence-therapies.json
-uv run python $K/fetch_drug_crosswalk.py --civic processed/civic/01-Dec-2026  # only if absent
 uv run python $K/export_assertions.py drug-crosswalk 2026-12-24 \
   --civic processed/civic/01-Dec-2026 --targets processed/signor/Oct2026
 uv run python $K/quality_report.py signor                     # optional profiles per source

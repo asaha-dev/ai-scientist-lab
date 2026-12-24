@@ -4,6 +4,10 @@ Each file in datasets/registry.json carries a download URL. Files with a pinned
 sha256 are verified (and reused when already present). A file without one is
 only fetched with --pin, which records the observed size and sha256 back into
 the registry: use it once, after the source's release and terms are verified.
+
+A file with a ``retrieval`` field was produced by a script, such as an API
+snapshot. If a published copy has a URL, it is downloaded and verified like
+other files; otherwise it is verified when present and its script is named.
 """
 
 import argparse
@@ -14,6 +18,11 @@ from lab_datasets import checksum, fetch_file
 from lab_storage import LocalStorage
 
 REGISTRY = Path(__file__).resolve().parents[1] / "datasets/registry.json"
+
+
+def script_only(record: dict[str, str]) -> bool:
+    """A script-produced file with no published copy to download."""
+    return "retrieval" in record and "url" not in record
 
 
 def main() -> None:
@@ -31,7 +40,7 @@ def main() -> None:
     for dataset_id in args.ids:
         for record in entries[dataset_id]["files"]:
             pinned = record.get("sha256")
-            if "retrieval" in record:  # produced by a script, e.g. an API snapshot
+            if script_only(record):
                 path = storage.path(record["path"])
                 if not path.exists():
                     # Script-produced files cannot be downloaded, and a new
