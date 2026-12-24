@@ -1,1 +1,25 @@
-body{font:15px system-ui,sans-serif;color:#172033;background:#f8fafc;margin:0}main{max-width:1100px;margin:auto;padding:24px}h1{font-size:26px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}label{display:grid;gap:5px;font-size:13px}input,select,button{font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:white;max-width:240px}#graph{height:520px;border:1px solid #cbd5e1;background:white;border-radius:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px;border-radius:8px}#error{color:#a11} @media(max-width:600px){main{padding:12px}#graph{height:420px}}
+body{font:15px system-ui,sans-serif;color:#172033;background:#f8fafc;margin:0}
+main{max-width:1100px;margin:auto;padding:24px}
+h1{font-size:26px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}
+label{display:grid;gap:5px;font-size:13px}
+label.check{display:flex;align-items:center;gap:6px;padding-bottom:8px}
+input,select,button{font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:white;max-width:240px}
+#graph{height:620px;border:1px solid #cbd5e1;background:white;border-radius:10px}
+#counts{font-size:13px;color:#475569}
+.legend{font-size:13px;color:#475569}
+.key{display:inline-block;padding-left:26px;margin-right:12px;position:relative}
+.key::before{content:"";position:absolute;left:0;top:50%;width:20px;border-top:3px solid}
+.key.up::before{border-color:#15803d}
+.key.down::before{border-color:#dc2626}
+.key.none::before{border-color:#94a3b8}
+.key.conflict::before{border-top-style:dashed;border-color:#334155}
+.key.resp::before{border-color:#0f766e}
+.key.resist::before{border-color:#c2410c}
+.key.struct::before{border-top-style:dotted;border-color:#a78bfa}
+#details dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;background:white;padding:16px;border-radius:8px;margin:0}
+#details dt{font-weight:600;color:#334155}
+#details dd{margin:0;overflow-wrap:anywhere}
+#sources{font-size:13px;color:#475569}
+#error{color:#a11}
+@media(max-width:600px){main{padding:12px}#graph{height:440px}#details dl{grid-template-columns:1fr}}

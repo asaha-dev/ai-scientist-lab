@@ -1,5 +1,24 @@
 # Static graph explorer
 
-From this directory run python -m http.server 8000 and open http://localhost:8000. The demo is synthetic. Cytoscape.js is pinned to 3.30.4 via CDN, so internet access is required unless vendored. Search and filters operate on the loaded graph only; double-tap a node to reveal its immediate loaded neighborhood. No live Neo4j queries.
+A read-only Cytoscape view of a bounded export in two layers. Molecular edges are single source assertions, coloured by sign (green activating, red inhibitory with a flat head, grey unsigned). Clinical edges (`--clinical`) are projections of CIViC evidence for each profile and therapy (teal response, orange resistance), reached from the focus gene through dotted variant and profile links; excluded variants (`AND NOT …`) are never followed. Dashed lines mark pairs with opposite sign or significance. Filters cover layer, source release, relationship, sign, species (molecular records only) and conflicts; selecting an edge shows mechanism, residue, species, BTO cell and tissue context, PubMed links and the source record. There are no live Neo4j queries. Cytoscape.js 3.30.4 loads from a CDN, so the page needs network access unless it is vendored.
 
-From repository root use uv run python projects/clinical-knowledge-graph/export_explorer.py processed/signor/RELEASE/assertions.jsonl results/graph.json --limit 500, then open the JSON using the file input. Only publish reviewed, redistributable public biomedical data. Never export patient records. Blog deployment is separate and not performed here.
+Export a neighbourhood from processed releases (run `export_assertions.py` first). The exporter only accepts releases pinned in `datasets/registry.json` with redistribution permitted, refuses OmniPath, and embeds each source's licence and citation:
+
+```bash
+uv run python projects/clinical-knowledge-graph/export_explorer.py \
+  results/clinical-knowledge-graph/explorer/egfr.json \
+  --input processed/signor/Oct2026 --input processed/hgnc/2026-10-06 \
+  --clinical processed/civic/01-Dec-2026 \
+  --focus UniProt:P00533 --focus HGNC:3236
+```
+
+To view it, link the export folder into the explorer once (the link is Git-ignored) and serve only this folder, bound to localhost:
+
+```bash
+ln -sfn ../../../data/results/clinical-knowledge-graph/explorer projects/clinical-knowledge-graph/explorer/local
+python3 -m http.server 8000 --bind 127.0.0.1 --directory projects/clinical-knowledge-graph/explorer
+```
+
+Then open `http://localhost:8000/?data=local/egfr.json`. Without `?data=` the page shows the synthetic demo; any JSON can also be opened with the file input. `?data=` accepts only a relative path on the same server.
+
+Imported text is set as text only, and links are built only from identifiers that match strict patterns (PubMed, UniProt, HGNC, ChEBI, CIViC evidence). Selection is by identifier, so complexes that contain the focus entity are not included. Publishing the view (for example on a blog) is a separate, reviewed step: SIGNOR requires attribution under CC BY 4.0, which the page's sources list provides. Never export patient records.
