@@ -77,6 +77,8 @@ uv run --all-packages python $K/load_graph.py processed/drug-crosswalk/2026-12-2
 
 The loaded graph has 160,859 nodes and 247,761 relationships (78,268 entities, 82,587 assertions, 4 sources); reloading any release leaves the counts unchanged.
 
+`graph_shape.py` reports the entity graph's structure from the processed files (degree distribution, components, sampled shortest paths, reach from a focus entity): `uv run python $K/graph_shape.py processed/hgnc/2026-10-06 processed/signor/Oct2026 processed/civic/01-Dec-2026 processed/drug-crosswalk/2026-12-24 --focus UniProt:P00533`.
+
 Neo4j setup and the integration tests are described in `infra/README.md`. The queries in `queries/` cover an entity's immediate neighbourhood, conflicting signs and a source-restricted export; `explorer/` is a static Cytoscape viewer; `export_explorer.py` writes a licence-checked neighbourhood for it (see `explorer/README.md`). The EGFR export has a molecular layer (309 SIGNOR and HGNC assertions; it makes the USP8–EGFR feedback visible: EGFR activates USP8 while USP8 both stabilises and down-regulates EGFR) and a clinical layer (EGFR's CIViC variants and profiles, with 210 projected profile → therapy edges that each summarise their evidence items).
 
 ## Limitations

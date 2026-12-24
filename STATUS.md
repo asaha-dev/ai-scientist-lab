@@ -152,7 +152,7 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 | Neo4j load of all four with `--replace`, then integration tests | 160,859 nodes, 247,761 relationships (78,268 entities, 82,587 assertions, 4 sources); unchanged after reload and after the test run |
 | `mechanism_to_clinic.cypher`, EGFR, levels A–B | 10 drug–significance groups over 69 evidence items (gefitinib, erlotinib, afatinib, lapatinib, cetuximab, panitumumab); identical to a plain-Python join over the JSONL |
 | Explorer export with `--crosswalk` | 446 nodes (8 drugs shown once instead of twice), 806 edges, no dangling endpoints |
-| Entity-graph shape (networkx over the four processed releases; throwaway script, not yet in the repo) | 53,329 of 78,268 entities linked; 72,284 entity pairs; degree median 1, mean 2.7, p99 24, max 625 (DOID:14175); 11,996 components, largest 28,961; median shortest path 6 (300 sources, seed 0); 178 / 3,031 / 11,272 / 19,779 entities within 1–4 hops of EGFR; Neo4j store 174 MB |
+| Entity-graph shape (`graph_shape.py`, four processed releases, seed 0) | 53,329 of 78,268 entities linked; 72,001 entity pairs (717 self-link assertions apart); 5,484 pairs with several assertions; degree median 1, mean 2.7, p99 24, max 625 (DOID:14175); 11,996 components, largest 28,961; median shortest path 6, longest observed 20 (300 sources); 177 / 3,030 / 11,271 / 19,778 entities within 1–4 hops of EGFR; Neo4j store 174 MB |
 
 ## Dataset readiness
 
