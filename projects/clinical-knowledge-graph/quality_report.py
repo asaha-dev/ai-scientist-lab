@@ -12,6 +12,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+from lab_biomedical.civic import profile_civic
 from lab_biomedical.hgnc import profile_hgnc
 from lab_biomedical.quality import base_accession, profile_assertions
 from lab_storage import LocalStorage
@@ -45,6 +46,11 @@ def main() -> None:
     }
     if args.source == "hgnc":
         report |= profile_hgnc(storage.path(f"raw/hgnc/{release}/{filename}"))
+    if args.source == "civic":
+        report["civic_profile"] = profile_civic(
+            list(read_jsonl(processed / "assertions.jsonl")),
+            list(read_jsonl(processed / "entities.jsonl")),
+        )
     report["assertion_profile"] = profile_assertions(
         read_jsonl(processed / "assertions.jsonl"),
         read_jsonl(processed / "rejects.jsonl"),

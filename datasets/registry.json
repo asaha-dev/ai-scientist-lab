@@ -136,6 +136,12 @@
           "url": "https://civicdb.org/downloads/01-Dec-2026/01-Dec-2026-FeatureSummaries.tsv",
           "bytes": 187902,
           "sha256": "3b6e0967e4d6ed6d0d7207d2b335466fd5cae2fd858aab7c0d3aa4194a092963"
+        },
+        {
+          "path": "raw/civic/api-2026-12-19/evidence-therapies.json",
+          "retrieval": "projects/clinical-knowledge-graph/fetch_civic_therapies.py (CIViC GraphQL evidenceItems, accepted, retrieved 2026-12-19); joined to the 01-Dec-2026 release by evidence id",
+          "bytes": 719645,
+          "sha256": "97cb6bf15ff0b71431962a71f5a586ecfb8b71d4639a46e2fdfae4614c370c66"
         }
       ]
     },
@@ -145,7 +151,7 @@
       "revision": "webservice-2026-12-09",
       "license": "per-resource (mixed, includes non-commercial)",
       "license_basis": "omnipathdb.org FAQ: 'The data redistributed by the OmniPath web service doesn't have a license, each original resource carries over its license'; terms-of-use page is a draft not in force; per-resource licences at omnipathdb.org/info; the license=commercial filter returned output identical to license=academic, so it is not relied on; checked 2026-12-09",
-      "citation": "T\u00fcrei D et al. OmniPath: integrated knowledgebase for multi-omics analysis. Nucleic Acids Res. 2026;54(D1):D652-D660. doi:10.1093/nar/gkaf1126",
+      "citation": "Türei D et al. OmniPath: integrated knowledgebase for multi-omics analysis. Nucleic Acids Res. 2026;54(D1):D652-D660. doi:10.1093/nar/gkaf1126",
       "redistribution": "local research use only until each contributing resource's licence is checked; do not export",
       "storage_key": "raw/omnipath/webservice-2026-12-09",
       "files": [

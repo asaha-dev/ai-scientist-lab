@@ -1,10 +1,22 @@
-"""Normalize staged releases into shared graph-ready JSONL."""
+"""Normalize staged releases into shared graph-ready JSONL.
+
+Most sources are a single file: `export_assertions.py signor Oct2026 Oct2026_release.txt`.
+CIViC reads its whole release directory plus a therapy snapshot and HGNC's
+Entrez cross-references:
+`export_assertions.py civic 01-Dec-2026 --therapies raw/civic/api-2026-12-19/evidence-therapies.json`
+"""
+
 import argparse
 import json
 from dataclasses import asdict
 
 from lab_biomedical import Reject
-from lab_biomedical.civic import parse_civic
+from lab_biomedical.civic import (
+    parse_civic,
+    parse_civic_entities,
+    read_release,
+    read_therapy_snapshot,
+)
 from lab_biomedical.clinical import parse_clinical_evidence
 from lab_biomedical.crosswalk import parse_crosswalk
 from lab_biomedical.hgnc import parse_hgnc, parse_hgnc_genes
@@ -16,7 +28,14 @@ from lab_storage import LocalStorage
 ENTITY_PARSERS = {"hgnc": parse_hgnc_genes, "signor": parse_signor_entities}
 # Sources whose adapters record unrepresentable rows instead of aborting.
 REJECTING = {"signor": parse_signor}
-PARSERS = {"signor": parse_signor, "omnipath": parse_omnipath, "civic": parse_civic, "hgnc": parse_hgnc, "clinical": parse_clinical_evidence, "crosswalk": parse_crosswalk}
+PARSERS = {
+    "signor": parse_signor,
+    "omnipath": parse_omnipath,
+    "hgnc": parse_hgnc,
+    "clinical": parse_clinical_evidence,
+    "crosswalk": parse_crosswalk,
+}
+SOURCES = [*PARSERS, "civic"]
 
 
 def write_jsonl(target, rows) -> None:
@@ -31,27 +50,66 @@ def write_jsonl(target, rows) -> None:
         temporary.unlink(missing_ok=True)
 
 
+def entrez_to_hgnc(storage: LocalStorage, hgnc_release: str) -> dict[str, str]:
+    """NCBI Gene id -> HGNC id from HGNC's own cross-references (exact ids only)."""
+    path = storage.path(f"processed/hgnc/{hgnc_release}/entities.jsonl")
+    if not path.exists():
+        raise SystemExit(f"Export HGNC {hgnc_release} first: {path} is missing")
+    mapping = {}
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            entity = json.loads(line)
+            for xref in entity["xrefs"]:
+                if xref.startswith("NCBIGene:"):
+                    mapping[xref.removeprefix("NCBIGene:")] = entity["id"]
+    return mapping
+
+
+def export_civic(storage, release: str, therapies_key: str, hgnc_release: str, rejects):
+    data = read_release(storage.path(f"raw/civic/{release}"), release)
+    therapies = read_therapy_snapshot(storage.path(therapies_key))
+    assertions = parse_civic(
+        data, therapies, entrez_to_hgnc(storage, hgnc_release), release, rejects
+    )
+    return assertions, parse_civic_entities(data, therapies, release)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("source", choices=PARSERS)
+    parser.add_argument("source", choices=SOURCES)
     parser.add_argument("release")
-    parser.add_argument("filename")
+    parser.add_argument("filename", nargs="?", help="input file (not used for civic)")
+    parser.add_argument("--therapies", help="civic: API therapy snapshot key")
+    parser.add_argument("--hgnc-release", default="2026-10-06")
     args = parser.parse_args()
     storage = LocalStorage()
-    source = storage.path(f"raw/{args.source}/{args.release}/{args.filename}")
     output = f"processed/{args.source}/{args.release}"
     rejects: list[Reject] = []
-    if args.source in REJECTING:
-        assertions = REJECTING[args.source](source, args.release, rejects)
+    entities = None
+    if args.source == "civic":
+        if not args.therapies:
+            parser.error("civic needs --therapies")
+        assertions, entities = export_civic(
+            storage, args.release, args.therapies, args.hgnc_release, rejects
+        )
     else:
-        assertions = PARSERS[args.source](source, args.release)
-    write_jsonl(storage.path(f"{output}/assertions.jsonl"), (a.row() for a in assertions))
+        if not args.filename:
+            parser.error(f"{args.source} needs a filename")
+        source = storage.path(f"raw/{args.source}/{args.release}/{args.filename}")
+        if args.source in REJECTING:
+            assertions = REJECTING[args.source](source, args.release, rejects)
+        else:
+            assertions = PARSERS[args.source](source, args.release)
+        if args.source in ENTITY_PARSERS:
+            entities = ENTITY_PARSERS[args.source](source, args.release)
+    write_jsonl(
+        storage.path(f"{output}/assertions.jsonl"), (a.row() for a in assertions)
+    )
     write_jsonl(storage.path(f"{output}/rejects.jsonl"), (asdict(r) for r in rejects))
     print(f"{args.source} {args.release}: {len(rejects)} rejected records")
-    if args.source in ENTITY_PARSERS:
-        records = ENTITY_PARSERS[args.source](source, args.release)
+    if entities is not None:
         write_jsonl(
-            storage.path(f"{output}/entities.jsonl"), (r.row() for r in records)
+            storage.path(f"{output}/entities.jsonl"), (r.row() for r in entities)
         )
 
 

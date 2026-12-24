@@ -222,3 +222,38 @@ def test_replacing_a_release_removes_stale_assertions(loaded):
     assert exported == [renormalised.row()]
     other = export_rows(loaded, query_text("export.cypher"), ["pytest-b:r1"])
     assert len(other) == 3
+
+
+def test_clinical_projection_keeps_combinations_flagged(driver):
+    """CIViC-shaped fixture with every id moved into the Pytest namespace."""
+    from lab_biomedical.civic import parse_civic
+    from test_biomedical_adapters import ENTREZ, RELEASE, THERAPIES
+
+    rows = []
+    for assertion in parse_civic(RELEASE, THERAPIES, ENTREZ, "r1", []):
+        row = assertion.row()
+        row |= {"subject": "Pytest" + row["subject"], "object": "Pytest" + row["object"],
+                "source": "pytest-civic"}  # fmt: skip
+        rows.append(row)
+    driver.execute_query(CLEANUP)
+    try:
+        apply_schema(driver, (PROJECT / "schema.cypher").read_text())
+        load_rows(driver, (PROJECT / "upsert.cypher").read_text(), rows)
+        projected = run_query(
+            driver,
+            query_text("clinical_projection.cypher"),
+            {
+                "source": "pytest-civic",
+                "evidence_types": ["Predictive"],
+                "levels": ["B"],
+            },
+        )
+        assert [
+            (r["therapy"], r["evidence_items"], r["in_combination"]) for r in projected
+        ] == [
+            ("PytestCIViC.therapy:7", 1, True),
+            ("PytestCIViC.therapy:8", 1, True),
+        ]
+        assert projected[0]["diseases"] == ["PytestDOID:1324"]
+    finally:
+        driver.execute_query(CLEANUP)

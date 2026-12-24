@@ -76,7 +76,7 @@
       "priority": "P0",
       "homepage": "https://civicdb.org/",
       "access": "public-release",
-      "readiness": "D2",
+      "readiness": "D3",
       "release": "01-Dec-2026",
       "license": "CC0-1.0"
     },

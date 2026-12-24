@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 
-from lab_datasets import fetch_file
+from lab_datasets import checksum, fetch_file
 from lab_storage import LocalStorage
 
 REGISTRY = Path(__file__).resolve().parents[1] / "datasets/registry.json"
@@ -31,6 +31,20 @@ def main() -> None:
     for dataset_id in args.ids:
         for record in entries[dataset_id]["files"]:
             pinned = record.get("sha256")
+            if "retrieval" in record:  # produced by a script, e.g. an API snapshot
+                path = storage.path(record["path"])
+                if not path.exists():
+                    # Script-produced files cannot be downloaded, and a new
+                    # snapshot gets its own date and checksum: warn and go on.
+                    script = record["retrieval"].split(" ")[0]
+                    print(f"{dataset_id}: {record['path']} not present; run {script}")
+                    continue
+                if checksum(path) != pinned:
+                    raise SystemExit(
+                        f"{record['path']} does not match its pinned sha256"
+                    )
+                print(f"{dataset_id}: verified existing {record['path']}")
+                continue
             if not pinned and not args.pin:
                 raise SystemExit(f"{record['path']} is unpinned; rerun with --pin")
             if "url" not in record:

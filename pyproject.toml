@@ -21,4 +21,7 @@ lab-biomedical = { workspace = true }
 dev = ["pytest>=8,<10", "ruff>=0.14"]
 
 [tool.pytest.ini_options]
+# Integration tests reuse the adapter fixtures in tests/; make that importable
+# whether or not the whole suite runs.
+pythonpath = ["tests"]
 markers = ["neo4j: needs a running Neo4j (set NEO4J_URI and NEO4J_PASSWORD)"]

@@ -11,11 +11,23 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 from lab_biomedical import Assertion
-from lab_biomedical.civic import parse_civic
 from lab_biomedical.hgnc import parse_hgnc
 from lab_biomedical.omnipath import parse_omnipath
 from lab_biomedical.signor import parse_signor
 from lab_storage import LocalStorage
+
+CIVIC_THERAPIES = "raw/civic/api-2026-12-19/evidence-therapies.json"
+
+
+def parse_civic_release(path: Path, release: str) -> Iterator[Assertion]:
+    """CIViC reads its whole release directory; rejects are counted, not raised."""
+    from export_assertions import export_civic  # sibling script in this directory
+
+    assertions, _ = export_civic(
+        LocalStorage(), release, CIVIC_THERAPIES, "2026-10-06", []
+    )
+    return assertions
+
 
 Parser = Callable[[Path, str], Iterator[Assertion]]
 
@@ -24,7 +36,7 @@ SOURCES: dict[str, tuple[Parser, str, str]] = {
     "hgnc": (parse_hgnc, "2026-10-06", "hgnc_complete_set_2026-10-06.tsv"),
     "signor": (parse_signor, "Oct2026", "Oct2026_release.txt"),
     "civic": (
-        parse_civic,
+        parse_civic_release,
         "01-Dec-2026",
         "01-Dec-2026-AcceptedClinicalEvidenceSummaries.tsv",
     ),
