@@ -8,7 +8,7 @@ Both inputs are normalized TSV contracts, not verified upstream export formats. 
 
 ## Drug crosswalk
 
-`lab_biomedical.drug_crosswalk` links CIViC therapies (NCIt codes) to molecular-layer drugs (SIGNOR's ChEBI, PubChem and DrugBank ids) through two published identifier routes, read from one dated snapshot (`projects/clinical-knowledge-graph/fetch_drug_crosswalk.py`, pinned in `datasets/registry.json`):
+`lab_biomedical.drug_crosswalk` links CIViC therapies (NCIt codes) to molecular-layer drugs (SIGNOR's ChEBI, PubChem and DrugBank ids) through two published identifier routes, read from one dated snapshot (`projects/biomedical-knowledge-graph/fetch_drug_crosswalk.py`, pinned in `datasets/registry.json`):
 
 ```
 CIViC.therapy:14 --NCIt C1855--+-- NCIt CHEBI_ID property ------------> CHEBI:49668   route "ncit"

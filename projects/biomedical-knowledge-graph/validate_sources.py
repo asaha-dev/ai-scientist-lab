@@ -1,7 +1,7 @@
 """Run each staged source release through its existing adapter and report the outcome.
 
 This checks whether the adapters accept real releases; it does not normalize or
-repair records. The JSON report goes to results/clinical-knowledge-graph/.
+repair records. The JSON report goes to results/biomedical-knowledge-graph/.
 """
 
 import argparse
@@ -79,7 +79,7 @@ def main() -> None:
     parser.add_argument("sources", nargs="*", default=list(SOURCES))
     args = parser.parse_args()
     storage = LocalStorage()
-    output = storage.path("results/clinical-knowledge-graph/source-validation")
+    output = storage.path("results/biomedical-knowledge-graph/source-validation")
     output.mkdir(parents=True, exist_ok=True)
     for name in args.sources:
         adapter, release, filename = SOURCES[name]

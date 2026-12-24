@@ -33,7 +33,7 @@ SNAPSHOT = {
 }
 SCRIPT = (
     Path(__file__).resolve().parents[1]
-    / "projects/clinical-knowledge-graph/fetch_drug_crosswalk.py"
+    / "projects/biomedical-knowledge-graph/fetch_drug_crosswalk.py"
 )
 spec = importlib.util.spec_from_file_location("fetch_drug_crosswalk", SCRIPT)
 assert spec and spec.loader

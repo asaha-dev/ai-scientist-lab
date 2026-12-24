@@ -7,7 +7,7 @@ from lab_biomedical.subgraph import conflicting_pairs, neighbourhood
 
 SCRIPT = (
     Path(__file__).resolve().parents[1]
-    / "projects/clinical-knowledge-graph/export_explorer.py"
+    / "projects/biomedical-knowledge-graph/export_explorer.py"
 )
 spec = importlib.util.spec_from_file_location("export_explorer", SCRIPT)
 export_explorer = importlib.util.module_from_spec(spec)

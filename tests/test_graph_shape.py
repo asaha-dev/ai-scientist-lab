@@ -5,7 +5,7 @@ from pathlib import Path
 
 SCRIPT = (
     Path(__file__).resolve().parents[1]
-    / "projects/clinical-knowledge-graph/graph_shape.py"
+    / "projects/biomedical-knowledge-graph/graph_shape.py"
 )
 spec = importlib.util.spec_from_file_location("graph_shape", SCRIPT)
 assert spec and spec.loader

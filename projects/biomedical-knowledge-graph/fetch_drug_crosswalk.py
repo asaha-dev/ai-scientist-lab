@@ -7,7 +7,7 @@ are live, not versioned: the snapshot is identified by retrieval date and
 SHA-256 (record both in datasets/registry.json). Licences: NCIt CC BY 4.0,
 Wikidata CC0.
 
-    uv run python projects/clinical-knowledge-graph/fetch_drug_crosswalk.py \
+    uv run python projects/biomedical-knowledge-graph/fetch_drug_crosswalk.py \
         --civic processed/civic/01-Dec-2026
 """
 

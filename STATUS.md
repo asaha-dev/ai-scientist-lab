@@ -48,7 +48,7 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 - `load_graph.py --replace` deletes a release's assertions before reloading (found when a re-normalised HGNC export doubled the release to 40,754 assertions); `--entities` loads entity attributes.
 - `export.cypher` returns node properties and `lab_biomedical.graph.export_rows` rebuilds canonical rows, attributes included.
 - SIGNOR adapter rewritten: namespaces per source database (UniProt, CHEBI, PubChem.compound, SIGNOR, RNAcentral, DrugBank), complexes/families/phenotypes kept as SIGNOR entities (not expanded to members), species/BTO/mechanism/residue/directness/PubMed as attributes, `evidence_class = molecular_mechanistic`.
-- `lab_biomedical.quality.profile_assertions` and `quality_report.py` write per-source reports to `data/results/clinical-knowledge-graph/quality/`.
+- `lab_biomedical.quality.profile_assertions` and `quality_report.py` write per-source reports to `data/results/biomedical-knowledge-graph/quality/`.
 
 ## Explorer (branch `kg-09-egfr-explorer`, stacked on `kg-06-normalisation`)
 
@@ -77,7 +77,7 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 
 - biotech-landscape's curated data was reviewed and committed. Ten records not yet backed by a source (one deal, one compute cluster, six clinical assets, two regulatory events) are held back locally until each is sourced; `assets.yaml` is empty until then. Six single-source deals and three profile points remain marked unverified.
 - biotech-landscape's CLI is a placeholder. When built, it should open `PaperStore` at `LocalStorage().path("databases/biotech-landscape.db")`.
-- The clinical-knowledge-graph explorer loads Cytoscape from a CDN, so it needs network access. Its layout has only been checked headlessly.
+- The biomedical-knowledge-graph explorer loads Cytoscape from a CDN, so it needs network access. Its layout has only been checked headlessly.
 - Remaining adapter failure (KG-06): OmniPath turns 53,646 `COMPLEX:` endpoints into `UniProt:COMPLEX:` without error. SIGNOR is fixed: 16 of 43,727 records rejected (10 PubChem substance ids filed under ChEBI, 6 with an empty required field).
 - OmniPath has no licence of its own and integrates non-commercial resources; `license=commercial` and `license=academic` returned identical files. Local use only until per-resource licences are filtered.
 - Docker is not installed in WSL (`sudo` needs the owner's password). Neo4j was validated with the Neo4j 5.26.23 Community tarball and Temurin JDK 21 in a temporary directory, not with `infra/local/compose.yaml`; CI covers the Compose path.
@@ -107,7 +107,7 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 | `uv lock --check`, `uv sync --all-packages --locked` | ok, lock unchanged |
 | root `pytest tests` with local Neo4j 5.26.23 | 24 passed (6 Neo4j integration) |
 | root and biotech-landscape `pytest`, no Neo4j | 211 passed, 1 skipped (integration module) |
-| `ruff check packages tests scripts projects/biotech-landscape projects/clinical-knowledge-graph` | clean |
+| `ruff check packages tests scripts projects/biotech-landscape projects/biomedical-knowledge-graph` | clean |
 | integration tests against the original `upsert.cypher` | 2 of 6 fail, as intended |
 | `fetch_sources.py hgnc signor civic omnipath`, second run | all files reused and checksum-verified |
 | HGNC file md5 against the GCS object hash | match |
@@ -119,7 +119,7 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 | Check | Result |
 | --- | --- |
 | root and biotech-landscape `pytest` with local Neo4j | 232 passed (8 Neo4j integration) |
-| `ruff check packages tests scripts projects/biotech-landscape projects/clinical-knowledge-graph` | clean |
+| `ruff check packages tests scripts projects/biotech-landscape projects/biomedical-knowledge-graph` | clean |
 | HGNC quality report | 45,233 approved loci, 20,377 links, 0 malformed accessions, 71 accessions shared by several genes, 1,012 non-coding loci with UniProt ids, 0 rejects |
 | SIGNOR export and quality report | 43,711 assertions, 16 rejects, 263 pairs with opposite signs, 60 of 8,290 proteins without an HGNC gene, 308 EGFR assertions |
 | Neo4j load of HGNC and SIGNOR with `--replace`, then plain reload | 20,377 + 43,711 assertions, unchanged on reload |
@@ -130,7 +130,7 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 | Check | Result |
 | --- | --- |
 | root and biotech-landscape `pytest` with local Neo4j | 243 passed (9 Neo4j integration, incl. the clinical projection) |
-| `ruff check packages tests scripts projects/biotech-landscape projects/clinical-knowledge-graph` | clean |
+| `ruff check packages tests scripts projects/biotech-landscape projects/biomedical-knowledge-graph` | clean |
 | CIViC API snapshot against the 01-Dec-2026 release | all 5,030 release items present; interaction types agree; 3 names contain commas; 1 item (EID8811) changed after release |
 | CIViC export | 18,353 assertions, 1 reject; 1,776/1,776 gene variants and 464/464 fusion partners mapped to HGNC; 3 excluded-variant links |
 | CIViC quality report | 5,030 evidence items, 447 therapies (365 with NCIt), 11 sensitivity/resistance conflicts (3 EGFR), 270 EGFR evidence items via variants |

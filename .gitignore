@@ -45,4 +45,4 @@ logs/
 *.parquet
 
 # Local symlink from the static explorer to exported graphs in the shared data root.
-projects/clinical-knowledge-graph/explorer/local
+projects/biomedical-knowledge-graph/explorer/local

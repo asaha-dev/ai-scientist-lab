@@ -25,7 +25,7 @@ pytestmark = pytest.mark.neo4j
 if not (os.getenv("NEO4J_URI") and os.getenv("NEO4J_PASSWORD")):
     pytest.skip("NEO4J_URI and NEO4J_PASSWORD not set", allow_module_level=True)
 
-PROJECT = Path(__file__).resolve().parents[2] / "projects/clinical-knowledge-graph"
+PROJECT = Path(__file__).resolve().parents[2] / "projects/biomedical-knowledge-graph"
 SOURCES = ["pytest-a:r1", "pytest-b:r1"]
 
 FIXTURE = [

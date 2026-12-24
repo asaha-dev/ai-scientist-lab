@@ -5,8 +5,8 @@ A read-only Cytoscape view of a bounded export in two layers. Molecular edges ar
 Export a neighbourhood from processed releases (run `export_assertions.py` first). The exporter only accepts releases pinned in `datasets/registry.json` with redistribution permitted, refuses OmniPath, and embeds each source's licence and citation. With `--crosswalk`, a CIViC therapy and its SAME_AS molecular drug are drawn as one node when both are in the export (the node lists the CIViC therapy under "Same drug in CIViC"); the graph keeps both entities and the link:
 
 ```bash
-uv run python projects/clinical-knowledge-graph/export_explorer.py \
-  results/clinical-knowledge-graph/explorer/egfr.json \
+uv run python projects/biomedical-knowledge-graph/export_explorer.py \
+  results/biomedical-knowledge-graph/explorer/egfr.json \
   --input processed/signor/Oct2026 --input processed/hgnc/2026-10-06 \
   --clinical processed/civic/01-Dec-2026 \
   --crosswalk processed/drug-crosswalk/2026-12-24 \
@@ -16,8 +16,8 @@ uv run python projects/clinical-knowledge-graph/export_explorer.py \
 To view it, link the export folder into the explorer once (the link is Git-ignored) and serve only this folder, bound to localhost:
 
 ```bash
-ln -sfn ../../../data/results/clinical-knowledge-graph/explorer projects/clinical-knowledge-graph/explorer/local
-python3 -m http.server 8000 --bind 127.0.0.1 --directory projects/clinical-knowledge-graph/explorer
+ln -sfn ../../../data/results/biomedical-knowledge-graph/explorer projects/biomedical-knowledge-graph/explorer/local
+python3 -m http.server 8000 --bind 127.0.0.1 --directory projects/biomedical-knowledge-graph/explorer
 ```
 
 Then open `http://localhost:8000/?data=local/egfr.json`. Without `?data=` the page shows the synthetic demo; any JSON can also be opened with the file input. `?data=` accepts only a relative path on the same server.

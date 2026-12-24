@@ -58,7 +58,7 @@ def main() -> None:
         FOCUS,
     )
     target = storage.path(
-        f"results/clinical-knowledge-graph/quality/{args.source}-{release}.json"
+        f"results/biomedical-knowledge-graph/quality/{args.source}-{release}.json"
     )
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

@@ -4,7 +4,7 @@ Each assertion is collapsed to an undirected link between its two entities.
 Reports linked and isolated entities, degree distribution, density,
 connected components, sampled shortest paths and reach from a focus entity.
 
-    uv run python projects/clinical-knowledge-graph/graph_shape.py \
+    uv run python projects/biomedical-knowledge-graph/graph_shape.py \
         processed/hgnc/2026-10-06 processed/signor/Oct2026 \
         processed/civic/01-Dec-2026 processed/drug-crosswalk/2026-12-24 \
         --focus UniProt:P00533
