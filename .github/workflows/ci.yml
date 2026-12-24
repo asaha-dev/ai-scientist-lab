@@ -16,7 +16,7 @@ jobs:
       # Root workspace: shared packages and biotech-landscape.
       - run: uv sync --all-packages --locked
       - run: uv run --all-packages pytest tests projects/biotech-landscape/tests
-      - run: uv run ruff check packages tests projects/biotech-landscape
+      - run: uv run ruff check packages tests scripts projects/biotech-landscape projects/clinical-knowledge-graph
 
       # Experiments with their own environments and locks.
       - name: bio-rl
@@ -35,5 +35,10 @@ jobs:
 
       - run: docker compose -f infra/local/compose.yaml up -d --wait
       - run: docker compose -f infra/local/compose.yaml exec -T neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" 'RETURN 1'
+      # Schema creation, fixture ingestion, idempotency, queries and export.
+      - name: Neo4j integration tests
+        env:
+          NEO4J_URI: bolt://localhost:7687
+        run: uv run --all-packages pytest tests/integration -m neo4j -v
       - if: always()
         run: docker compose -f infra/local/compose.yaml down -v

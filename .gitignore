@@ -43,3 +43,6 @@ logs/
 *.sqlite
 *.sqlite3
 *.parquet
+
+# Local symlink from the static explorer to exported graphs in the shared data root.
+projects/clinical-knowledge-graph/explorer/local

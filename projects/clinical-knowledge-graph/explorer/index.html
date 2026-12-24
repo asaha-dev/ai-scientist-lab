@@ -1,3 +1,59 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biomedical graph explorer</title><script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script><link rel="stylesheet" href="style.css"></head>
-<body><main><h1>Biomedical graph explorer</h1><p id="notice">Illustrative synthetic graph. Not clinical guidance.</p><div class="controls"><label>Search <input id="search" placeholder="EGFR, disease, drug"></label><label>Source <select id="source"><option value="">All</option></select></label><label>Relationship <select id="relation"><option value="">All</option></select></label><label>Evidence type <select id="evidence"><option value="">All</option></select></label><button id="reset">Reset</button><label>Open JSON <input id="file" type="file" accept=".json,application/json"></label></div><div id="graph" aria-label="Interactive biomedical graph"></div><h2>Selected evidence</h2><pre id="details">Select a node or relationship.</pre><p id="error" role="alert"></p></main><script src="explorer.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biomedical graph explorer</title>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Biomedical graph explorer</h1>
+<p id="notice">Illustrative synthetic graph. Not clinical guidance.</p>
+<div class="controls">
+  <label>Search <input id="search" placeholder="EGFR, USP8, CHEBI:…"></label>
+  <label>Layer
+    <select id="layer">
+      <option value="">Molecular and clinical</option>
+      <option value="molecular">Molecular (SIGNOR, HGNC)</option>
+      <option value="clinical">Clinical (CIViC)</option>
+    </select>
+  </label>
+  <label>Source <select id="source"><option value="">All</option></select></label>
+  <label>Relationship <select id="relation"><option value="">All</option></select></label>
+  <label>Sign
+    <select id="sign">
+      <option value="">All</option>
+      <option value="1">Activating (+)</option>
+      <option value="-1">Inhibitory (−)</option>
+      <option value="none">Unsigned</option>
+    </select>
+  </label>
+  <label>Species
+    <select id="species">
+      <option value="">All</option>
+      <option value="human-or-unrecorded">Human or unrecorded</option>
+      <option value="human">Human only</option>
+    </select>
+  </label>
+  <label class="check"><input id="conflicts" type="checkbox"> Conflicts only</label>
+  <button id="reset">Reset</button>
+  <label>Open JSON <input id="file" type="file" accept=".json,application/json"></label>
+</div>
+<p class="legend">
+  <span class="key up">activating</span> <span class="key down">inhibitory</span>
+  <span class="key none">unsigned</span> <span class="key resp">clinical response</span> <span class="key resist">clinical resistance</span> <span class="key struct">variant and profile links</span> <span class="key conflict">opposite sign or significance for the same pair</span>
+  · Double-tap a node to reveal its loaded neighbours.
+</p>
+<div id="graph" aria-label="Interactive biomedical graph"></div>
+<p id="counts"></p>
+<h2>Selected</h2>
+<div id="details"><p>Select a node or relationship.</p></div>
+<h2>Sources</h2>
+<ul id="sources"><li>Synthetic demo data.</li></ul>
+<p id="error" role="alert"></p>
+</main>
+<script src="explorer.js"></script>
+</body>
+</html>

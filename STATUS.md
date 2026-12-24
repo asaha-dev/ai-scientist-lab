@@ -6,6 +6,8 @@ Working state for resuming development. Research plans live in a separate privat
 
 - `main`: PR #1 (the consolidation and the fixes below) was merged on 2026-12-09 as `de8561c`, with a merge commit so the imported histories are kept. CI on `main` is green.
 - Work on feature branches; merge to `main` only with the owner's approval.
+- `kg-04-05-neo4j-datasets` (2026-12-09, `2390647`, pushed; CI run 48367248442 green including the Compose Neo4j integration tests): KG-04 and KG-05. Not merged.
+- `kg-06-normalisation` (stacked on the branch above, uncommitted at time of writing): KG-06 for HGNC and SIGNOR.
 
 ## Consolidated layout
 
@@ -29,11 +31,57 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 - research-radar: `pyproject.toml` + `uv.lock` replace `requirements.txt`; pipeline tests added; lint fixed; the PubMed contact address is read only from `PUBMED_EMAIL`.
 - Root `LICENSE` (MIT); README rewritten for the consolidated repo; `.gitignore` extended to logs, SQLite files and Parquet anywhere.
 
+## KG-04 / KG-05 (branch `kg-04-05-neo4j-datasets`)
+
+- Graph loading moved into `lab_biomedical.graph` (injected driver, bounded batches); `load_graph.py` uses it. `upsert.cypher` now stores source, release and record id on each assertion and names/releases on `Source` nodes; two indexes added to `schema.cypher`.
+- New queries: `neighbourhood.cypher` (upstream/downstream with sign and source record), `conflicts.cypher` (opposite signs for the same ordered pair), `export.cypher` (canonical rows restricted to listed `name:release` sources).
+- `tests/integration/test_neo4j_graph.py` (marker `neo4j`, runs only with `NEO4J_URI` and `NEO4J_PASSWORD`): schema constraints, one subject/object/source per assertion, duplicate rows merged, idempotent reload, neighbourhood, conflicts, export round trip. Fixture nodes are namespaced and cleanup touches only them. Against the original `upsert.cypher` two of the six fail, so the tests detect the lost provenance. CI runs them after the Compose connectivity check; ruff now also covers `scripts` and the knowledge-graph project.
+- `lab_datasets.fetch_file` (injected opener, atomic write, reuse of existing files, sha256 verification or first-acquisition pinning); `download()` keeps its behaviour. `scripts/fetch_sources.py` fetches registry files and pins checksums with `--pin`.
+- HGNC, SIGNOR, CIViC and OmniPath pinned in `datasets/registry.json` (URL, bytes, sha256, licence basis, citation, redistribution) and moved to D2.
+- `validate_sources.py` runs each release through its existing adapter; findings below.
+
+## KG-06 progress (branch `kg-06-normalisation`)
+
+- `Assertion` gains `attributes`: normalised, queryable qualifiers stored as node properties (`SET a += row.attributes`), while `context` keeps the original record. Assertion ids hash attributes too, so all assertion ids changed; reload with `--replace`.
+- `Reject` records and `rejects.jsonl`: an adapter given a rejects list counts unrepresentable rows instead of aborting (strict mode still raises).
+- `EntityRecord` and `upsert_entities.cypher`: labels, kinds, synonyms and cross-references as entity properties, never used to merge. HGNC supplies gene symbols; SIGNOR supplies endpoint labels and types.
+- `load_graph.py --replace` deletes a release's assertions before reloading (found when a re-normalised HGNC export doubled the release to 40,754 assertions); `--entities` loads entity attributes.
+- `export.cypher` returns node properties and `lab_biomedical.graph.export_rows` rebuilds canonical rows, attributes included.
+- SIGNOR adapter rewritten: namespaces per source database (UniProt, CHEBI, PubChem.compound, SIGNOR, RNAcentral, DrugBank), complexes/families/phenotypes kept as SIGNOR entities (not expanded to members), species/BTO/mechanism/residue/directness/PubMed as attributes, `evidence_class = molecular_mechanistic`.
+- `lab_biomedical.quality.profile_assertions` and `quality_report.py` write per-source reports to `data/results/clinical-knowledge-graph/quality/`.
+
+## Explorer (branch `kg-09-egfr-explorer`, stacked on `kg-06-normalisation`)
+
+- `lab_biomedical.subgraph`: neighbourhood selection by identifier (optional species filter that keeps unrecorded species) and conflicting-pair detection.
+- `export_explorer.py` rewritten: reads processed releases, refuses any release not pinned with redistribution permitted (OmniPath is refused), embeds licence and citation, adds labels, kinds, sign, context attributes and conflict flags.
+- Explorer page: colour by entity kind and sign, dashed conflicting pairs, filters for source, relationship, sign, species and conflicts, details with PubMed/UniProt/HGNC/ChEBI links built from validated ids, source attribution. `?data=` takes a same-origin relative path; `explorer/local` is a Git-ignored symlink to the export folder.
+- Checked with jsdom and headless Cytoscape 3.30.4 against the real EGFR export (load, every filter, details links, text-only rendering of hostile input); not yet viewed in a real browser.
+
+## CIViC clinical layer (uncommitted, on `kg-09-egfr-explorer` alongside the explorer work)
+
+- `lab_biomedical.civic` rewritten: each accepted evidence item is a node with HAS_PROFILE, IN_DISEASE and WITH_THERAPY assertions carrying type, direction, significance, level and citation (`evidence_class = clinical`, unsigned); profile -HAS_VARIANT-> variant (role component/excluded, profile logic read from names with AND, OR, NOT and brackets) -VARIANT_OF-> HGNC gene via Entrez cross-references; fusions -FUSION_PARTNER-> partner genes. Pure functions over read rows; rejects counted.
+- `fetch_civic_therapies.py`: dated GraphQL snapshot of accepted evidence therapies (5,061 items, `raw/civic/api-2026-12-19/evidence-therapies.json`, pinned in the registry with a `retrieval` field; `fetch_sources.py` verifies such files instead of downloading them). Joined to the release by evidence id; therapy names are compared by comma-split pieces because three names contain commas.
+- `queries/clinical_projection.cypher` and `lab_biomedical.subgraph.clinical_layer`: evidence -> profile -> therapy projection under an explicit rule; combinations flagged, excluded variants not followed.
+- Explorer: `--clinical` adds EGFR's CIViC layer (variants, profiles, 210 projected edges); Layer filter; clinical colours; CIViC evidence links; species filter applies to molecular records only; rings by hop distance from the focus.
+- `quality_report.py civic` adds a CIViC profile (evidence types and levels, disease and therapy coverage, compound profiles, gene mapping, sensitivity/resistance conflicts, EGFR subset).
+
+## Drug crosswalk (uncommitted, on `kg-09-egfr-explorer`)
+
+- `fetch_drug_crosswalk.py`: dated snapshot (2026-12-24, 71,249 bytes, pinned with a `retrieval` field) of NCIt CHEBI_ID and FDA UNII properties for the 365 NCIt codes on CIViC therapies (NCI EVS API, CC BY 4.0, licence page checked 2026-12-24) and the Wikidata items carrying those UNIIs (CC0).
+- `lab_biomedical.drug_crosswalk`: SAME_AS assertions from CIViC therapies to SIGNOR drugs; identifiers only, links only to exported entities, a therapy reaching two graph entities is rejected. Export: `export_assertions.py drug-crosswalk 2026-12-24 --civic ... --targets ...`.
+- `queries/mechanism_to_clinic.cypher`: SIGNOR inhibition of a protein joined through SAME_AS to CIViC predictive evidence on the gene's profiles (excluded variants not followed).
+- Explorer: `--crosswalk` draws a linked CIViC therapy and SIGNOR drug as one node ("Same drug in CIViC").
+- `pyproject.toml`: `pythonpath = ["tests"]`, so the integration tests import the adapter fixtures when run on their own (previously they depended on the full suite importing them first).
+
 ## Unresolved
 
 - biotech-landscape's curated data was reviewed and committed. Ten records not yet backed by a source (one deal, one compute cluster, six clinical assets, two regulatory events) are held back locally until each is sourced; `assets.yaml` is empty until then. Six single-source deals and three profile points remain marked unverified.
 - biotech-landscape's CLI is a placeholder. When built, it should open `PaperStore` at `LocalStorage().path("databases/biotech-landscape.db")`.
-- The clinical-knowledge-graph explorer loads Cytoscape from a CDN, so it needs network access.
+- The clinical-knowledge-graph explorer loads Cytoscape from a CDN, so it needs network access. Its layout has only been checked headlessly.
+- Remaining adapter failure (KG-06): OmniPath turns 53,646 `COMPLEX:` endpoints into `UniProt:COMPLEX:` without error. SIGNOR is fixed: 16 of 43,727 records rejected (10 PubChem substance ids filed under ChEBI, 6 with an empty required field).
+- OmniPath has no licence of its own and integrates non-commercial resources; `license=commercial` and `license=academic` returned identical files. Local use only until per-resource licences are filtered.
+- Docker is not installed in WSL (`sudo` needs the owner's password). Neo4j was validated with the Neo4j 5.26.23 Community tarball and Temurin JDK 21 in a temporary directory, not with `infra/local/compose.yaml`; CI covers the Compose path.
+- `export_signor.py` duplicates `export_assertions.py signor`. The CIViC raw adapter emits `clinical_evidence` while `clinical_evidence.cypher` expects the interchange adapter's `BIOMARKER`. `export_explorer.py` sets neither `kind` nor `evidence_type`, which the explorer's styling and filters expect. `lab_datasets.load_registry` reads a flat schema that `datasets/registry.json` does not use.
 
 ## Verification (2026-12-09, local, Python 3.12)
 
@@ -50,15 +98,74 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 | `scripts/data_catalog.py --project bio-rl` | 3 datasets at D2 |
 | GitHub Actions on PR #1 head and on `main` after merge | all steps passed, including Neo4j start and the Cypher connectivity check (run #15 had failed only the Cypher step) |
 
-Not yet verified: Neo4j schema loading (Docker is not installed locally), the explorer in a browser, the Streamlit app, notebooks.
+Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
+
+### 2026-12-09, branch `kg-04-05-neo4j-datasets`
+
+| Check | Result |
+| --- | --- |
+| `uv lock --check`, `uv sync --all-packages --locked` | ok, lock unchanged |
+| root `pytest tests` with local Neo4j 5.26.23 | 24 passed (6 Neo4j integration) |
+| root and biotech-landscape `pytest`, no Neo4j | 211 passed, 1 skipped (integration module) |
+| `ruff check packages tests scripts projects/biotech-landscape projects/clinical-knowledge-graph` | clean |
+| integration tests against the original `upsert.cypher` | 2 of 6 fail, as intended |
+| `fetch_sources.py hgnc signor civic omnipath`, second run | all files reused and checksum-verified |
+| HGNC file md5 against the GCS object hash | match |
+| HGNC 2026-10-06 export and load into Neo4j, twice | 20,377 assertions, 40,539 entities, unchanged on reload |
+| GitHub Actions on `kg-04-05-neo4j-datasets` | run 48367248442 green, including Neo4j integration tests on the Compose service |
+
+### 2026-12-09, branch `kg-06-normalisation`
+
+| Check | Result |
+| --- | --- |
+| root and biotech-landscape `pytest` with local Neo4j | 232 passed (8 Neo4j integration) |
+| `ruff check packages tests scripts projects/biotech-landscape projects/clinical-knowledge-graph` | clean |
+| HGNC quality report | 45,233 approved loci, 20,377 links, 0 malformed accessions, 71 accessions shared by several genes, 1,012 non-coding loci with UniProt ids, 0 rejects |
+| SIGNOR export and quality report | 43,711 assertions, 16 rejects, 263 pairs with opposite signs, 60 of 8,290 proteins without an HGNC gene, 308 EGFR assertions |
+| Neo4j load of HGNC and SIGNOR with `--replace`, then plain reload | 20,377 + 43,711 assertions, unchanged on reload |
+| EGFR neighbourhood query | 322 rows (165 upstream, 156 downstream SIGNOR; 1 HGNC) |
+
+### 2026-12-19, CIViC layer and explorer (local Neo4j 5.26.23 tarball)
+
+| Check | Result |
+| --- | --- |
+| root and biotech-landscape `pytest` with local Neo4j | 243 passed (9 Neo4j integration, incl. the clinical projection) |
+| `ruff check packages tests scripts projects/biotech-landscape projects/clinical-knowledge-graph` | clean |
+| CIViC API snapshot against the 01-Dec-2026 release | all 5,030 release items present; interaction types agree; 3 names contain commas; 1 item (EID8811) changed after release |
+| CIViC export | 18,353 assertions, 1 reject; 1,776/1,776 gene variants and 464/464 fusion partners mapped to HGNC; 3 excluded-variant links |
+| CIViC quality report | 5,030 evidence items, 447 therapies (365 with NCIt), 11 sensitivity/resistance conflicts (3 EGFR), 270 EGFR evidence items via variants |
+| Neo4j load of HGNC, SIGNOR, CIViC with `--replace`, then plain CIViC reload | 20,377 + 43,711 + 18,353 assertions, unchanged on reload |
+| Clinical projection, level A–B predictive | 946 edges across CIViC; 90 for EGFR's 106 profiles |
+| Explorer export (SIGNOR + HGNC + CIViC, EGFR) | 454 unique nodes, 806 edges, no dangling endpoints |
+| jsdom + headless Cytoscape on lab and blog explorer pages | layer, species, relation and conflict counts match the export; CIViC links; gene ← variant ← profile chain |
+| Explorer viewed in a browser by the owner | molecular layer checked; clinical layer not yet viewed |
+
+### 2026-12-24, drug crosswalk (local Neo4j 5.26.23 tarball, reinstalled)
+
+| Check | Result |
+| --- | --- |
+| `ruff check` (CI scope), `ruff format --check` on changed files | clean |
+| root and biotech-landscape `pytest` with local Neo4j | 251 passed (10 Neo4j integration, incl. the mechanism-to-clinic join and its removal without SAME_AS) |
+| same, no Neo4j | 241 passed, 1 skipped (integration module) |
+| Crosswalk export | 146 SAME_AS of 365 NCIt-coded therapies, 0 rejects; 60 both routes (agreeing), 85 Wikidata only, 1 NCIt only; targets 127 ChEBI, 11 DrugBank, 8 PubChem |
+| `fetch_sources.py hgnc signor civic drug-crosswalk` | 9 files verified against pinned sha256 |
+| Neo4j load of all four with `--replace`, then integration tests | 160,859 nodes, 247,761 relationships (78,268 entities, 82,587 assertions, 4 sources); unchanged after reload and after the test run |
+| `mechanism_to_clinic.cypher`, EGFR, levels A–B | 10 drug–significance groups over 69 evidence items (gefitinib, erlotinib, afatinib, lapatinib, cetuximab, panitumumab); identical to a plain-Python join over the JSONL |
+| Explorer export with `--crosswalk` | 446 nodes (8 drugs shown once instead of twice), 806 edges, no dangling endpoints |
+| Entity-graph shape (networkx over the four processed releases; throwaway script, not yet in the repo) | 53,329 of 78,268 entities linked; 72,284 entity pairs; degree median 1, mean 2.7, p99 24, max 625 (DOID:14175); 11,996 components, largest 28,961; median shortest path 6 (300 sources, seed 0); 178 / 3,031 / 11,272 / 19,779 entities within 1–4 hops of EGFR; Neo4j store 174 MB |
 
 ## Dataset readiness
 
 | Dataset | Readiness | Basis |
 | --- | --- | --- |
 | MedMCQA, MedQA-USMLE-4-options, PubMedQA (labelled) | D2 | pinned Hub revision, licence from the dataset card, files checksummed |
-| All other catalog entries | D0 | identified only; SIGNOR, OmniPath, CIViC and HGNC releases, terms and checksums not yet verified |
+| HGNC quarterly 2026-10-06 | D3 | CC0; normalised, quality report, loaded |
+| SIGNOR Oct2026 | D3 | CC BY 4.0; normalised with 16 counted rejects, quality report, loaded |
+| CIViC 01-Dec-2026 (5 TSVs) + API therapy snapshot 2026-12-19 | D3 | CC0; evidence-centred adapter, 1 counted reject, quality report, loaded |
+| Drug crosswalk snapshot 2026-12-24 (NCIt + Wikidata) | D3 | CC BY 4.0 / CC0; identifier-only adapter, 0 rejects, loaded |
+| OmniPath web service 2026-12-09 | D2 | per-resource licences, local only; complex identifiers mislabelled |
+| All other catalog entries | D0 | identified only |
 
 ## Next task
 
-Install Docker in WSL2, verify Neo4j and schema loading, and move SIGNOR, OmniPath, CIViC and HGNC from D0 to D2.
+View the clinical layer in the browser; commit the explorer, CIViC and drug-crosswalk work as three commits; finish the EGFR post review before publishing. Then KG-08 validation against a mechanism reference, Then OmniPath (complex namespace, per-resource licence filter), and install Docker in WSL for the Compose path.
