@@ -1,5 +1,5 @@
 [project]
-name = "biotech-landscape"
+name = "research-landscape"
 version = "0.1.0"
 description = "Map how pharma and AI native biotechs use AI: deals, compute, data, modalities, publications and regulations"
 readme = "README.md"
@@ -8,6 +8,10 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "lab-storage",
+    "feedparser==6.0.11",
+    "requests>=2.32.3,<3",
+    "streamlit>=1.35.0",
     "fastembed>=0.9.1",
     "httpx>=0.28.1",
     "numpy>=2.5.4",
@@ -15,6 +19,12 @@ dependencies = [
     "pyyaml>=6.0.3",
     "sqlite-vec>=0.1.9",
 ]
+
+[tool.uv.sources]
+lab-storage = { workspace = true }
+
+[tool.uv.build-backend]
+module-name = "biotech_landscape"
 
 [project.scripts]
 biotech-landscape = "biotech_landscape:main"

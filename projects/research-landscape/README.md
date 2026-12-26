@@ -1,4 +1,4 @@
-# biotech-landscape
+# Research Landscape
 
 A refreshable map of how large pharmaceutical companies and AI-native biotechs are using AI: which partnerships they sign and on what terms, what compute and data they have access to, which modalities and disease areas they target, what they publish, how far their AI-derived molecules have progressed, and how regulators are responding.
 
@@ -69,3 +69,15 @@ uv run pytest -q
 - Curated data and page content (`data/curated/`, generated pages): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse and adapt freely with attribution.
 
 Publication metadata comes from [Europe PMC](https://europepmc.org/) and [OpenAlex](https://openalex.org/) and remains subject to their terms.
+
+
+## Literature and release monitoring
+
+The radar component collects arXiv, PubMed, Semantic Scholar, GitHub and RSS items for review. From the repository root:
+
+```bash
+uv run python projects/research-landscape/radar/run.py
+uv run streamlit run projects/research-landscape/radar/review.py
+```
+
+The radar candidate store and landscape database are separate at present. Source normalization and shared persistence remain to be integrated.

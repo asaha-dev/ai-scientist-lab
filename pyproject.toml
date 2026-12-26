@@ -8,7 +8,7 @@ dependencies = ["lab-storage", "lab-datasets", "lab-biomedical", "neo4j>=5.26,<6
 package = false
 
 [tool.uv.workspace]
-members = ["packages/storage", "packages/datasets", "packages/biomedical", "projects/biotech-landscape", "experiments/bio-rl", "projects/research-radar"]
+members = ["packages/storage", "packages/datasets", "packages/biomedical", "projects/research-landscape", "experiments/bio-rl"]
 
 [tool.uv.sources]
 lab-storage = { workspace = true }
