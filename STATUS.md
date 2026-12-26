@@ -2,12 +2,12 @@
 
 Working state for resuming development. Research plans live in a separate private repository, not here.
 
-## Branch
+## Current state (2026-12-26)
 
-- `main`: PR #1 (the consolidation and the fixes below) was merged on 2026-12-09 as `de8561c`, with a merge commit so the imported histories are kept. CI on `main` is green.
-- Work on feature branches; merge to `main` only with the owner's approval.
-- `kg-04-05-neo4j-datasets` (2026-12-09, `2390647`, pushed; CI run 48367248442 green including the Compose Neo4j integration tests): KG-04 and KG-05. Not merged.
-- `kg-06-normalisation` (stacked on the branch above, uncommitted at time of writing): KG-06 for HGNC and SIGNOR.
+- `main` is the only long-lived branch. Work on feature branches; merge to `main` only with the owner's approval. The branches named in the dated sections below were merged and deleted on 2026-12-26.
+- Layout: `packages/` (shared data products), `projects/biomedical-knowledge-graph`, `projects/research-landscape`, `experiments/`, `infra/home-ai-lab`, `infra/local` (Neo4j), one root workspace and lock.
+- The standalone `home-ai-lab` and `biotech-landscape` repositories are superseded by `infra/home-ai-lab/` and by `projects/research-landscape/` with `packages/`.
+- Latest verification: "Consolidation validation (2026-12-26)" at the end of this file. Sections before it are dated records.
 
 ## Consolidated layout
 
@@ -75,13 +75,15 @@ This table records the original December consolidation. The current layout is de
 
 ## Unresolved
 
-- The curated industry data (`packages/industry/data/`) was reviewed and committed. Ten unsourced records held back from it (one deal, one compute cluster, six clinical assets, two regulatory events) were deleted on 2026-12-26; `assets.yaml` stays empty until assets are sourced. Six single-source deals and three profile points remain marked unverified.
-- Research Landscape's HTML page build is not implemented; the CLI validates curated data, refreshes organisation publications and runs monitoring.
-- The biomedical-knowledge-graph explorer loads Cytoscape from a CDN, so it needs network access. Its layout has only been checked headlessly.
-- Remaining adapter failure (KG-06): OmniPath turns 53,646 `COMPLEX:` endpoints into `UniProt:COMPLEX:` without error. SIGNOR is fixed: 16 of 43,727 records rejected (10 PubChem substance ids filed under ChEBI, 6 with an empty required field).
-- OmniPath has no licence of its own and integrates non-commercial resources; `license=commercial` and `license=academic` returned identical files. Local use only until per-resource licences are filtered.
-- Docker is not installed in WSL (`sudo` needs the owner's password). Neo4j was validated with the Neo4j 5.26.23 Community tarball and Temurin JDK 21 in a temporary directory, not with `infra/local/compose.yaml`; CI covers the Compose path.
-- `export_signor.py` duplicates `export_assertions.py signor`. The CIViC raw adapter emits `clinical_evidence` while `clinical_evidence.cypher` expects the interchange adapter's `BIOMARKER`. `export_explorer.py` sets neither `kind` nor `evidence_type`, which the explorer's styling and filters expect. `lab_datasets.load_registry` reads a flat schema that `datasets/registry.json` does not use.
+- Monitoring feeds return their full archives, so a first live run queues about 2,460 candidates, 1,615 of them releases on one axis. Whether to limit feed items to the 14-day window used for the other sources is a review-policy decision.
+- Seven configured monitoring sources fail permanently and need new addresses or removal: the Anthropic, Shreyas Doshi, Hamel Husain and Julie Zhuo feeds and the OwkinScience GitHub organisation (404), and FierceBiotech and Ethan Evans (403 to automated clients).
+- Six single-source deals remain marked unverified; `assets.yaml` stays empty until assets are sourced.
+- OmniPath turns 53,646 `COMPLEX:` endpoints into `UniProt:COMPLEX:` without error, and has no licence of its own; it stays local until the adapter and a per-resource licence filter are done.
+- Docker is not installed in the development WSL, so the Compose path runs only in CI. Local Neo4j validation uses the 5.26 Community tarball.
+- The lab copy of the explorer loads Cytoscape from a CDN.
+- `export_signor.py` duplicates `export_assertions.py signor`. The CIViC raw adapter emits `clinical_evidence` while `clinical_evidence.cypher` expects the interchange adapter's `BIOMARKER`. `lab_datasets.load_registry` reads a flat schema that `datasets/registry.json` does not use, and nothing calls it.
+- `lab_datasets` outside `http.py` (the GDC and TCGA helpers) is not strictly typed.
+- The LiteLLM version used by the gateway is not pinned.
 
 ## Verification (2026-12-09, local, Python 3.12)
 
@@ -179,8 +181,7 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 
 ## Next task
 
-View the clinical layer in the browser. Then KG-08 validation against a mechanism reference, then OmniPath (complex namespace, per-resource licence filter), and install Docker in WSL for the Compose path.
-
+KG-08 validation against a mechanism reference, then OmniPath (complex namespace, per-resource licence filter), and Docker in WSL for the Compose path.
 
 ## Home AI Lab import (2026-12-26)
 
@@ -254,8 +255,38 @@ An independent review of the branch found eight defects, all fixed with regressi
 
   None of these cases occurred in the local data: the radar held only RSS ids, and both stores are on the same filesystem. A rerun of `--apply` changed nothing.
 
-Not yet done: the Neo4j integration tests were not run locally (no Docker); the monitoring and refresh commands have not been run against the live APIs since the refactor; the page build; and typing for `lab_biomedical`.
+Left open at the time, and completed in the validation below: local Neo4j integration tests, live API runs, the page build and typing for `lab_biomedical`.
 
 ## Repository rename (2026-12-26)
 
 The repository was renamed from `ai-scientist-lab` to `ai-lab` (GitHub redirects the old URLs) and the private companion from `ai-scientist-private` to `ai-lab-private`. AI Scientist continues as an initiative within AI Lab. The workspace project is `ai-lab`; package and module names and the data root (`LAB_DATA_ROOT`, `~/ai-scientist-data`) are unchanged. After the rename: `uv sync --all-packages --locked`, Ruff, format check and strict mypy clean; 311 passed, 1 skipped (Neo4j); release assets download from the new URL and match their registry checksums.
+
+## Consolidation validation (2026-12-26)
+
+Changes made during validation:
+
+- `research-landscape build` renders the self-contained HTML page.
+- `lab_biomedical` passes strict mypy, ships `py.typed` and is checked in CI.
+- The gateway command now uses `uvx`. The previous `uv run --no-project` picked up the workspace environment from inside the repository and failed on an OpenTelemetry import.
+- `publications` reports a source outage as a message with exit code 1; `monitor` returns 1 when nothing at all was fetched (a feeds-only axis with 0 items previously counted as success).
+- Offline tests for Home AI Lab, which had none.
+
+| Check (local, Python 3.12.3, uv 0.13.7) | Result |
+| --- | --- |
+| `uv sync --all-packages --locked`, `uv lock --check`, `uv pip check` | ok, 114 packages resolved |
+| `ruff check .`, `ruff format --check .` | clean |
+| strict mypy, CI scope including `lab_biomedical` | no issues in 52 files |
+| `pytest`, no Neo4j | 333 passed, 1 skipped (integration module) |
+| Neo4j integration tests, disposable Neo4j 5.26.23 tarball | 10 passed |
+| Registry files against pinned sha256 | 16 of 16 match; crosswalk snapshot also downloads into an empty root |
+| Knowledge graph rebuilt from raw into a temporary root | all 11 processed files, 3 quality reports and the EGFR export byte-identical |
+| Loaded graph | 160,859 nodes, 247,761 relationships, unchanged after reloading CIViC; every assertion has one subject, object and source |
+| Queries | EGFR neighbourhood 322 rows; 263 opposite-sign pairs; 946 level A–B projected edges; mechanism to clinic: 6 drugs, 10 groups, 69 distinct evidence items |
+| `graph_shape.py` | matches the 2026-12-24 figures |
+| `publications` live (two organisations, temporary root) | 11 records into 10 publications; second run 0 new |
+| `monitor` live (temporary root) | 7 of 7 axes; 2,499 new, 2,461 queued; second run 0 new; three Nature feeds returned 503 |
+| `publications` with the network blocked | exit code 1, watermarks unchanged |
+| Page | 30 organisations, 45 deals; no external assets; viewed in headless Edge |
+| Explorer, both layers | renders in headless Edge |
+| Home AI Lab live | gateway rejects unauthenticated calls and serves 5 models; router, both benchmark runners (5 cases each), embeddings, comparison across 4 chat models and all console pages work |
+| Local data | 4 SQLite stores pass `integrity_check`; no broken links |
