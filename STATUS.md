@@ -156,7 +156,7 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 
 ## Published snapshots (2026-12-24)
 
-- The two API snapshots are attached to the release [`kg-snapshots-2026-12-24`](https://github.com/asaha-dev/ai-scientist-lab/releases/tag/kg-snapshots-2026-12-24) (CIViC CC0; NCIt CC BY 4.0 with attribution, Wikidata CC0), and their registry entries carry the asset URLs.
+- The two API snapshots are attached to the release [`kg-snapshots-2026-12-24`](https://github.com/asaha-dev/ai-lab/releases/tag/kg-snapshots-2026-12-24) (CIViC CC0; NCIt CC BY 4.0 with attribution, Wikidata CC0), and their registry entries carry the asset URLs.
 - `fetch_sources.py` downloads a script-produced file when it has a published URL and verifies its sha256; a file with a `retrieval` field and no URL is still verified when present and otherwise names its script. A new snapshot still gets its own date and checksum.
 
 | Check | Result |

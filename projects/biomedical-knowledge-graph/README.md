@@ -51,7 +51,7 @@ CIViC and SIGNOR identify drugs in different namespaces (NCIt codes against ChEB
 
 ## Running
 
-The full build, in dependency order (about 45 MB of downloads). The two API snapshots were produced by scripts; the pinned copies are published on the release [`kg-snapshots-2026-12-24`](https://github.com/asaha-dev/ai-scientist-lab/releases/tag/kg-snapshots-2026-12-24), and `fetch_sources.py` downloads and verifies them like the other files. The snapshot scripts take a new snapshot, which gets its own date and checksum.
+The full build, in dependency order (about 45 MB of downloads). The two API snapshots were produced by scripts; the pinned copies are published on the release [`kg-snapshots-2026-12-24`](https://github.com/asaha-dev/ai-lab/releases/tag/kg-snapshots-2026-12-24), and `fetch_sources.py` downloads and verifies them like the other files. The snapshot scripts take a new snapshot, which gets its own date and checksum.
 
 ```bash
 K=projects/biomedical-knowledge-graph

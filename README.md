@@ -1,8 +1,8 @@
-# AI Scientist Lab
+# AI Lab
 
-My research and experiments in AI, computational biology and scientific discovery.
+My AI research, engineering experiments and companion code for my technical articles, spanning machine learning systems, foundation models, agents, decision models and scientific AI.
 
-I'm interested in how foundation models, knowledge graphs, causal inference and agents can help us understand biological mechanisms. I use this lab to work through methods, reproduce results from the literature and explore new research questions.
+AI Scientist is one research initiative within the lab: I'm interested in how foundation models, knowledge graphs, causal inference and agents can help us understand biological mechanisms. I use the lab to work through methods, reproduce results from the literature and explore new research questions.
 
 ## Architecture
 

@@ -19,7 +19,7 @@ import httpx
 log = logging.getLogger(__name__)
 
 RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
-USER_AGENT = "ai-scientist-lab (+https://github.com/asaha-dev/ai-scientist-lab)"
+USER_AGENT = "ai-lab (+https://github.com/asaha-dev/ai-lab)"
 MAX_DELAY_S = 60.0
 
 Sleep = Callable[[float], None]

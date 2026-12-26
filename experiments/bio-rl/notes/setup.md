@@ -12,7 +12,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 source ~/.bashrc
 
 # one time: create the project environment
-cd experiments/bio-rl     # from the ai-scientist-lab root
+cd experiments/bio-rl     # from the ai-lab root
 uv init --bare            # creates pyproject.toml only
 uv add datasets pandas    # data prep needs only these
 ```

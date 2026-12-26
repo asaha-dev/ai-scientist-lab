@@ -37,7 +37,7 @@ SPARQL = """SELECT ?unii ?item ?chebi ?drugbank ?pubchem WHERE {
   OPTIONAL { ?item wdt:P715 ?drugbank }
   OPTIONAL { ?item wdt:P662 ?pubchem }
 }"""
-HEADERS = {"User-Agent": "ai-scientist-lab-kg/0.1 (identifier crosswalk snapshot)"}
+HEADERS = {"User-Agent": "ai-lab-kg/0.1 (identifier crosswalk snapshot)"}
 Fetch = Callable[[Request], Any]
 
 
