@@ -75,7 +75,7 @@ This table records the original December consolidation. The current layout is de
 
 ## Unresolved
 
-- The curated industry data (`packages/industry/data/`) was reviewed and committed. Ten records not yet backed by a source (one deal, one compute cluster, six clinical assets, two regulatory events) are held in `raw/page-import/2026-12-09/` under the data root until each is sourced; `assets.yaml` is empty until then. Six single-source deals and three profile points remain marked unverified.
+- The curated industry data (`packages/industry/data/`) was reviewed and committed. Ten unsourced records held back from it (one deal, one compute cluster, six clinical assets, two regulatory events) were deleted on 2026-12-26; `assets.yaml` stays empty until assets are sourced. Six single-source deals and three profile points remain marked unverified.
 - Research Landscape's HTML page build is not implemented; the CLI validates curated data, refreshes organisation publications and runs monitoring.
 - The biomedical-knowledge-graph explorer loads Cytoscape from a CDN, so it needs network access. Its layout has only been checked headlessly.
 - Remaining adapter failure (KG-06): OmniPath turns 53,646 `COMPLEX:` endpoints into `UniProt:COMPLEX:` without error. SIGNOR is fixed: 16 of 43,727 records rejected (10 PubChem substance ids filed under ChEBI, 6 with an empty required field).
@@ -222,8 +222,8 @@ Local data migration (`scripts/migrate_data.py`; inventories in `backups/migrati
 | `results/clinical-knowledge-graph` → `results/biomedical-knowledge-graph` | 8 files, sha256 |
 | `state/console.sqlite3` → `state/home-ai-lab/` | SQLite backup API; integrity ok; 3 rows |
 | research-radar candidates (203) and seen ids (296) → technology-releases store and landscape state | every id, axis and review flag present; 173 legacy dates were stored truncated without a year and are left empty, with the original text kept in provenance |
-| legacy OpenAlex paper store (25 rows, read from the 2026-12-09 backup, unchanged) → publications store | all 25 resolvable by OpenAlex id; 20 carry a DOI |
-| unreviewed page-import extractions → `raw/page-import/2026-12-09/` | 4 files, sha256 |
+| legacy OpenAlex paper store (25 rows, read from the 2026-12-09 backup, unchanged) → publications store | all 25 resolvable by OpenAlex id; 20 carry a DOI. Later deleted with the store (they belonged to the retired biopharma project); the next refresh starts an empty store |
+| unreviewed page-import extractions → `raw/page-import/2026-12-09/` | 4 files, sha256; later deleted (unsourced, never committed) |
 | causal simulation CSVs → `results/causal-treatment-effects/` | 2 files, sha256 |
 | project `.env` → `secrets/research-landscape.env` | renamed without reading; mode unchanged |
 
