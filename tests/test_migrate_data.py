@@ -144,7 +144,9 @@ def test_dry_run_writes_nothing(world) -> None:
     before = snapshot(storage.root), snapshot(repo)
     steps = migrate.plan(storage, repo, legacy)
     assert migrate.run(steps, "dry-run", storage) == 0
-    assert set(statuses(steps).values()) == {"pending"}
+    expected = {s.name: "pending" for s in steps}
+    expected["radar candidates and seen ids (data-root)"] = "nothing to migrate"
+    assert statuses(steps) == expected
     assert (snapshot(storage.root), snapshot(repo)) == before
 
 
@@ -160,9 +162,7 @@ def test_apply_is_verified_and_idempotent(world) -> None:
     assert (root / "results/biomedical-knowledge-graph/quality/signor.json").exists()
     assert (root / "state/home-ai-lab/console.sqlite3").exists()
     assert (root / f"backups/{migrate.MIGRATION}/state/console.sqlite3").exists()
-    assert (
-        root / f"backups/{migrate.MIGRATION}/research-radar-store/seen.json"
-    ).exists()
+    assert (root / f"backups/{migrate.MIGRATION}/radar-checkout/seen.json").exists()
     secret = root / "secrets/research-landscape.env"
     assert secret.stat().st_mode & 0o777 == 0o640  # moved, not rewritten
     assert (repo / "projects/biomedical-knowledge-graph/explorer/local").resolve() == (
@@ -247,3 +247,77 @@ def test_copy_verified_rejects_pinned_mismatch(tmp_path: Path) -> None:
     with pytest.raises(migrate.Conflict, match="pinned"):
         migrate.copy_verified(source, tmp_path / "b", expected="0" * 64)
     assert not (tmp_path / "b").exists()
+
+
+def test_data_root_radar_papers_keep_review_and_seen_ids_are_translated(world) -> None:
+    storage, repo, legacy = world
+    state = storage.state("research-landscape")
+    state.mkdir(parents=True)
+    paper = {
+        "id": "pubmed:39000001",
+        "title": "Reviewed paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39000001/",
+        "source": "PubMed",
+        "date": "2026-11-30",
+        "axis": "healthcare_onco_ai",
+        "text": "abstract",
+        "authors": ["A"],
+        "item_type": "paper",
+        "reviewed": True,
+        "run_date": "2026-12-01",
+    }
+    (state / "candidates.json").write_text(json.dumps([paper]))
+    (state / "seen.json").write_text(json.dumps(["pubmed:39000001", "s2:" + "A" * 40]))
+    steps = migrate.plan(storage, repo, legacy)
+    assert migrate.run(steps, "apply", storage) == 0, statuses(steps)
+
+    from lab_publications import PublicationStore
+    from research_landscape.state import LandscapeState
+
+    with PublicationStore(storage.database("publications")) as p:
+        found = p.resolve("pmid:39000001")
+        assert found is not None and found.title == "Reviewed paper"
+    with LandscapeState(state / "landscape.sqlite") as s:
+        candidate = {c.item_id: c for c in s.candidates()}[found.id]
+        assert candidate.reviewed and candidate.product == "publications"
+        assert {"pmid:39000001", "s2:" + "a" * 40} <= s.seen()
+    assert migrate.run(migrate.plan(storage, repo, legacy), "finalize", storage) == 0
+    assert not (state / "candidates.json").exists()
+    assert (state / "landscape.sqlite").exists()
+
+
+def test_finalize_keeps_radar_folder_with_unexpected_files(world) -> None:
+    storage, repo, legacy = world
+    migrate.run(migrate.plan(storage, repo, legacy), "apply", storage)
+    (repo / "projects/research-radar/.env").write_text("KEY=x\n")
+    steps = migrate.plan(storage, repo, legacy)
+    assert migrate.run(steps, "finalize", storage) == 1
+    assert (repo / "projects/research-radar/.env").exists()
+    assert not (repo / "projects/research-radar/store/candidates.json").exists()
+
+
+def test_secret_moves_across_filesystems_keeping_its_mode(world, monkeypatch) -> None:
+    import errno
+    import os
+
+    storage, repo, legacy = world
+
+    def cross_device(*_: object) -> None:
+        raise OSError(errno.EXDEV, "Invalid cross-device link")
+
+    monkeypatch.setattr(os, "rename", cross_device)
+    steps = migrate.plan(storage, repo, legacy)
+    assert migrate.run(steps, "apply", storage) == 0, statuses(steps)
+    secret = storage.root / "secrets/research-landscape.env"
+    assert secret.stat().st_mode & 0o777 == 0o640
+    assert not (repo / "projects/biotech-landscape/.env").exists()
+
+
+def test_a_failing_step_does_not_stop_the_others(world) -> None:
+    storage, repo, legacy = world
+    (storage.root / "raw/bio-rl/manifest.json").unlink()
+    steps = migrate.plan(storage, repo, legacy)
+    assert migrate.run(steps, "apply", storage) == 1
+    status = statuses(steps)
+    assert status["bio-rl raw medmcqa"].startswith("failed: FileNotFoundError")
+    assert status["causal simulation outputs"] == "verified"

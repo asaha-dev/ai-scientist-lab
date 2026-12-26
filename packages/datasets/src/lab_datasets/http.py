@@ -97,8 +97,10 @@ def get(
             limiter.wait()
         try:
             resp = http.get(url, params=params, headers=headers)
-        except httpx.TransportError as e:
+        except httpx.TransportError as e:  # connection, timeout: worth retrying
             reason = f"{type(e).__name__}: {e}"
+        except httpx.HTTPError as e:  # redirect loops, undecodable bodies
+            raise SourceError(f"{name} request failed: {type(e).__name__}: {e}") from e
         else:
             if resp.status_code == 200:
                 return resp

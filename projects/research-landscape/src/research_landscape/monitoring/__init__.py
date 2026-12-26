@@ -18,13 +18,14 @@ from importlib.resources import files
 import yaml
 from lab_datasets.http import SourceError
 from lab_publications import PublicationStore, SourceRecord
+from lab_publications.identifiers import format_identifier
 from lab_publications.sources.arxiv import ArxivClient
 from lab_publications.sources.pubmed import PubMedClient, build_query
 from lab_publications.sources.semantic_scholar import SemanticScholarClient
 from lab_releases import Release, ReleaseStore
 from lab_releases.sources.github import GitHubClient
 from lab_releases.sources.rss import Feed, FeedClient
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 from research_landscape.state import Candidate, LandscapeState
 
@@ -41,10 +42,22 @@ class ArxivWatch(_Config):
     categories: list[str] = []
     keywords: list[str] = []
 
+    @model_validator(mode="after")
+    def _has_query(self) -> "ArxivWatch":
+        if not (self.categories or self.keywords):
+            raise ValueError("an arXiv watch needs categories or keywords")
+        return self
+
 
 class PubMedWatch(_Config):
     mesh_terms: list[str] = []
     keywords: list[str] = []
+
+    @model_validator(mode="after")
+    def _has_query(self) -> "PubMedWatch":
+        if not (self.mesh_terms or self.keywords):
+            raise ValueError("a PubMed watch needs MeSH terms or keywords")
+        return self
 
 
 class AuthorWatch(_Config):
@@ -95,12 +108,21 @@ class Clients:
 
 @dataclass(frozen=True)
 class Item:
-    """One fetched item, by product id, with the text the keyword filter reads."""
+    """One fetched item, by product id, with the text the keyword filter reads.
+
+    ``aliases`` are the item's other identifiers (``pmid:…``, ``arxiv:…``), so an
+    item seen under one of them, or before it gained a DOI, is still recognised.
+    """
 
     item_id: str
     product: str
     axis: str
     text: str
+    aliases: frozenset[str] = frozenset()
+
+    @property
+    def keys(self) -> frozenset[str]:
+        return self.aliases | {self.item_id}
 
 
 @dataclass
@@ -166,7 +188,13 @@ def run(
         releases.upsert(rels)
         report.fetched[name] = len(records) + len(rels)
         fetched += [
-            Item(s.publication_id, "publications", name, _text(r))
+            Item(
+                s.publication_id,
+                "publications",
+                name,
+                _text(r),
+                frozenset(format_identifier(k, v) for k, v in r.identifiers.items()),
+            )
             for s, r in zip(stored, records, strict=True)
         ]
         fetched += [
@@ -174,19 +202,29 @@ def run(
             for r in rels
         ]
     seen = state.seen()
-    first: dict[str, Item] = {}
-    for item in fetched:  # an item found by several axes belongs to the first
-        if item.item_id not in seen:
-            first.setdefault(item.item_id, item)
-    new = list(first.values())
-    report.new = len(new)
-    keep = [i for i in new if passes(i.text, axes[i.axis].keywords)]
+    grouped: dict[str, list[Item]] = {}
+    for item in fetched:
+        grouped.setdefault(item.item_id, []).append(item)
+    # Seen if any copy, from any source, carries an identifier seen before.
+    by_id = {
+        item_id: found
+        for item_id, found in grouped.items()
+        if not frozenset().union(*(i.keys for i in found)) & seen
+    }
+    report.new = len(by_id)
+    # An item found by several axes is a candidate for the first axis (in
+    # profile order) whose keyword filter it passes.
+    keep = [
+        next(i for i in found if passes(i.text, axes[i.axis].keywords))
+        for found in by_id.values()
+        if any(passes(i.text, axes[i.axis].keywords) for i in found)
+    ]
     report.candidates = state.add_candidates(
         [Candidate(i.item_id, i.product, i.axis, today.isoformat()) for i in keep]
     )
     # Mark everything fetched as seen, not just what passed, so noise is not
-    # fetched again; failed axes are retried next run.
-    state.mark_seen(i.item_id for i in fetched)
+    # proposed again; failed axes are retried next run.
+    state.mark_seen(key for i in fetched for key in i.keys)
     return report
 
 

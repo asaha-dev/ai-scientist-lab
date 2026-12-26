@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 from lab_publications import Publication, Scheme
 from lab_publications.index import VectorIndex
+from landscape_fakes import TINY_TAXONOMY, CountingEmbedder
 from research_landscape.state import LandscapeState
 from research_landscape.tagging import PaperTags, Tagger
 from research_landscape.tagging.cache import tag_with_cache
@@ -14,8 +15,6 @@ from research_landscape.tagging.embedding import (
     EmbeddingTagger,
 )
 from research_landscape.tagging.labels import Dimension
-
-from tests.fakes import TINY_TAXONOMY, CountingEmbedder
 
 
 def paper(key: str, title: str, abstract: str = "") -> Publication:

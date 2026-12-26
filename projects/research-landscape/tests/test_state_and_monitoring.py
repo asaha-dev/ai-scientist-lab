@@ -250,3 +250,31 @@ def test_refresh_links_orgs_and_advances_watermarks(stores: Any) -> None:
         [org], clients, publications, state, default_start=date(2025, 1, 1), today=TODAY
     )
     assert epmc.windows[1][0] == date(2026, 12, 12)  # last run less the overlap
+
+
+def test_shared_item_goes_to_the_first_axis_whose_filter_it_passes(stores: Any) -> None:
+    publications, releases, state = stores
+    axes = {
+        "ai_for_science": Axis.model_validate(
+            {"arxiv": {"categories": ["q-bio"]}, "keywords": ["protein"]}
+        ),
+        "agentic_systems": Axis.model_validate({"arxiv": {"categories": ["cs.AI"]}}),
+    }
+    run(axes, clients(feeds=FakeFeeds()), publications, releases, state, TODAY)
+    [c] = [c for c in state.candidates() if c.product == "publications"]
+    assert c.item_id == "arxiv:2612.00001" and c.axis == "agentic_systems"
+
+
+def test_items_seen_under_another_identifier_are_not_proposed(stores: Any) -> None:
+    publications, releases, state = stores
+    state.mark_seen(["s2:" + "a" * 40])  # seen earlier through Semantic Scholar
+    axes = {"agentic_systems": AXES["agentic_systems"]}
+    report = run(axes, clients(), publications, releases, state, TODAY)
+    assert report.new == 0 and state.candidates() == []
+
+
+def test_axis_queries_are_validated_when_profiles_load() -> None:
+    with pytest.raises(ValueError, match="PubMed"):
+        load_profiles("axes:\n  x:\n    pubmed: {mesh_terms: []}\n")
+    with pytest.raises(ValueError, match="arXiv"):
+        load_profiles("axes:\n  x:\n    arxiv: {}\n")

@@ -14,6 +14,7 @@ moved without being read, keeping their permissions.
 """
 
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -250,45 +251,106 @@ def _legacy_date(value: str | None) -> date | None:
         return None
 
 
-def radar_step(storage: LocalStorage, store_dir: Path, backup_dir: Path) -> Step:
+# The earlier radar keyed papers by source; the products key them by identifier.
+LEGACY_PAPER_PREFIXES = {
+    "arxiv": ("arxiv", "arxiv"),
+    "pubmed": ("pmid", "pubmed"),
+    "s2": ("s2", "semantic-scholar"),
+}
+
+
+def canonical_legacy_id(legacy_id: str) -> str:
+    """``pubmed:123`` -> ``pmid:123``; release ids are unchanged."""
+    from lab_publications.identifiers import Scheme, format_identifier, normalize
+
+    prefix, _, value = legacy_id.partition(":")
+    if prefix in ("rss", "github"):
+        return legacy_id
+    if prefix not in LEGACY_PAPER_PREFIXES:
+        raise Conflict(f"unknown legacy id scheme in {legacy_id!r}")
+    scheme = Scheme(LEGACY_PAPER_PREFIXES[prefix][0])
+    normalised = normalize(scheme, value)
+    if normalised is None:
+        raise Conflict(f"malformed legacy id {legacy_id!r}")
+    return format_identifier(scheme, normalised)
+
+
+def radar_step(
+    storage: LocalStorage, store_dir: Path, backup_dir: Path, label: str
+) -> Step:
+    """Import one legacy radar store (candidates.json and seen.json)."""
     candidates_path, seen_path = store_dir / "candidates.json", store_dir / "seen.json"
 
     def load() -> tuple[list[dict[str, Any]], list[str]]:
-        return json.loads(candidates_path.read_text()), json.loads(
-            seen_path.read_text()
-        )
+        candidates = json.loads(candidates_path.read_text())
+        seen = json.loads(seen_path.read_text()) if seen_path.exists() else []
+        return candidates, seen
+
+    def is_paper(c: dict[str, Any]) -> bool:
+        return c["id"].split(":", 1)[0] in LEGACY_PAPER_PREFIXES
 
     def apply() -> None:
+        from lab_publications import Scheme, Source, SourceRecord
+        from lab_publications import open_store as open_publications
         from lab_releases import Release, ReleaseSource
         from lab_releases import open_store as open_releases
         from research_landscape.state import Candidate, LandscapeState, state_path
 
         candidates, seen = load()
-        releases, rows = [], []
+        releases, papers, rows = [], [], []
         for c in candidates:
-            prefix = c["id"].split(":", 1)[0]
-            if prefix not in ("rss", "github"):
-                raise Conflict(f"unsupported legacy candidate id {c['id']}")
+            prefix, _, value = c["id"].partition(":")
             run_day = datetime.fromisoformat(c["run_date"]).replace(tzinfo=UTC)
-            releases.append(
-                Release(
-                    id=c["id"],
-                    source=ReleaseSource(prefix),
-                    kind=c.get("item_type") or "blog",
-                    title=c["title"],
-                    url=c["url"],
-                    publisher=c["source"],
-                    published=_legacy_date(c.get("date")),
-                    summary=c.get("text") or "",
-                    authors=c.get("authors") or [],
-                    retrieved_at=run_day,
-                    raw=c | {"migrated_from": "research-radar/store/candidates.json"},
+            raw = c | {"migrated_from": str(candidates_path)}
+            if is_paper(c):
+                scheme, source = LEGACY_PAPER_PREFIXES[prefix]
+                papers.append(
+                    SourceRecord(
+                        source=Source(source),
+                        source_id=value,
+                        identifiers={Scheme(scheme): value},
+                        title=c["title"],
+                        abstract=c.get("text") or "",
+                        published=_legacy_date(c.get("date")),
+                        url=c.get("url") or "",
+                        authors=c.get("authors") or [],
+                        retrieved_at=run_day,
+                        raw=raw,
+                    )
                 )
+            elif prefix in ("rss", "github"):
+                releases.append(
+                    Release(
+                        id=c["id"],
+                        source=ReleaseSource(prefix),
+                        kind=c.get("item_type") or "blog",
+                        title=c["title"],
+                        url=c["url"],
+                        publisher=c["source"],
+                        published=_legacy_date(c.get("date")),
+                        summary=c.get("text") or "",
+                        authors=c.get("authors") or [],
+                        retrieved_at=run_day,
+                        raw=raw,
+                    )
+                )
+            else:
+                raise Conflict(f"unknown legacy candidate id {c['id']}")
+        paper_ids: list[str] = []
+        if papers:
+            with open_publications(storage) as store:
+                paper_ids = [u.publication_id for u in store.upsert(papers)]
+        ids = iter(paper_ids)
+        for c in candidates:
+            item_id, product = (
+                (next(ids), "publications")
+                if is_paper(c)
+                else (c["id"], "technology-releases")
             )
             rows.append(
                 Candidate(
-                    c["id"],
-                    "technology-releases",
+                    item_id,
+                    product,
                     c["axis"],
                     c["run_date"],
                     bool(c.get("reviewed")),
@@ -296,61 +358,85 @@ def radar_step(storage: LocalStorage, store_dir: Path, backup_dir: Path) -> Step
                     c.get("note", "") or c.get("notes", "") or "",
                 )
             )
-        with open_releases(storage) as store:
-            store.upsert(releases)
+        if releases:
+            with open_releases(storage) as store:
+                store.upsert(releases)
         with LandscapeState(state_path(storage)) as state:
             state.add_candidates(rows)
-            state.mark_seen(seen, now=datetime(2026, 5, 25, tzinfo=UTC))
+            state.mark_seen(
+                (canonical_legacy_id(s) for s in seen),
+                now=datetime.fromtimestamp(seen_path.stat().st_mtime, UTC)
+                if seen_path.exists()
+                else None,
+            )
 
     def verify() -> dict[str, Any]:
+        from lab_publications import open_store as open_publications
         from lab_releases import open_store as open_releases
         from research_landscape.state import LandscapeState, state_path
 
-        for db in (storage.database("technology-releases"), state_path(storage)):
+        candidates, seen = load()
+        needed = [state_path(storage)]
+        if any(not is_paper(c) for c in candidates):
+            needed.append(storage.database("technology-releases"))
+        if any(is_paper(c) for c in candidates):
+            needed.append(storage.database("publications"))
+        for db in needed:
             if not db.exists():  # never create stores while checking
                 raise Conflict(f"{db} not created yet")
-        candidates, seen = load()
-        with open_releases(storage) as store:
-            missing = [c["id"] for c in candidates if store.get(c["id"]) is None]
+        expected: dict[str, dict[str, Any]] = {}
+        if any(is_paper(c) for c in candidates):
+            with open_publications(storage) as store:
+                for c in filter(is_paper, candidates):
+                    found = store.resolve(canonical_legacy_id(c["id"]))
+                    if found is None:
+                        raise Conflict(f"paper {c['id']} missing after import")
+                    expected[found.id] = c
+        if any(not is_paper(c) for c in candidates):
+            with open_releases(storage) as store:
+                for c in candidates:
+                    if is_paper(c):
+                        continue
+                    if store.get(c["id"]) is None:
+                        raise Conflict(f"release {c['id']} missing after import")
+                    expected[c["id"]] = c
         with LandscapeState(state_path(storage)) as state:
             migrated = {c.item_id: c for c in state.candidates()}
             seen_now = state.seen()
-        if missing:
-            raise Conflict(f"{len(missing)} releases missing after import")
-        for c in candidates:
-            got = migrated.get(c["id"])
+        for item_id, c in expected.items():
+            got = migrated.get(item_id)
             if (
                 got is None
                 or got.reviewed != bool(c.get("reviewed"))
                 or got.axis != c["axis"]
             ):
                 raise Conflict(f"candidate {c['id']} not migrated faithfully")
-        if not set(seen) <= seen_now:
+        if not {canonical_legacy_id(s) for s in seen} <= seen_now:
             raise Conflict("seen ids missing after import")
         return {
             "candidates": len(candidates),
+            "papers": sum(map(is_paper, candidates)),
             "reviewed": sum(bool(c.get("reviewed")) for c in candidates),
             "seen": len(seen),
-            "releases": len(candidates),
         }
 
-    def backup() -> None:
-        for p in (candidates_path, seen_path):
-            copy_verified(p, backup_dir / "research-radar-store" / p.name)
-
     def apply_with_backup() -> None:
-        backup()
+        for p in (candidates_path, seen_path):
+            if p.exists():
+                copy_verified(p, backup_dir / f"radar-{label}" / p.name)
         apply()
 
     return Step(
-        "research radar candidates and seen ids",
+        f"radar candidates and seen ids ({label})",
         [candidates_path, seen_path],
-        "databases/technology-releases.sqlite + state/research-landscape/landscape.sqlite",
-        "every candidate present as a release and a candidate with the same review "
-        "status and axis; every seen id present; original JSON copied to backups",
+        "databases/{publications,technology-releases}.sqlite + "
+        "state/research-landscape/landscape.sqlite",
+        "every candidate present in its product and as a candidate with the same "
+        "review status and axis; every seen id present (paper ids translated to "
+        "canonical identifiers); original JSON copied to backups",
         apply_with_backup,
         verify,
-        [store_dir.parent],
+        [candidates_path, seen_path],
     )
 
 
@@ -426,7 +512,17 @@ def move_secret_step(source: Path, target: Path) -> Step:
                 raise Conflict(f"{target} already exists; {source} left in place")
             return
         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        os.rename(source, target)
+        try:
+            os.rename(source, target)
+        except OSError as e:
+            if e.errno != errno.EXDEV:
+                raise
+            # Different filesystems: copy bytes and mode file to file (the
+            # content is never decoded or shown), then remove the original.
+            partial = target.with_name(target.name + ".partial")
+            shutil.copy2(source, partial)
+            partial.replace(target)
+            source.unlink()
 
     def verify() -> dict[str, Any]:
         if source.exists() or not target.exists():
@@ -519,7 +615,14 @@ def plan(storage: LocalStorage, repo: Path, legacy_db: Path | None) -> list[Step
             storage.path("state/console.sqlite3"),
             storage.state("home-ai-lab") / "console.sqlite3",
         ),
-        radar_step(storage, repo / "projects/research-radar/store", backup_dir),
+        # The application's own state at the previous commit, then the older
+        # standalone checkout; the first import of an item wins.
+        radar_step(
+            storage, storage.state("research-landscape"), backup_dir, "data-root"
+        ),
+        radar_step(
+            storage, repo / "projects/research-radar/store", backup_dir, "checkout"
+        ),
         copy_tree_step(
             "unreviewed industry extractions (page import)",
             repo / "projects/biotech-landscape/data/pending",
@@ -541,10 +644,13 @@ def plan(storage: LocalStorage, repo: Path, legacy_db: Path | None) -> list[Step
             storage.results("biomedical-knowledge-graph") / "explorer",
         ),
         obsolete_folder_step(repo / "projects/biotech-landscape"),
+        obsolete_folder_step(repo / "projects/research-radar"),
         obsolete_folder_step(storage.path("raw/bio-rl"), frozenset({"manifest.json"})),
     ]
     if legacy_db is not None:
-        steps.insert(5, legacy_publications_step(storage, legacy_db))
+        # Before the radar imports, so legacy papers keep their OpenAlex-era ids.
+        first_radar = next(i for i, s in enumerate(steps) if s.name.startswith("radar"))
+        steps.insert(first_radar, legacy_publications_step(storage, legacy_db))
     return steps
 
 
@@ -613,6 +719,10 @@ def run(steps: list[Step], mode: str, storage: LocalStorage) -> int:
                     step.status = "kept" if step.sources and present(step) else "done"
         except Conflict as e:
             step.status = f"conflict: {e}"
+            failures += 1
+        except (OSError, KeyError, ValueError) as e:
+            # Missing or malformed input: report it, keep the other steps going.
+            step.status = f"failed: {type(e).__name__}: {e}"
             failures += 1
     return failures
 

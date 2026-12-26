@@ -8,6 +8,7 @@ import logging
 import time
 from collections.abc import Callable, Iterator, Sequence
 from datetime import datetime
+from typing import Any
 
 import httpx
 from lab_datasets.http import SourceError, TransientSourceError, get_json
@@ -66,21 +67,31 @@ class GitHubClient:
                 log.warning("skipping GitHub org %s: unexpected payload", org)
                 continue
             for repo in repos:
-                pushed = repo.get("pushed_at") or ""
-                name = repo.get("full_name") or ""
-                if not (pushed and name):
+                try:
+                    release = _parse_repo(repo, org, since)
+                except (ValueError, TypeError, AttributeError) as e:
+                    log.warning("skipping malformed GitHub repo in %s: %s", org, e)
                     continue
-                pushed_at = datetime.fromisoformat(pushed.replace("Z", "+00:00"))
-                if pushed_at < since:
-                    continue
-                yield Release(
-                    id=f"github:{name}",
-                    source=ReleaseSource.GITHUB,
-                    kind="repo",
-                    title=name,
-                    url=repo.get("html_url", ""),
-                    publisher=f"GitHub / {org}",
-                    published=pushed_at.date(),
-                    summary=repo.get("description") or "",
-                    raw=repo,
-                )
+                if release is not None:
+                    yield release
+
+
+def _parse_repo(repo: Any, org: str, since: datetime) -> Release | None:
+    pushed = repo.get("pushed_at") or ""
+    name = repo.get("full_name") or ""
+    if not (pushed and name):
+        return None
+    pushed_at = datetime.fromisoformat(pushed.replace("Z", "+00:00"))
+    if pushed_at < since:
+        return None
+    return Release(
+        id=f"github:{name}",
+        source=ReleaseSource.GITHUB,
+        kind="repo",
+        title=name,
+        url=repo.get("html_url", ""),
+        publisher=f"GitHub / {org}",
+        published=pushed_at.date(),
+        summary=repo.get("description") or "",
+        raw=repo,
+    )

@@ -99,6 +99,11 @@ class FeedClient:
                 text, response_headers={"content-location": feed.url}
             )
             for entry in parsed.entries:
-                release = parse_entry(entry, feed)
+                try:
+                    release = parse_entry(entry, feed)
+                except (ValueError, TypeError, AttributeError) as e:
+                    # pydantic's ValidationError is a ValueError.
+                    log.warning("skipping malformed entry in %s: %s", feed.url, e)
+                    continue
                 if release is not None:
                     yield release

@@ -83,3 +83,19 @@ def test_rate_limiter_spaces_requests() -> None:
     now[0] += 1.0
     limiter.wait()
     assert sleeps == [pytest.approx(0.4)]
+
+
+def test_non_transport_request_errors_are_permanent_source_errors():
+    import httpx as _httpx
+    from lab_datasets.http import SourceError, TransientSourceError, get
+
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return _httpx.Response(302, headers={"Location": str(request.url)})
+
+    http = _httpx.Client(transport=_httpx.MockTransport(handler), follow_redirects=True)
+    with pytest.raises(SourceError, match="TooManyRedirects") as e:
+        get(http, "https://x.example/", name="X", sleep=lambda _: None)
+    assert not isinstance(e.value, TransientSourceError)

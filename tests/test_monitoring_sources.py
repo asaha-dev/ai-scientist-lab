@@ -238,3 +238,30 @@ def test_release_store_upsert_and_refresh(tmp_path: Path) -> None:
         got = store.get("github:org/new")
         assert got is not None and got.summary == "now" and store.count() == 1
         assert got.raw == {"full_name": "org/new"}
+
+
+def test_malformed_items_are_skipped_not_fatal() -> None:
+    repos = [
+        {"full_name": "org/bad", "pushed_at": "not a date"},
+        {"full_name": "org/ok", "pushed_at": "2026-05-20T10:00:00Z"},
+    ]
+    http, _ = client(lambda _: httpx.Response(200, json=repos))
+    gh = GitHubClient(http, sleep=no_sleep)
+    found = list(gh.recent_repositories(["org"], datetime(2026, 5, 1, tzinfo=UTC)))
+    assert [r.id for r in found] == ["github:org/ok"]
+
+
+def test_redirect_loop_skips_only_that_feed() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "loop.example":
+            return httpx.Response(302, headers={"Location": str(request.url)})
+        return httpx.Response(200, text=RSS)
+
+    http = httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=True)
+    feeds = [
+        Feed("https://loop.example/rss", "Loop"),
+        Feed("https://blog.example/rss", "Blog"),
+    ]
+    assert [r.publisher for r in FeedClient(http, sleep=no_sleep).entries(feeds)] == [
+        "Blog"
+    ]

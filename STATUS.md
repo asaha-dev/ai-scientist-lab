@@ -234,7 +234,24 @@ A second `--apply` after `--finalize` reports every step done and changes nothin
 | `uv lock`, `uv sync --all-packages --locked` | 114 packages resolved; ok |
 | `ruff check .`, `ruff format --check .` | clean (132 files) |
 | strict mypy on storage, HTTP, publications, releases, industry, Research Landscape, Bio-RL | no issues in 37 files |
-| `uv run --all-packages pytest -q` | 301 passed, 1 skipped (Neo4j module; no local Neo4j) |
+| `uv run --all-packages pytest -q` | 311 passed, 1 skipped (Neo4j module; no local Neo4j) |
 | consumers against migrated data | Bio-RL manifests current for all three; `BiomedicalData().missing()` empty; `research-landscape validate`: 30 organisations, 45 deals |
+
+An independent review of the branch found eight defects, all fixed with regression tests:
+
+- **Monitoring:**
+  - An item fetched by several axes now goes to the first axis whose keyword filter it passes. Previously it was dropped if the first axis's filter failed.
+  - An item counts as seen if any identifier on any copy was seen before.
+  - Axis queries are validated when the profiles load.
+  - Malformed GitHub or RSS items are skipped one at a time.
+- **HTTP:** non-transport errors from httpx, such as redirect loops, become permanent `SourceError`s, so one feed can no longer abort the run.
+- **Migration:**
+  - Only the verified radar files are removed, and a folder holding other files is kept.
+  - The radar state under the data root is imported as well as the checkout copy.
+  - Legacy paper seen ids (`pubmed:`, `arxiv:`, `s2:`) are translated to canonical identifiers.
+  - The secret file is copied and then unlinked when it has to cross filesystems.
+  - A step that fails is reported without stopping the remaining steps.
+
+  None of these cases occurred in the local data: the radar held only RSS ids, and both stores are on the same filesystem. A rerun of `--apply` changed nothing.
 
 Not yet done: the Neo4j integration tests were not run locally (no Docker); the monitoring and refresh commands have not been run against the live APIs since the refactor; the page build; and typing for `lab_biomedical`.
