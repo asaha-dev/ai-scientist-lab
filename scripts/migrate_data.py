@@ -240,6 +240,16 @@ def bio_rl_steps(storage: LocalStorage, registry: dict[str, Any]) -> list[Step]:
     return steps
 
 
+def _legacy_date(value: str | None) -> date | None:
+    """The earlier radar stored dates cut to 10 characters, so RFC 822 dates
+    ("Thu, 21 Ma") lost their year. Only complete ISO dates are kept; the
+    truncated text stays in the record's raw provenance."""
+    try:
+        return date.fromisoformat(value) if value else None
+    except ValueError:
+        return None
+
+
 def radar_step(storage: LocalStorage, store_dir: Path, backup_dir: Path) -> Step:
     candidates_path, seen_path = store_dir / "candidates.json", store_dir / "seen.json"
 
@@ -268,9 +278,7 @@ def radar_step(storage: LocalStorage, store_dir: Path, backup_dir: Path) -> Step
                     title=c["title"],
                     url=c["url"],
                     publisher=c["source"],
-                    published=date.fromisoformat(c["date"][:10])
-                    if c.get("date")
-                    else None,
+                    published=_legacy_date(c.get("date")),
                     summary=c.get("text") or "",
                     authors=c.get("authors") or [],
                     retrieved_at=run_day,

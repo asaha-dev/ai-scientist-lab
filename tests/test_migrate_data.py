@@ -74,7 +74,8 @@ def world(tmp_path: Path) -> tuple[LocalStorage, Path, Path]:
         "reviewed": True,
         "run_date": "2026-05-25",
     }
-    (store / "candidates.json").write_text(json.dumps([candidate]))
+    truncated = candidate | {"id": "rss:00000000000000ff", "date": "Thu, 21 Ma"}
+    (store / "candidates.json").write_text(json.dumps([candidate, truncated]))
     (store / "seen.json").write_text(json.dumps(["rss:00ca115fd268b5c3", "rss:01"]))
     pending = repo / "projects/biotech-landscape/data/pending"
     pending.mkdir(parents=True)
@@ -177,8 +178,23 @@ def test_apply_is_verified_and_idempotent(world) -> None:
         [prov] = p.source_records(found.id)
         assert prov["raw"]["migrated_from"] == str(legacy)
     with LandscapeState(root / "state/research-landscape/landscape.sqlite") as s:
-        [c] = s.candidates()
-        assert c.reviewed and s.seen() == {"rss:00ca115fd268b5c3", "rss:01"}
+        assert {c.item_id for c in s.candidates()} == {
+            "rss:00ca115fd268b5c3",
+            "rss:00000000000000ff",
+        }
+        assert all(c.reviewed for c in s.candidates()) and s.seen() == {
+            "rss:00ca115fd268b5c3",
+            "rss:01",
+        }
+
+    from lab_releases import ReleaseStore
+
+    with ReleaseStore(storage.database("technology-releases")) as r:
+        kept = r.get("rss:00000000000000ff")
+        assert kept is not None and kept.published is None
+        assert kept.raw["date"] == "Thu, 21 Ma"  # nothing invented
+        dated = r.get("rss:00ca115fd268b5c3")
+        assert dated is not None and str(dated.published) == "2026-05-20"
 
     again = migrate.plan(storage, repo, legacy)
     assert migrate.run(again, "apply", storage) == 0
