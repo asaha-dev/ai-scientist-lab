@@ -214,7 +214,7 @@ Shared data products now have owning packages, and the applications consume them
 - `projects/research-radar` and `projects/biotech-landscape` were removed after migration. Home AI Lab moved to `infra/home-ai-lab/`. Bio-RL's duplicate Ruff, mypy and dev configuration was removed; there is one lock.
 - CI runs `ruff check .`, `ruff format --check .`, strict mypy on the typed packages, pytest and the Neo4j integration tests.
 
-Local data migration (`scripts/migrate_data.py`; inventory and backups in `backups/migration-2026-12-26/`):
+Local data migration (`scripts/migrate_data.py`; inventories in `backups/migration-2026-12-26/`). After verification and a passing test run, the migration's backup copies and the pre-consolidation backups of 2026-12-09 were removed. Every file in them was first matched to a live copy, a commit in this repository, a pushed private repository or the migrated stores:
 
 | Moved | Verification |
 | --- | --- |
