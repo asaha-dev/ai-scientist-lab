@@ -2,7 +2,11 @@
 
 Use uv, typed Python, Ruff and pytest. Keep functions small and dependencies explicit. Prefer dependency injection at storage, model and compute boundaries. Never commit secrets, private research plans, restricted data or large generated artifacts. Preserve experiment reproducibility and document execution commands. Do not provision paid infrastructure without explicit approval.
 
-Read [STATUS.md](STATUS.md) before starting work and update it when you finish. Shared packages, Bio-RL, Research Landscape use the root uv workspace (Python 3.12). Run tests from the root; maintain one root lock.
+Read [STATUS.md](STATUS.md) before starting work and update it when you finish. Every package, project and experiment is a member of the root uv workspace (Python 3.12) with one root lock; Ruff, mypy and pytest are configured once in the root `pyproject.toml`. Run checks from the root.
+
+## Data
+
+Shared data products (publications, technology releases, biological assertions, molecular entities, clinical evidence, industry records, training and evaluation datasets) belong to the packages in `packages/` and are declared in `datasets/registry.json`. Add a source adapter to the owning package, not to a consuming project, and make HTTP calls through `lab_datasets.http` with an injected client. Resolve every path through `lab_storage.LocalStorage`; do not create project-local data directories. Deduplicate records on exact identifiers only. Tests use mocked APIs, never the network.
 
 ## Public documentation
 

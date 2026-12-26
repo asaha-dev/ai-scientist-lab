@@ -106,8 +106,19 @@ A rising score alone doesn't say much. Recent work shows several ways an RL resu
 ## Layout
 
 ```
-data/      downloaded and split datasets
-scripts/   data prep, scorer, training
-outputs/   scores, traces, checkpoints
-notes/     run logs, reflections
+src/bio_rl/  dataset sources, download and paths
+scripts/     data prep, scorer, training
+tests/       unit tests (mocked downloads)
+notes/       run logs, reflections
 ```
+
+Data stays outside Git under `LAB_DATA_ROOT`, resolved by `bio_rl.paths`:
+
+```
+raw/{dataset}/{revision}/       Hugging Face parquet files and a per-release manifest.json
+processed/medical-qa/           formatted questions and the locked test split
+results/bio-rl/                 scores and traces
+checkpoints/bio-rl/             model checkpoints
+```
+
+`uv run --all-packages python experiments/bio-rl/scripts/01_download.py` downloads the pinned revisions in `datasets/registry.json` and skips any release whose files already match their checksums.

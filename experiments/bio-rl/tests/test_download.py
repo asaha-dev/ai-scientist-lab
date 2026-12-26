@@ -4,7 +4,6 @@ import re
 from pathlib import Path
 
 import pytest
-
 from bio_rl.data.download import is_current, sha256_of
 from bio_rl.data.sources import SOURCES
 

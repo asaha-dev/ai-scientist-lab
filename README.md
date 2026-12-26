@@ -6,19 +6,32 @@ I'm interested in how foundation models, knowledge graphs, causal inference and 
 
 ## Architecture
 
-I keep experiments in a monorepo so they can share data and libraries while retaining independent environments where needed.
+I organise the lab around data products rather than projects. A shared package owns each product: how it is acquired, its schema, identifiers and provenance. Projects and experiments read the products through those packages, and keep only their own configuration, state and results.
 
-- `experiments/` — notebooks, simulations and model experiments.
+```
+ external sources ──► packages/  (adapters, schemas, normalisation, stores)
+                        │
+                        ▼
+   LAB_DATA_ROOT   raw/{source}/            as published, checksummed
+                   processed/{product}/     normalised records
+                   databases/{product}.sqlite
+                   indexes/{product}/  graphs/
+                        │
+                        ▼
+   projects/, experiments/  ──►  results/{name}/  state/{name}/  checkpoints/
+```
+
+- `packages/` — shared data products and the HTTP, storage and identifier utilities they use.
 - `projects/` — larger research implementations.
-- `packages/` — shared data acquisition, storage and biomedical identifier utilities.
-- `datasets/` — dataset sources, versions, licences and checksums.
-- `infra/` — infrastructure configuration.
+- `experiments/` — notebooks, simulations and model experiments.
+- `datasets/` — the registry of sources, releases, licences, checksums and product contracts.
+- `infra/` — local infrastructure: Neo4j, and the inference gateway and benchmarks.
 
-Raw and processed data, graphs, embeddings, checkpoints and results live outside Git. `LAB_DATA_ROOT` controls the shared data location. I develop locally before moving experiments to larger compute environments.
+Data, graphs, embeddings, checkpoints and results live outside Git under `LAB_DATA_ROOT`. Every source release is pinned by version and checksum, and each record keeps its source, release and source identifier, so results can be traced back to their inputs. I develop locally before moving experiments to larger compute environments.
 
 ## Development
 
-Python, uv, Ruff and pytest. GitHub Actions runs automated validation. Individual experiment READMEs document methods, commands and results.
+Python 3.12 with one uv workspace and lock, Ruff, mypy and pytest. GitHub Actions runs the same checks, including Neo4j integration tests. Individual experiment READMEs document methods, commands and results.
 
 Research notes: [arpitasaha.dev](https://arpitasaha.dev)
 

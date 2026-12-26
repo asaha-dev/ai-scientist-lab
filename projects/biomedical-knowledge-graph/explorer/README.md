@@ -16,7 +16,7 @@ uv run python projects/biomedical-knowledge-graph/export_explorer.py \
 To view it, link the export folder into the explorer once (the link is Git-ignored) and serve only this folder, bound to localhost:
 
 ```bash
-ln -sfn ../../../data/results/biomedical-knowledge-graph/explorer projects/biomedical-knowledge-graph/explorer/local
+ln -sfn "$LAB_DATA_ROOT/results/biomedical-knowledge-graph/explorer" projects/biomedical-knowledge-graph/explorer/local
 python3 -m http.server 8000 --bind 127.0.0.1 --directory projects/biomedical-knowledge-graph/explorer
 ```
 

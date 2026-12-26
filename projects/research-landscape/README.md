@@ -8,35 +8,50 @@ The output is a single self-contained HTML page with an industry overview, one t
 
 ## How it works
 
+The application owns its configuration and review state. Publications, technology releases and the curated industry records are shared data products in `packages/`, so other workstreams can read them without depending on this project.
+
 ```
-data/curated/*.yaml   hand-reviewed facts: deals, profiles, focus ratings, regulatory events
-        │                 every fact carries a source link, a verification status and a last-checked date
-        ▼
-sources/  ──► store (SQLite) ──► tagging ──► build ──► dist/*.html
-Europe PMC, OpenAlex           incremental: only new papers are fetched on each run
+ Europe PMC  OpenAlex  PubMed  arXiv  Semantic Scholar       GitHub  RSS
+      └────────┴─────────┴──────┴────────┘                      └──┬──┘
+                         │ lab_publications.sources          lab_releases.sources
+                         ▼                                         ▼
+           databases/publications.sqlite          databases/technology-releases.sqlite
+           (deduplicated on DOI, PMID, PMCID,     (GitHub repositories, blog and
+            arXiv, OpenAlex and S2 ids)             essay posts)
+                         │                                         │
+                         └──────────────┬──────────────────────────┘
+ packages/industry/data/*.yaml          │  research_landscape
+ (curated deals, profiles, assets) ─────┤  publications: organisation affiliation search
+                                        │  monitoring: axes in profiles.yaml → candidates
+                                        ▼
+                     state/research-landscape/landscape.sqlite
+                     (organisation links, fetch watermarks, tags, review history)
 ```
+
+Paths are relative to `LAB_DATA_ROOT`.
 
 - **Curated facts** change only through review. Each record is validated against a schema, so a malformed edit fails loudly instead of breaking the page.
-- **Fetched data** (publications, and later trial status) is pulled incrementally into a local store, so re-running is cheap and never re-downloads what it already has.
-- **The page** is generated from both, so it can be rebuilt at any time.
+- **Publications** are refreshed per organisation from Europe PMC and OpenAlex. Each run starts 14 days before the previous run's end, so late-indexed papers are still caught. A paper found by several sources is stored once, with each source's record kept as provenance.
+- **Monitoring** runs the axes in `src/research_landscape/monitoring/profiles.yaml`. Every fetched item is stored in its data product; items that pass an axis's keyword filter become review candidates, and every fetched id is marked seen so it is not proposed twice. A source that fails is logged and skipped; the rest of the run continues.
+- **The page** (a single HTML report) is not built yet.
 
-## Quick start
+## Running
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.
+From the repository root, with optional API settings loaded from `$LAB_DATA_ROOT/secrets/research-landscape.env` (see `.env.example`):
 
 ```bash
-uv sync
-cp .env.example .env          # add a free OpenAlex API key
-uv run biotech-landscape refresh
+uv sync --all-packages
+uv run research-landscape validate                    # check the curated data
+uv run research-landscape publications --org insilico --since 2024-11-01
+uv run research-landscape monitor                     # literature and release monitoring
+uv run streamlit run projects/research-landscape/src/research_landscape/monitoring/review.py
 ```
-
-The command-line interface is still being built; see the project history for what is currently available.
 
 ## Reuse it for your own purposes
 
 This project is meant to be forked and adapted. You can:
 
-- swap in your own organisations, competitors or therapeutic areas in `data/curated/`;
+- swap in your own organisations, competitors or therapeutic areas in `packages/industry/data/`;
 - change the publication window, search terms or tagging rules;
 - add sources (for example ClinicalTrials.gov or your own deal database);
 - use the deal ledger and structures as a starting point for your own analysis.
@@ -45,39 +60,30 @@ Treat it as a starting point rather than an authority. Facts are marked *verifie
 
 ## Curated data
 
-`data/curated/` holds one YAML list per record type (`segments.yaml`, `deals.yaml`, `compute.yaml`, `assets.yaml`, `regulatory.yaml`) and one file per organisation profile (`orgs/<id>.yaml`, where the filename must match the `id` inside). The loader validates every record against the Pydantic models in `schemas.py`, then checks the references between records: unique ids, known organisations and segments, and a segment in the organisation's own group. Every problem across all files is reported at once, with the file, record and field.
+`packages/industry/data/` holds one YAML list per record type (`segments.yaml`, `deals.yaml`, `compute.yaml`, `assets.yaml`, `regulatory.yaml`) and one file per organisation profile (`orgs/<id>.yaml`, where the filename must match the `id` inside). The loader validates every record against the Pydantic models in `lab_industry.schemas`, then checks the references between records: unique ids, known organisations and segments, and a segment in the organisation's own group. Every problem across all files is reported at once, with the file, record and field.
 
 Money is always in millions of the stated currency (`millions: 115` is $115M). Partial dates are `2026-03` or `2022`. A `partner` or `developer` written as an id (`insilico`) must match a profile; organisations without one are written by name (`Acme Bio`).
 
-JSON Schemas generated from the same models live in `schemas/`, and `.vscode/settings.json` maps them to the YAML files, so VS Code with the [YAML extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) flags mistakes as you type. After changing a model, regenerate them; a test fails if they drift:
+JSON Schemas generated from the same models live in `packages/industry/schemas/`, and `packages/industry/.vscode/settings.json` maps them to the YAML files, so VS Code with the [YAML extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) flags mistakes as you type. After changing a model, regenerate them; a test fails if they drift:
 
 ```bash
-uv run python -m biotech_landscape.schema_export
+uv run python -m lab_industry.schema_export
 ```
 
 ## Development
 
+From the repository root:
+
 ```bash
 uv run ruff check . && uv run ruff format --check .
-uv run mypy src/
-uv run pytest -q
+uv run mypy projects/research-landscape/src
+uv run --all-packages pytest -q projects/research-landscape/tests
 ```
 
 ## Licence
 
 - Code: [MIT](LICENSE).
-- Curated data and page content (`data/curated/`, generated pages): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse and adapt freely with attribution.
+- Curated data and page content (`packages/industry/data/`, generated pages): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse and adapt freely with attribution.
 
-Publication metadata comes from [Europe PMC](https://europepmc.org/) and [OpenAlex](https://openalex.org/) and remains subject to their terms.
+Publication and release metadata comes from [Europe PMC](https://europepmc.org/), [OpenAlex](https://openalex.org/), [PubMed](https://pubmed.ncbi.nlm.nih.gov/), [arXiv](https://arxiv.org/), [Semantic Scholar](https://www.semanticscholar.org/), GitHub and the publishers' feeds, and remains subject to their terms.
 
-
-## Literature and release monitoring
-
-The radar component collects arXiv, PubMed, Semantic Scholar, GitHub and RSS items for review. From the repository root:
-
-```bash
-uv run python -m biotech_landscape.radar.run
-uv run streamlit run projects/research-landscape/src/biotech_landscape/radar/review.py
-```
-
-The radar candidate store and landscape database are separate at present. Source normalization and shared persistence remain to be integrated.

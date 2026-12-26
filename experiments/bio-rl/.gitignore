@@ -2,10 +2,9 @@
 __pycache__/
 *.pyc
 .env
-data/*
-!data/.gitkeep
-outputs/*
-!outputs/.gitkeep
+# Data, results and checkpoints live under LAB_DATA_ROOT (see bio_rl.paths).
+data/
+outputs/
 wandb/
 *.safetensors
 *.bin
