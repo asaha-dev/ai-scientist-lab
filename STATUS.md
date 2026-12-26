@@ -180,3 +180,9 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 ## Next task
 
 View the clinical layer in the browser. Then KG-08 validation against a mechanism reference, then OmniPath (complex namespace, per-resource licence filter), and install Docker in WSL for the Compose path.
+
+
+## Home AI Lab import (2026-12-26)
+
+- Imported the gateway, benchmarks and dashboard into `projects/home-ai-lab/`, preserving relative imports and existing external benchmark data paths. Source files remain in the original repository pending validation.
+- Runtime validation pending: local provider connectivity, authenticated LiteLLM requests, routing, both benchmark runners and dashboard routes. No existing runtime validation is superseded. Do not remove the original checkout or data until these checks pass.

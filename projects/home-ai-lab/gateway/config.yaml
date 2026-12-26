@@ -1,0 +1,30 @@
+model_list:
+  - model_name: local-gemma-ollama
+    litellm_params:
+      model: ollama_chat/gemma3:4b
+      api_base: http://127.0.0.1:11434
+  - model_name: local-gemma-lmstudio
+    litellm_params:
+      model: openai/gemma-3-4b-it
+      api_base: http://127.0.0.1:1234/v1
+      api_key: local
+  - model_name: local-qwen-small
+    litellm_params:
+      model: ollama_chat/qwen2.5:1.5b
+      api_base: http://127.0.0.1:11434
+  - model_name: local-qwen-reasoning
+    litellm_params:
+      model: ollama_chat/qwen3:4b
+      api_base: http://127.0.0.1:11434
+  - model_name: local-embedding
+    litellm_params:
+      model: openai/text-embedding-nomic-embed-text-v1.5
+      api_base: http://127.0.0.1:1234/v1
+      api_key: local
+    model_info:
+      mode: embedding
+litellm_settings:
+  turn_off_message_logging: true
+  num_retries: 0
+general_settings:
+  disable_spend_logs: true
