@@ -55,7 +55,8 @@ def main() -> int:
     print(f"  new: {report.new}, queued for review: {report.candidates}")
     if report.conflicts:
         print(f"  identifier conflicts left unmerged: {report.conflicts}")
-    return 1 if report.errors and not report.fetched else 0
+    # A feeds-only axis reports 0 items when every feed fails, so count items.
+    return 1 if report.errors and not any(report.fetched.values()) else 0
 
 
 if __name__ == "__main__":

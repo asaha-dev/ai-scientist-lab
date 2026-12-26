@@ -26,6 +26,9 @@ The application owns its configuration and review state. Publications, technolog
                                         ▼
                      state/research-landscape/landscape.sqlite
                      (organisation links, fetch watermarks, tags, review history)
+                                        │  report
+                                        ▼
+                     results/research-landscape/index.html
 ```
 
 Paths are relative to `LAB_DATA_ROOT`.
@@ -33,7 +36,7 @@ Paths are relative to `LAB_DATA_ROOT`.
 - **Curated facts** change only through review. Each record is validated against a schema, so a malformed edit fails loudly instead of breaking the page.
 - **Publications** are refreshed per organisation from Europe PMC and OpenAlex. Each run starts 14 days before the previous run's end, so late-indexed papers are still caught. A paper found by several sources is stored once, with each source's record kept as provenance.
 - **Monitoring** runs the axes in `src/research_landscape/monitoring/profiles.yaml`. Every fetched item is stored in its data product; items that pass an axis's keyword filter become review candidates, and every fetched id is marked seen so it is not proposed twice. A source that fails is logged and skipped; the rest of the run continues.
-- **The page** (a single HTML report) is not built yet.
+- **The page** is rendered from the curated records and the stored publications by `research_landscape.report`, a pure function over a Jinja template. It loads nothing from the network and shows every section when JavaScript is off.
 
 ## Running
 
@@ -44,8 +47,11 @@ uv sync --all-packages
 uv run research-landscape validate                    # check the curated data
 uv run research-landscape publications --org insilico --since 2024-11-01
 uv run research-landscape monitor                     # literature and release monitoring
+uv run research-landscape build                       # render the HTML page
 uv run streamlit run projects/research-landscape/src/research_landscape/monitoring/review.py
 ```
+
+If a source is down, `publications` stops with a message and exit code 1; finished windows are kept and the failed one resumes on the next run. `monitor` skips failing sources and returns 1 only when nothing was fetched. Feeds return their whole archive, not a recent window, so the first run against a new feed queues its back catalogue for review.
 
 ## Reuse it for your own purposes
 

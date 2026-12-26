@@ -1,0 +1,167 @@
+{% macro provenance(r) %}
+<span class="status {{ r.status.value }}">{{ r.status.value }}</span>
+{% for s in r.sources %}<a href="{{ s.url }}">{{ s.label }}</a> {% endfor %}
+{% endmacro %}
+{% macro org_link(id, name) %}<a href="#org-{{ id }}">{{ name }}</a>{% endmacro %}
+{% macro deal_table(rows) %}
+<table class="sortable">
+<thead><tr><th>Announced</th><th>Company</th><th>Partner</th><th>Structure</th><th>Area</th><th>Terms</th><th>Upfront</th><th>Headline</th><th>Evidence</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr>
+<td data-sort="{{ r.order }}">{{ r.deal.announced }}</td>
+<td>{{ org_link(r.deal.pharma, r.pharma) }}</td>
+<td>{% if r.partner_id %}{{ org_link(r.partner_id, r.partner) }}{% else %}{{ r.partner }}{% endif %}</td>
+<td>{{ r.deal.deal_types | map(attribute="value") | join(", ") }}</td>
+<td>{{ r.deal.area }}</td>
+<td>{{ r.deal.terms }}</td>
+<td data-sort="{{ r.deal.upfront.millions if r.deal.upfront else -1 }}">{{ r.deal.upfront | money or "undisclosed" }}</td>
+<td data-sort="{{ r.deal.headline.millions if r.deal.headline else -1 }}">{{ r.deal.headline | money or "undisclosed" }}</td>
+<td>{{ provenance(r.deal) }}</td>
+</tr>
+{% endfor %}
+</tbody></table>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Landscape: AI in pharma and biotech</title>
+<style>
+:root { --bg: #f7f8f9; --panel: #fff; --ink: #17242c; --muted: #56666f; --rule: #d7dee2; --accent: #245b8f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #10191e; --panel: #17232a; --ink: #e3eaed; --muted: #9aabb3; --rule: #2c3b44; --accent: #86b4e0; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+a { color: var(--accent); }
+.shell { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 2rem; max-width: 1300px; margin: auto; padding: 1.5rem; }
+nav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: .87rem; }
+nav a { display: block; padding: .15rem .5rem; text-decoration: none; }
+nav a[aria-current] { background: var(--panel); font-weight: 600; }
+nav h2 { font-size: .75rem; color: var(--muted); margin: 1rem .5rem .2rem; }
+h1 { margin-top: 0; font-size: 1.6rem; }
+.muted, small { color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--panel); font-size: .87rem; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); }
+th button { all: unset; cursor: pointer; font-weight: 600; }
+th button:focus-visible { outline: 2px solid var(--accent); }
+.status { font-size: .75rem; border: 1px solid var(--rule); border-radius: 3px; padding: 0 .3rem; }
+.unverified, .memory { border-style: dashed; }
+dt { font-weight: 600; margin-top: .6rem; } dd { margin: 0; }
+@media (max-width: 760px) { .shell { grid-template-columns: 1fr; } nav { position: static; max-height: 14rem; } }
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Sections">
+<a href="#overview">Overview</a>
+<a href="#deals">Deal ledger</a>
+<a href="#structures">Deal structures</a>
+<a href="#compute">Compute</a>
+<a href="#value-chain">Value-chain focus</a>
+<a href="#publications">Publications</a>
+<a href="#clinical">Clinical progress</a>
+<a href="#regulation">Regulation</a>
+{% for g in groups %}
+<h2>{{ g.value | capitalize }}</h2>
+{% for o in orgs if o.group == g %}<a href="#org-{{ o.id }}">{{ o.short }}</a>
+{% endfor %}
+{% endfor %}
+</nav>
+<main>
+<section id="overview">
+<h1>AI in pharma and biotech</h1>
+<p>An independent map built only from public information: {{ orgs | length }} organisations and {{ deals | length }} deals. Generated {{ generated.isoformat() }}.</p>
+<p>Record status: {% for s, n in statuses %}{{ n }} {{ s }}{{ ", " if not loop.last }}{% endfor %}. <em>Verified</em> means a press release, a filing or two independent reports; <em>unverified</em> means one secondary source. Deal values are headline figures as announced, not cash paid.</p>
+{% for g in groups %}
+{% for seg in data.segments.values() if seg.group == g %}
+<h3>{{ seg.name }} <small>{{ g.value }}</small></h3>
+<p>{{ seg.blurb }}<br>
+{% for o in orgs if o.segment == seg.id %}{{ org_link(o.id, o.short) }}{{ " · " if not loop.last }}{% endfor %}
+{% if seg.also %}<br><small>Also: {{ seg.also | join(", ") }}</small>{% endif %}</p>
+{% endfor %}
+{% endfor %}
+</section>
+<section id="deals"><h1>Deal ledger</h1><p class="muted">Select a column heading to sort.</p><div class="scroll">{{ deal_table(deals) }}</div></section>
+<section id="structures"><h1>Deal structures</h1>
+<p>Counted by each deal's primary structure.</p>
+<table><thead><tr><th>Structure</th><th>Deals</th></tr></thead><tbody>
+{% for t, n in deal_types %}<tr><td>{{ t }}</td><td>{{ n }}</td></tr>
+{% endfor %}</tbody></table></section>
+<section id="compute"><h1>Compute</h1><div class="scroll"><table class="sortable">
+<thead><tr><th>Organisation</th><th>System</th><th>GPUs</th><th>Ownership</th><th>Note</th><th>Evidence</th></tr></thead><tbody>
+{% for c in compute %}<tr><td>{{ org_link(c.org, data.orgs[c.org].name) }}</td><td>{{ c.system }}</td><td data-sort="{{ c.gpus }}">{{ "{:,}".format(c.gpus) }}</td><td>{{ c.ownership.value }}</td><td>{{ c.note }}</td><td>{{ provenance(c) }}</td></tr>
+{% endfor %}</tbody></table></div></section>
+<section id="value-chain"><h1>Value-chain focus</h1>
+<p>Editorial judgement: 0 none, 1 some, 2 clear, 3 core. A dash means not assessed.</p>
+<div class="scroll"><table class="sortable"><thead><tr><th>Organisation</th>{% for s in stages %}<th>{{ s.value }}</th>{% endfor %}</tr></thead><tbody>
+{% for o in orgs if o.focus %}<tr><td>{{ org_link(o.id, o.short) }}</td>{% for s in stages %}{% set f = o.focus.get(s) %}<td data-sort="{{ f.level if f else -1 }}"{% if f and f.why %} title="{{ f.why }}"{% endif %}>{{ f.level if f else "–" }}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div></section>
+<section id="publications"><h1>Publications</h1>
+{% if papers.values() | map("length") | sum %}
+<p>Papers matched by author affiliation in Europe PMC and OpenAlex.</p>
+<table class="sortable"><thead><tr><th>Organisation</th><th>Papers</th></tr></thead><tbody>
+{% for o in orgs if papers.get(o.id) %}<tr><td>{{ org_link(o.id, o.name) }}</td><td data-sort="{{ papers[o.id] | length }}">{{ papers[o.id] | length }}</td></tr>
+{% endfor %}</tbody></table>
+{% else %}<p>No publications have been fetched yet.</p>{% endif %}</section>
+<section id="clinical"><h1>Clinical progress</h1>
+{% if data.assets %}<div class="scroll"><table class="sortable"><thead><tr><th>Asset</th><th>Developer</th><th>Target</th><th>Indication</th><th>Stage</th><th>Discontinued</th><th>Evidence</th></tr></thead><tbody>
+{% for a in data.assets %}<tr><td>{{ a.name }}</td><td>{% if a.developer in data.orgs %}{{ org_link(a.developer, data.orgs[a.developer].name) }}{% else %}{{ a.developer }}{% endif %}</td><td>{{ a.target }}</td><td>{{ a.indication }}</td><td>{{ a.stage.value }}</td><td>{{ a.discontinued or "" }}</td><td>{{ provenance(a) }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}<p>No individually sourced clinical assets are recorded yet. Organisation pages summarise progress.</p>{% endif %}</section>
+<section id="regulation"><h1>Regulation</h1>
+{% for e in regulatory %}<h3>{{ e.title }} <small>{{ e.announced }} · {{ e.regulators | join(", ") | upper }}</small></h3><p>{{ e.summary }}<br>{{ provenance(e) }}</p>
+{% endfor %}</section>
+{% for o in orgs %}
+<section id="org-{{ o.id }}"><h1>{{ o.name }}</h1>
+<p class="muted">{{ o.group.value }} · {{ data.segments[o.segment].name }}</p>
+<p>{{ o.thesis }}</p>
+<dl>
+{% for label, value in [("Compute", o.compute), ("Data", o.data), ("Modalities", o.modalities | join(", ")), ("Areas", o.areas | join(", ")), ("Progress", o.progress)] if value %}<dt>{{ label }}</dt><dd>{{ value }}</dd>
+{% endfor %}</dl>
+{% if o.points %}<h2>Key points</h2><ul>{% for p in o.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+{% set own = deals | selectattr("deal.pharma", "equalto", o.id) | list + deals | selectattr("partner_id", "equalto", o.id) | list %}
+{% if own %}<h2>Deals</h2><div class="scroll">{{ deal_table(own) }}</div>{% endif %}
+{% set found = papers.get(o.id, []) %}
+{% if found %}<h2>Publications</h2><p class="muted">{{ found | length }} matched{% if found | length > papers_shown %}; the newest {{ papers_shown }} are shown{% endif %}.</p><ul>
+{% for p in found[:papers_shown] %}<li>{% set url = p.url | web_url %}{% if url %}<a href="{{ url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %} <small>{{ p.venue }} {{ p.published or "" }}</small></li>
+{% endfor %}</ul>{% endif %}
+{% if o.sources %}<h2>Sources</h2><ul>{% for s in o.sources %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ul>{% endif %}
+</section>
+{% endfor %}
+</main>
+</div>
+<script>
+const sections = [...document.querySelectorAll("main > section")];
+function show() {
+  const id = location.hash.slice(1) || "overview";
+  const active = sections.find((s) => s.id === id) || sections[0];
+  for (const s of sections) s.hidden = s !== active;
+  for (const a of document.querySelectorAll("nav a")) {
+    if (a.hash === "#" + active.id) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", show);
+show();
+for (const table of document.querySelectorAll("table.sortable")) {
+  table.querySelectorAll("th").forEach((th, i) => {
+    const button = document.createElement("button");
+    button.textContent = th.textContent;
+    th.replaceChildren(button);
+    button.addEventListener("click", () => {
+      const up = th.getAttribute("aria-sort") !== "ascending";
+      table.querySelectorAll("th").forEach((h) => h.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", up ? "ascending" : "descending");
+      const key = (row) => row.cells[i].dataset.sort ?? row.cells[i].textContent.trim();
+      const rows = [...table.tBodies[0].rows].sort((a, b) =>
+        key(a).localeCompare(key(b), undefined, { numeric: true }) * (up ? 1 : -1));
+      table.tBodies[0].append(...rows);
+    });
+  });
+}
+</script>
+</body>
+</html>

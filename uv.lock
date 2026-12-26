@@ -2281,6 +2281,7 @@ version = "0.1.0"
 source = { editable = "projects/research-landscape" }
 dependencies = [
     { name = "fastembed" },
+    { name = "jinja2" },
     { name = "lab-datasets" },
     { name = "lab-industry" },
     { name = "lab-publications" },
@@ -2295,6 +2296,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastembed", specifier = ">=0.9.1" },
+    { name = "jinja2", specifier = ">=3.1" },
     { name = "lab-datasets", editable = "packages/datasets" },
     { name = "lab-industry", editable = "packages/industry" },
     { name = "lab-publications", editable = "packages/publications" },

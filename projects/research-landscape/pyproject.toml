@@ -12,6 +12,7 @@ dependencies = [
     "lab-releases",
     "lab-storage",
     "fastembed>=0.9.1",
+    "jinja2>=3.1",
     "numpy>=2.5.4",
     "pydantic>=2.14.3",
     "pyyaml>=6.0.3",
