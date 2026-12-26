@@ -30,7 +30,7 @@ def page(view="models"):
             "LM Studio / gemma-3-4b-it": "gemma-3-4b-it",
         }
         counts = defaultdict(set)
-        for (_, model), data in entries:
+        for (_, model), _data in entries:
             counts[aliases.get(model, model)].add(model.startswith("LM Studio / "))
         entries = [
             (key, data)

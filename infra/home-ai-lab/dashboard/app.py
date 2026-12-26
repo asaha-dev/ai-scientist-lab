@@ -19,7 +19,7 @@ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 templates = Environment(
     loader=FileSystemLoader(Path(__file__).parent / "templates"), autoescape=True
 )
-DATA = LocalStorage().path("state")
+DATA = LocalStorage().state("home-ai-lab")
 MODELS = {
     "local-gemma-ollama": ("Ollama", "General"),
     "local-gemma-lmstudio": ("LM Studio", "General"),
@@ -130,7 +130,14 @@ def compare(body: Comparison):
                 )
                 answer = response["choices"][0]["message"].get("content") or ""
                 success = True
-            except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
+            except (
+                OSError,
+                ValueError,
+                KeyError,
+                IndexError,
+                TypeError,
+                AttributeError,
+            ):
                 answer = "Inference failed. Check the local gateway and provider logs."
                 success = False
             ms = round((time.perf_counter() - start) * 1000)
