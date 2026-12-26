@@ -20,7 +20,7 @@ Working state for resuming development. Research plans live in a separate privat
 | standalone `biotech-landscape` repo | `projects/biotech-landscape/` | `git subtree add`, history kept; root workspace member |
 | `projects/biopharma-landscape` | retired into `projects/biotech-landscape` | removed; its Streamlit paper search was dropped |
 
-The root workspace (Python 3.12, `.python-version`) holds the shared packages and `projects/biotech-landscape`. `experiments/bio-rl` and `projects/research-radar` keep their own `pyproject.toml` and `uv.lock`.
+This table records the original December consolidation. The current layout is described under "Data-centric refactor (2026-12-26)" below: one root workspace and lock, Research Landscape in `projects/research-landscape/`, Home AI Lab in `infra/home-ai-lab/`.
 
 ## Fixes merged with PR #1
 
@@ -75,8 +75,8 @@ The root workspace (Python 3.12, `.python-version`) holds the shared packages an
 
 ## Unresolved
 
-- biotech-landscape's curated data was reviewed and committed. Ten records not yet backed by a source (one deal, one compute cluster, six clinical assets, two regulatory events) are held back locally until each is sourced; `assets.yaml` is empty until then. Six single-source deals and three profile points remain marked unverified.
-- biotech-landscape's CLI is a placeholder. When built, it should open `PaperStore` at `LocalStorage().path("databases/biotech-landscape.db")`.
+- The curated industry data (`packages/industry/data/`) was reviewed and committed. Ten unsourced records held back from it (one deal, one compute cluster, six clinical assets, two regulatory events) were deleted on 2026-12-26; `assets.yaml` stays empty until assets are sourced. Six single-source deals and three profile points remain marked unverified.
+- Research Landscape's HTML page build is not implemented; the CLI validates curated data, refreshes organisation publications and runs monitoring.
 - The biomedical-knowledge-graph explorer loads Cytoscape from a CDN, so it needs network access. Its layout has only been checked headlessly.
 - Remaining adapter failure (KG-06): OmniPath turns 53,646 `COMPLEX:` endpoints into `UniProt:COMPLEX:` without error. SIGNOR is fixed: 16 of 43,727 records rejected (10 PubChem substance ids filed under ChEBI, 6 with an empty required field).
 - OmniPath has no licence of its own and integrates non-commercial resources; `license=commercial` and `license=academic` returned identical files. Local use only until per-resource licences are filtered.
@@ -180,3 +180,78 @@ Not yet verified: the explorer in a browser, the Streamlit app, notebooks.
 ## Next task
 
 View the clinical layer in the browser. Then KG-08 validation against a mechanism reference, then OmniPath (complex namespace, per-resource licence filter), and install Docker in WSL for the Compose path.
+
+
+## Home AI Lab import (2026-12-26)
+
+- Imported the gateway, benchmarks and dashboard into `projects/home-ai-lab/` (since moved to `infra/home-ai-lab/`), preserving relative imports and existing external benchmark data paths. Source files remain in the original repository pending validation.
+- Runtime validation pending: local provider connectivity, authenticated LiteLLM requests, routing, both benchmark runners and dashboard routes. No existing runtime validation is superseded. Do not remove the original checkout or data until these checks pass.
+
+- Unified storage follow-up: benchmark runners and dashboard now resolve paths through `lab_storage`. Local data migration reported complete; runtime checks remain pending.
+
+- Workspace consolidation: Bio-RL and Research Radar are now workspace members; aligned PyYAML constraints and root test discovery. Root lock regeneration and runtime validation pending on KP. Nested locks retained until successful resolution.
+
+- Research Landscape: consolidated Biotech Landscape and Research Radar into one project and dependency declaration. Radar ingestion/review retained; shared persistence and source normalization pending. Regenerate root lock and validate locally.
+
+- Radar namespace and shared state integration; narrowed inference exception handling. Local validation pending.
+
+## Data-centric refactor (2026-12-26, branch `home-ai-lab-consolidation`)
+
+Shared data products now have owning packages, and the applications consume them:
+
+| Product | Owner | Storage (under `LAB_DATA_ROOT`) |
+| --- | --- | --- |
+| publications, publication embeddings | `lab_publications` | `databases/publications.sqlite`, `indexes/publications/` |
+| technology releases | `lab_releases` | `databases/technology-releases.sqlite` |
+| molecular entities, biological assertions, clinical evidence, knowledge graph | `lab_biomedical` | `processed/{source}/{release}/`, Neo4j |
+| organisations, industry events | `lab_industry` | `packages/industry/data/` (curated, in Git) |
+| medical QA (Bio-RL) | `bio_rl` | `raw/{dataset}/{revision}/`, `processed/medical-qa/` |
+
+- `datasets/registry.json` gained `conventions` and `products` (owner, layer, storage, schema, releases or inputs, redistribution, consumers); a test checks every contract against the code and registry. Knowledge-graph releases keep `processed/{source}/{release}/` because published reproduction commands use those paths.
+- `lab_datasets.http` is the one HTTP layer for sources (injected clients, timeouts, retry of 429/5xx honouring Retry-After up to 60 s, rate limits, transient vs permanent errors). Europe PMC and OpenAlex moved out of Research Landscape; the radar's arXiv, PubMed, Semantic Scholar, GitHub and RSS fetchers were rewritten as package adapters on it.
+- Publications deduplicate on exact identifiers (DOI, PMID, PMCID, arXiv, OpenAlex, S2, Europe PMC); a record matching two publications is reported as a conflict and not merged. Each source record is kept with its raw payload.
+- `biotech_landscape` is now `research_landscape`; the radar became `research_landscape.monitoring` with axes in `profiles.yaml` and review state in `state/research-landscape/landscape.sqlite`. The page build is still not implemented.
+- `projects/research-radar` and `projects/biotech-landscape` were removed after migration. Home AI Lab moved to `infra/home-ai-lab/`. Bio-RL's duplicate Ruff, mypy and dev configuration was removed; there is one lock.
+- CI runs `ruff check .`, `ruff format --check .`, strict mypy on the typed packages, pytest and the Neo4j integration tests.
+
+Local data migration (`scripts/migrate_data.py`; inventories in `backups/migration-2026-12-26/`). After verification and a passing test run, the migration's backup copies and the pre-consolidation backups of 2026-12-09 were removed. Every file in them was first matched to a live copy, a commit in this repository, a pushed private repository or the migrated stores:
+
+| Moved | Verification |
+| --- | --- |
+| `raw/bio-rl/{medmcqa,medqa_usmle4,pubmedqa_labeled}` → `raw/{id}/{revision}/` with per-release manifests | sha256 and Parquet row counts match the registry (182,822 / 6,150 / 4,183; 10,178 / 1,273; 1,000) |
+| `results/clinical-knowledge-graph` → `results/biomedical-knowledge-graph` | 8 files, sha256 |
+| `state/console.sqlite3` → `state/home-ai-lab/` | SQLite backup API; integrity ok; 3 rows |
+| research-radar candidates (203) and seen ids (296) → technology-releases store and landscape state | every id, axis and review flag present; 173 legacy dates were stored truncated without a year and are left empty, with the original text kept in provenance |
+| legacy OpenAlex paper store (25 rows, read from the 2026-12-09 backup, unchanged) → publications store | all 25 resolvable by OpenAlex id; 20 carry a DOI. Later deleted with the store (they belonged to the retired biopharma project); the next refresh starts an empty store |
+| unreviewed page-import extractions → `raw/page-import/2026-12-09/` | 4 files, sha256; later deleted (unsourced, never committed) |
+| causal simulation CSVs → `results/causal-treatment-effects/` | 2 files, sha256 |
+| project `.env` → `secrets/research-landscape.env` | renamed without reading; mode unchanged |
+
+A second `--apply` after `--finalize` reports every step done and changes nothing.
+
+| Check (local, Python 3.12) | Result |
+| --- | --- |
+| `uv lock`, `uv sync --all-packages --locked` | 114 packages resolved; ok |
+| `ruff check .`, `ruff format --check .` | clean (132 files) |
+| strict mypy on storage, HTTP, publications, releases, industry, Research Landscape, Bio-RL | no issues in 37 files |
+| `uv run --all-packages pytest -q` | 311 passed, 1 skipped (Neo4j module; no local Neo4j) |
+| consumers against migrated data | Bio-RL manifests current for all three; `BiomedicalData().missing()` empty; `research-landscape validate`: 30 organisations, 45 deals |
+
+An independent review of the branch found eight defects, all fixed with regression tests:
+
+- **Monitoring:**
+  - An item fetched by several axes now goes to the first axis whose keyword filter it passes. Previously it was dropped if the first axis's filter failed.
+  - An item counts as seen if any identifier on any copy was seen before.
+  - Axis queries are validated when the profiles load.
+  - Malformed GitHub or RSS items are skipped one at a time.
+- **HTTP:** non-transport errors from httpx, such as redirect loops, become permanent `SourceError`s, so one feed can no longer abort the run.
+- **Migration:**
+  - Only the verified radar files are removed, and a folder holding other files is kept.
+  - The radar state under the data root is imported as well as the checkout copy.
+  - Legacy paper seen ids (`pubmed:`, `arxiv:`, `s2:`) are translated to canonical identifiers.
+  - The secret file is copied and then unlinked when it has to cross filesystems.
+  - A step that fails is reported without stopping the remaining steps.
+
+  None of these cases occurred in the local data: the radar held only RSS ids, and both stores are on the same filesystem. A rerun of `--apply` changed nothing.
+
+Not yet done: the Neo4j integration tests were not run locally (no Docker); the monitoring and refresh commands have not been run against the live APIs since the refactor; the page build; and typing for `lab_biomedical`.

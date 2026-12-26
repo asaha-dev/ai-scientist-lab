@@ -1,12 +1,11 @@
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
+from lab_storage import LocalStorage
 
 SEED = 42
 N_PATIENTS = 10_000
 
-OUTPUT_DIR = Path("data")
+OUTPUT_DIR = LocalStorage().results("causal-treatment-effects")
 
 
 def sigmoid(x: np.ndarray) -> np.ndarray:

@@ -5,11 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lab-datasets"
 version = "0.1.0"
-requires-python = ">=3.11"
-dependencies = ["lab-storage"]
+description = "Pinned file downloads and shared HTTP handling for API sources"
+requires-python = ">=3.12"
+dependencies = ["lab-storage", "httpx>=0.28.1"]
 
 [tool.uv.sources]
 lab-storage = { workspace = true }
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+lab_datasets = ["py.typed"]

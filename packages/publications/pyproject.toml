@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab-publications"
+version = "0.1.0"
+description = "Publications data product: canonical identifiers, deduplicated records, source adapters"
+requires-python = ">=3.12"
+dependencies = [
+    "lab-storage",
+    "lab-datasets",
+    "feedparser==6.0.11",
+    "httpx>=0.28.1",
+    "numpy>=2.5.4",
+    "pydantic>=2.14.3",
+    "sqlite-vec>=0.1.9",
+]
+
+[tool.uv.sources]
+lab-storage = { workspace = true }
+lab-datasets = { workspace = true }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lab_publications = ["py.typed"]

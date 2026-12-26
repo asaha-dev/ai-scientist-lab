@@ -2,26 +2,82 @@
 name = "ai-scientist-lab"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["lab-storage", "lab-datasets", "lab-biomedical", "neo4j>=5.26,<6"]
+dependencies = [
+    "lab-storage",
+    "lab-datasets",
+    "lab-biomedical",
+    "lab-publications",
+    "lab-releases",
+    "lab-industry",
+    "neo4j>=5.26,<6",
+]
 
 [tool.uv]
 package = false
 
 [tool.uv.workspace]
-members = ["packages/storage", "packages/datasets", "packages/biomedical", "projects/biotech-landscape"]
-# Experiments with heavy or conflicting dependencies keep their own environment and lock.
-exclude = ["experiments/bio-rl", "projects/research-radar"]
+members = [
+    "packages/storage",
+    "packages/datasets",
+    "packages/biomedical",
+    "packages/publications",
+    "packages/releases",
+    "packages/industry",
+    "projects/research-landscape",
+    "experiments/bio-rl",
+]
 
 [tool.uv.sources]
 lab-storage = { workspace = true }
 lab-datasets = { workspace = true }
 lab-biomedical = { workspace = true }
+lab-publications = { workspace = true }
+lab-releases = { workspace = true }
+lab-industry = { workspace = true }
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.14"]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.17.4",
+    "mypy>=2.4.1",
+    "types-pyyaml>=6.0.12.20261103",
+    "fastapi",
+    "uvicorn",
+    "jinja2",
+]
 
 [tool.pytest.ini_options]
 # Integration tests reuse the adapter fixtures in tests/; make that importable
 # whether or not the whole suite runs.
-pythonpath = ["tests"]
+pythonpath = ["tests", "projects/research-landscape/tests"]
+addopts = "--import-mode=importlib"
 markers = ["neo4j: needs a running Neo4j (set NEO4J_URI and NEO4J_PASSWORD)"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = [
+    "packages/storage/src",
+    "packages/datasets/src",
+    "packages/publications/src",
+    "packages/releases/src",
+    "packages/industry/src",
+    "projects/research-landscape/src",
+    "experiments/bio-rl/src",
+]
+# The repository's datasets/ folder must not shadow Hugging Face `datasets`.
+namespace_packages = false
+
+[[tool.mypy.overrides]]
+module = ["fastembed", "fastembed.*", "sqlite_vec", "feedparser", "datasets", "datasets.*", "streamlit"]
+ignore_missing_imports = true

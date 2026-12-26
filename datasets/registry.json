@@ -6,20 +6,20 @@
       "revision": "91c6572c454088bf71b679ad90aa8dffcd0d5868",
       "license": "Apache-2.0",
       "license_basis": "Hugging Face dataset card metadata, checked 2026-12-09",
-      "storage_key": "raw/bio-rl/medmcqa",
+      "storage_key": "raw/medmcqa/91c6572c454088bf71b679ad90aa8dffcd0d5868",
       "files": [
         {
-          "path": "raw/bio-rl/medmcqa/train.parquet",
+          "path": "raw/medmcqa/91c6572c454088bf71b679ad90aa8dffcd0d5868/train.parquet",
           "rows": 182822,
           "sha256": "9dcf6b1e135d4f66741c3e0cf52f0f976829f5cbcd0762ca158174b1690e5639"
         },
         {
-          "path": "raw/bio-rl/medmcqa/test.parquet",
+          "path": "raw/medmcqa/91c6572c454088bf71b679ad90aa8dffcd0d5868/test.parquet",
           "rows": 6150,
           "sha256": "34349a6a22f8738afe6cb2f88e21f52a41878a299d3c2657eff2ececf8a444ed"
         },
         {
-          "path": "raw/bio-rl/medmcqa/validation.parquet",
+          "path": "raw/medmcqa/91c6572c454088bf71b679ad90aa8dffcd0d5868/validation.parquet",
           "rows": 4183,
           "sha256": "0a0fd90206bd2df903a61e7b75bc92c6e937e665f5152580c8bebf996c66b71e"
         }
@@ -31,15 +31,15 @@
       "revision": "0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18",
       "license": "CC-BY-4.0",
       "license_basis": "Hugging Face dataset card metadata, checked 2026-12-09",
-      "storage_key": "raw/bio-rl/medqa_usmle4",
+      "storage_key": "raw/medqa-usmle-4-options/0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18",
       "files": [
         {
-          "path": "raw/bio-rl/medqa_usmle4/train.parquet",
+          "path": "raw/medqa-usmle-4-options/0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18/train.parquet",
           "rows": 10178,
           "sha256": "9b4b3a11dec9010bf41b228487c1ba60f46cb0868b685f07176196695aadba1c"
         },
         {
-          "path": "raw/bio-rl/medqa_usmle4/test.parquet",
+          "path": "raw/medqa-usmle-4-options/0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18/test.parquet",
           "rows": 1273,
           "sha256": "14a259a799eeaaa93c72261582ef33ee4a7a02f1026cdf840a8f47f2d57018fc"
         }
@@ -51,10 +51,10 @@
       "revision": "9001f2853fb87cab8d220904e0de81ac6973b318",
       "license": "MIT",
       "license_basis": "Hugging Face dataset card metadata, checked 2026-12-09",
-      "storage_key": "raw/bio-rl/pubmedqa_labeled",
+      "storage_key": "raw/pubmedqa/9001f2853fb87cab8d220904e0de81ac6973b318",
       "files": [
         {
-          "path": "raw/bio-rl/pubmedqa_labeled/train.parquet",
+          "path": "raw/pubmedqa/9001f2853fb87cab8d220904e0de81ac6973b318/train.parquet",
           "rows": 1000,
           "sha256": "363416aa0e54efce454951bd633b25e8efcc3af616e0cd4fa3d3aa48a905c435"
         }
@@ -181,6 +181,254 @@
           "bytes": 71249,
           "sha256": "abad7b1a1f1764edf9e8da822d3163c6cb3fb5b880187e33e04f2715a1c47fcc"
         }
+      ]
+    }
+  ],
+  "conventions": {
+    "identifiers": "Prefixed identifiers, scheme:value (doi:10.1/x, pmid:123, HGNC:3236, UniProt:P00533). Normalised by the owning package; records are merged only on exact identifier matches.",
+    "provenance": "Every record names its source and source release or retrieval time, and keeps the source record id; raw payloads stay in raw/ or in the product's source-record table.",
+    "timestamps": "ISO 8601; retrieval times in UTC.",
+    "versions": "Pinned releases for files (dataset id + release + sha256 in this registry); retrieval timestamps for incremental API products.",
+    "licensing": "Each source's licence and redistribution terms are recorded on its dataset entry. Products marked local-only are not exported."
+  },
+  "products": [
+    {
+      "id": "publications",
+      "description": "Deduplicated publication records from PubMed, Europe PMC, OpenAlex, arXiv and Semantic Scholar, with each source's raw record.",
+      "owner": "lab_publications",
+      "layer": "database",
+      "storage": "databases/publications.sqlite",
+      "format": "sqlite",
+      "schema": [
+        "lab_publications.schema.Publication",
+        "lab_publications.schema.SourceRecord"
+      ],
+      "identifiers": [
+        "doi",
+        "pmid",
+        "pmcid",
+        "arxiv",
+        "openalex",
+        "s2",
+        "europepmc"
+      ],
+      "sources": [
+        "pubmed",
+        "europepmc",
+        "openalex",
+        "arxiv",
+        "semantic-scholar"
+      ],
+      "redistribution": "local-only",
+      "consumers": [
+        "research-landscape",
+        "bio-rl"
+      ]
+    },
+    {
+      "id": "publication-embeddings",
+      "description": "Derived embedding vectors per model space, keyed by publication id; rebuildable from publications.",
+      "owner": "lab_publications",
+      "layer": "index",
+      "storage": "indexes/publications/embeddings.sqlite",
+      "format": "sqlite-vec",
+      "schema": [
+        "lab_publications.index.VectorIndex"
+      ],
+      "derived_from": [
+        "publications"
+      ],
+      "redistribution": "local-only",
+      "consumers": [
+        "research-landscape"
+      ]
+    },
+    {
+      "id": "technology-releases",
+      "description": "Repositories, posts, essays, policy documents and journal feed items from GitHub and RSS/Atom feeds.",
+      "owner": "lab_releases",
+      "layer": "database",
+      "storage": "databases/technology-releases.sqlite",
+      "format": "sqlite",
+      "schema": [
+        "lab_releases.Release"
+      ],
+      "identifiers": [
+        "github",
+        "rss"
+      ],
+      "sources": [
+        "github",
+        "rss"
+      ],
+      "redistribution": "local-only",
+      "consumers": [
+        "research-landscape"
+      ]
+    },
+    {
+      "id": "molecular-entities",
+      "description": "Genes, proteins, chemicals, complexes, variants and other entities with labels, synonyms and cross-references, per pinned source release.",
+      "owner": "lab_biomedical",
+      "layer": "processed",
+      "storage": "processed/{dataset}/{release}/entities.jsonl",
+      "format": "jsonl",
+      "schema": [
+        "lab_biomedical.entities.EntityRecord"
+      ],
+      "releases": [
+        {
+          "dataset": "hgnc",
+          "release": "2026-10-06",
+          "path": "processed/hgnc/2026-10-06/entities.jsonl"
+        },
+        {
+          "dataset": "signor",
+          "release": "Oct2026",
+          "path": "processed/signor/Oct2026/entities.jsonl"
+        },
+        {
+          "dataset": "civic",
+          "release": "01-Dec-2026",
+          "path": "processed/civic/01-Dec-2026/entities.jsonl"
+        }
+      ],
+      "redistribution": "per-dataset",
+      "consumers": [
+        "biomedical-knowledge-graph",
+        "bio-rl"
+      ]
+    },
+    {
+      "id": "biological-assertions",
+      "description": "Mechanistic and identity assertions (SIGNOR causal interactions, HGNC gene-to-protein, the drug crosswalk) with source, release and record id.",
+      "owner": "lab_biomedical",
+      "layer": "processed",
+      "storage": "processed/{dataset}/{release}/assertions.jsonl",
+      "format": "jsonl",
+      "schema": [
+        "lab_biomedical.Assertion"
+      ],
+      "releases": [
+        {
+          "dataset": "signor",
+          "release": "Oct2026",
+          "path": "processed/signor/Oct2026/assertions.jsonl"
+        },
+        {
+          "dataset": "hgnc",
+          "release": "2026-10-06",
+          "path": "processed/hgnc/2026-10-06/assertions.jsonl"
+        },
+        {
+          "dataset": "drug-crosswalk",
+          "release": "2026-12-24",
+          "path": "processed/drug-crosswalk/2026-12-24/assertions.jsonl"
+        }
+      ],
+      "redistribution": "per-dataset",
+      "consumers": [
+        "biomedical-knowledge-graph",
+        "bio-rl"
+      ]
+    },
+    {
+      "id": "clinical-evidence",
+      "description": "CIViC evidence items linking molecular profiles, diseases and therapies, with evidence level and direction as attributes.",
+      "owner": "lab_biomedical",
+      "layer": "processed",
+      "storage": "processed/{dataset}/{release}/assertions.jsonl",
+      "format": "jsonl",
+      "schema": [
+        "lab_biomedical.Assertion"
+      ],
+      "releases": [
+        {
+          "dataset": "civic",
+          "release": "01-Dec-2026",
+          "path": "processed/civic/01-Dec-2026/assertions.jsonl"
+        }
+      ],
+      "redistribution": "per-dataset",
+      "consumers": [
+        "biomedical-knowledge-graph",
+        "bio-rl"
+      ]
+    },
+    {
+      "id": "biomedical-knowledge-graph",
+      "description": "Reified Neo4j graph built from the molecular-entities, biological-assertions and clinical-evidence releases.",
+      "owner": "lab_biomedical",
+      "layer": "graph",
+      "storage": "neo4j (infra/local/compose.yaml)",
+      "format": "neo4j",
+      "schema": [
+        "projects/biomedical-knowledge-graph/schema.cypher"
+      ],
+      "derived_from": [
+        "molecular-entities",
+        "biological-assertions",
+        "clinical-evidence"
+      ],
+      "redistribution": "per-dataset",
+      "consumers": [
+        "biomedical-knowledge-graph"
+      ]
+    },
+    {
+      "id": "organizations",
+      "description": "Curated organisation profiles and market segments, each fact with source links, verification status and last-checked date.",
+      "owner": "lab_industry",
+      "layer": "curated",
+      "storage": "packages/industry/data/{segments.yaml,orgs/}",
+      "format": "yaml",
+      "schema": [
+        "lab_industry.schemas.Org",
+        "lab_industry.schemas.Segment"
+      ],
+      "identifiers": [
+        "org slug"
+      ],
+      "licence": "CC BY 4.0",
+      "redistribution": "public",
+      "consumers": [
+        "research-landscape"
+      ]
+    },
+    {
+      "id": "industry-events",
+      "description": "Curated deals, compute clusters, AI-derived clinical assets and regulatory events.",
+      "owner": "lab_industry",
+      "layer": "curated",
+      "storage": "packages/industry/data/{deals,compute,assets,regulatory}.yaml",
+      "format": "yaml",
+      "schema": [
+        "lab_industry.schemas.Deal",
+        "lab_industry.schemas.ComputeCluster",
+        "lab_industry.schemas.ClinicalAsset",
+        "lab_industry.schemas.RegulatoryEvent"
+      ],
+      "licence": "CC BY 4.0",
+      "redistribution": "public",
+      "consumers": [
+        "research-landscape"
+      ]
+    },
+    {
+      "id": "medical-qa",
+      "description": "Medical multiple-choice and yes/no/maybe question sets for training and evaluation, at pinned Hugging Face revisions; normalised pools and locked splits go to processed/medical-qa.",
+      "owner": "bio_rl",
+      "layer": "raw",
+      "storage": "raw/{dataset}/{revision}/{split}.parquet",
+      "format": "parquet",
+      "inputs": [
+        "medmcqa",
+        "medqa-usmle-4-options",
+        "pubmedqa"
+      ],
+      "redistribution": "per-dataset",
+      "consumers": [
+        "bio-rl"
       ]
     }
   ]

@@ -5,4 +5,4 @@ Use HGNC for human genes, UniProt for proteins, DOID for disease identifiers whe
 HGNC archived complete sets: https://hgnc.genenames.org/download/archive/
 Field documentation: https://hgnc.genenames.org/help/statistics-and-downloads/
 
-The HGNC adapter produces evidence-backed ENCODES assertions. Stage a pinned TSV under data/raw/hgnc/<release>/ and use the common export command. Disease and drug crosswalks and CIViC profile-to-variant mappings require separate verified source tables. No automatic fuzzy matching is performed.
+The HGNC adapter produces evidence-backed ENCODES assertions. Stage a pinned TSV under raw/hgnc/<release>/ in `LAB_DATA_ROOT` and use the common export command. Disease and drug crosswalks and CIViC profile-to-variant mappings require separate verified source tables. No automatic fuzzy matching is performed.

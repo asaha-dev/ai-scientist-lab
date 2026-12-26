@@ -1,4 +1,4 @@
-"""Download the raw QA datasets into the shared data root, under raw/bio-rl.
+"""Download the raw QA datasets into the shared data root, under raw/<dataset>/<revision>.
 
 Sources already on disk with matching checksums are skipped (see bio_rl.data.download).
 """
@@ -6,7 +6,7 @@ Sources already on disk with matching checksums are skipped (see bio_rl.data.dow
 import argparse
 
 from bio_rl.data.download import download_all
-from bio_rl.paths import RAW_DIR
+from bio_rl.paths import raw_dir
 
 
 def main() -> None:
@@ -15,7 +15,8 @@ def main() -> None:
         "--force", action="store_true", help="re-download existing splits"
     )
     args = parser.parse_args()
-    print(f"wrote {download_all(RAW_DIR, args.force)}")
+    for manifest in download_all(raw_dir, args.force):
+        print(f"wrote {manifest}")
 
 
 if __name__ == "__main__":

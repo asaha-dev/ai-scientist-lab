@@ -32,7 +32,7 @@
     "gwas-catalog",
     "finngen"
   ],
-  "biotech-landscape": [
+  "research-landscape": [
     "openalex",
     "pubmed",
     "clinicaltrials"

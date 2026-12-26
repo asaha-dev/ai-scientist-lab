@@ -1,0 +1,36 @@
+[project]
+name = "research-landscape"
+version = "0.1.0"
+description = "Map how pharma and AI-native biotechs use AI: deals, compute, data, modalities, publications and regulation"
+readme = "README.md"
+authors = [{ name = "asaha-dev" }]
+requires-python = ">=3.12"
+dependencies = [
+    "lab-datasets",
+    "lab-industry",
+    "lab-publications",
+    "lab-releases",
+    "lab-storage",
+    "fastembed>=0.9.1",
+    "numpy>=2.5.4",
+    "pydantic>=2.14.3",
+    "pyyaml>=6.0.3",
+    "streamlit>=1.35.0",
+]
+
+[tool.uv.sources]
+lab-datasets = { workspace = true }
+lab-industry = { workspace = true }
+lab-publications = { workspace = true }
+lab-releases = { workspace = true }
+lab-storage = { workspace = true }
+
+[tool.uv.build-backend]
+module-name = "research_landscape"
+
+[project.scripts]
+research-landscape = "research_landscape:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
