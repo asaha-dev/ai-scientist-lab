@@ -8,9 +8,7 @@ dependencies = ["lab-storage", "lab-datasets", "lab-biomedical", "neo4j>=5.26,<6
 package = false
 
 [tool.uv.workspace]
-members = ["packages/storage", "packages/datasets", "packages/biomedical", "projects/biotech-landscape"]
-# Experiments with heavy or conflicting dependencies keep their own environment and lock.
-exclude = ["experiments/bio-rl", "projects/research-radar"]
+members = ["packages/storage", "packages/datasets", "packages/biomedical", "projects/biotech-landscape", "experiments/bio-rl", "projects/research-radar"]
 
 [tool.uv.sources]
 lab-storage = { workspace = true }
@@ -18,10 +16,11 @@ lab-datasets = { workspace = true }
 lab-biomedical = { workspace = true }
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.14"]
+dev = ["pytest>=8,<10", "ruff>=0.17.4", "mypy>=2.4.1", "fastapi", "uvicorn", "jinja2"]
 
 [tool.pytest.ini_options]
 # Integration tests reuse the adapter fixtures in tests/; make that importable
 # whether or not the whole suite runs.
-pythonpath = ["tests"]
+pythonpath = ["tests", "projects/research-radar"]
+addopts = "--import-mode=importlib"
 markers = ["neo4j: needs a running Neo4j (set NEO4J_URI and NEO4J_PASSWORD)"]

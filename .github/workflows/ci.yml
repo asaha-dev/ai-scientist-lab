@@ -15,24 +15,12 @@ jobs:
 
       # Root workspace: shared packages and biotech-landscape.
       - run: uv sync --all-packages --locked
-      - run: uv run --all-packages pytest tests projects/biotech-landscape/tests
+      - run: uv run --all-packages pytest
       - run: uv run ruff check packages tests scripts projects/biotech-landscape projects/biomedical-knowledge-graph
       - run: uv run ruff format --check packages tests scripts projects/biotech-landscape projects/biomedical-knowledge-graph
 
-      # Experiments with their own environments and locks.
-      - name: bio-rl
-        working-directory: experiments/bio-rl
-        run: |
-          uv sync --locked
-          uv run pytest -q
-          uv run ruff check .
-          uv run mypy src
-      - name: research-radar
-        working-directory: projects/research-radar
-        run: |
-          uv sync --locked
-          uv run pytest -q
-          uv run ruff check .
+      - run: uv run ruff check experiments/bio-rl projects/research-radar
+      - run: uv run mypy --config-file experiments/bio-rl/pyproject.toml experiments/bio-rl/src
 
       - run: docker compose -f infra/local/compose.yaml up -d --wait
       - run: docker compose -f infra/local/compose.yaml exec -T neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" 'RETURN 1'
