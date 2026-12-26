@@ -18,7 +18,7 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "ai-scientist-lab",
+    "ai-lab",
     "bio-rl",
     "lab-biomedical",
     "lab-datasets",
@@ -30,7 +30,7 @@ members = [
 ]
 
 [[package]]
-name = "ai-scientist-lab"
+name = "ai-lab"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
