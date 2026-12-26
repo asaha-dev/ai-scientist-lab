@@ -41,14 +41,16 @@ def fetch(axis: str, feeds: list[dict]) -> list[Item]:
             elif hasattr(entry, "content"):
                 text = entry.content[0].get("value", "")
 
-            items.append(Item(
-                id=f"rss:{uid}",
-                title=entry.get("title", "").strip(),
-                url=link,
-                source=source,
-                date=date,
-                axis=axis,
-                text=text,
-                item_type=item_type,
-            ))
+            items.append(
+                Item(
+                    id=f"rss:{uid}",
+                    title=entry.get("title", "").strip(),
+                    url=link,
+                    source=source,
+                    date=date,
+                    axis=axis,
+                    text=text,
+                    item_type=item_type,
+                )
+            )
     return items

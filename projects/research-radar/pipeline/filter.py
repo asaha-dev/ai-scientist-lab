@@ -14,7 +14,4 @@ def passes(item: Item, axis_config: dict) -> bool:
 
 
 def apply(items: list[Item], axes_config: dict) -> list[Item]:
-    return [
-        item for item in items
-        if passes(item, axes_config.get(item.axis, {}))
-    ]
+    return [item for item in items if passes(item, axes_config.get(item.axis, {}))]

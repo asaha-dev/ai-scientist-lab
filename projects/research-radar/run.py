@@ -4,6 +4,7 @@ Weekly research radar — fetches new items across all axes,
 deduplicates against seen.json, filters by keywords,
 and appends results to store/candidates.json.
 """
+
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -90,7 +91,9 @@ def main():
         return
 
     # Load existing candidates and append
-    existing = json.loads(CANDIDATES_PATH.read_text()) if CANDIDATES_PATH.exists() else []
+    existing = (
+        json.loads(CANDIDATES_PATH.read_text()) if CANDIDATES_PATH.exists() else []
+    )
     candidates = [to_candidate(item) for item in filtered]
     CANDIDATES_PATH.write_text(json.dumps(existing + candidates, indent=2))
 

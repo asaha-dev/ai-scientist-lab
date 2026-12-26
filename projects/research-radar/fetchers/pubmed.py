@@ -70,18 +70,18 @@ def fetch(axis: str, config: dict) -> list[Item]:
         pmid = rec.get("uid", "")
         title = rec.get("title", "").strip()
         pub_date = rec.get("pubdate", "")[:10] if rec.get("pubdate") else ""
-        authors = [
-            a.get("name", "") for a in rec.get("authors", [])
-        ]
-        items.append(Item(
-            id=f"pubmed:{pmid}",
-            title=title,
-            url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
-            source="PubMed",
-            date=pub_date,
-            axis=axis,
-            text=rec.get("fulljournalname", "") + " " + title,
-            authors=authors,
-            item_type="paper",
-        ))
+        authors = [a.get("name", "") for a in rec.get("authors", [])]
+        items.append(
+            Item(
+                id=f"pubmed:{pmid}",
+                title=title,
+                url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+                source="PubMed",
+                date=pub_date,
+                axis=axis,
+                text=rec.get("fulljournalname", "") + " " + title,
+                authors=authors,
+                item_type="paper",
+            )
+        )
     return items

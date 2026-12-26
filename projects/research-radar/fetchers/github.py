@@ -43,14 +43,16 @@ def fetch(axis: str, config: dict, days_back: int = 14) -> list[Item]:
                 continue
 
             repo_id = repo.get("full_name", "")
-            items.append(Item(
-                id=f"github:{repo_id}",
-                title=repo.get("full_name", ""),
-                url=repo.get("html_url", ""),
-                source=f"GitHub / {org}",
-                date=pushed[:10] if pushed else "",
-                axis=axis,
-                text=repo.get("description", "") or "",
-                item_type="repo",
-            ))
+            items.append(
+                Item(
+                    id=f"github:{repo_id}",
+                    title=repo.get("full_name", ""),
+                    url=repo.get("html_url", ""),
+                    source=f"GitHub / {org}",
+                    date=pushed[:10] if pushed else "",
+                    axis=axis,
+                    text=repo.get("description", "") or "",
+                    item_type="repo",
+                )
+            )
     return items

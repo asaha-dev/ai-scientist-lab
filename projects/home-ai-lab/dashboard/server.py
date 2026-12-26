@@ -1,15 +1,17 @@
 """Local benchmark dashboard. Standard library only."""
+
 import csv
 import html
 import statistics
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
+
 from lab_storage import LocalStorage
 
 ROOT = LocalStorage().path("results/inference-benchmarks")
 
 
-def page(view='models'):
+def page(view="models"):
     groups = defaultdict(list)
     for path in sorted(ROOT.glob("routing-*.csv")):
         with path.open(encoding="utf-8", newline="") as handle:
@@ -23,11 +25,18 @@ def page(view='models'):
                 latest.setdefault(key[1], (key, data))
         entries = list(latest.values())
     if view == "providers":
-        aliases = {"gemma3:4b": "gemma-3-4b-it", "LM Studio / gemma-3-4b-it": "gemma-3-4b-it"}
+        aliases = {
+            "gemma3:4b": "gemma-3-4b-it",
+            "LM Studio / gemma-3-4b-it": "gemma-3-4b-it",
+        }
         counts = defaultdict(set)
         for (_, model), data in entries:
             counts[aliases.get(model, model)].add(model.startswith("LM Studio / "))
-        entries = [(key, data) for key, data in entries if len(counts[aliases.get(key[1], key[1])]) > 1]
+        entries = [
+            (key, data)
+            for key, data in entries
+            if len(counts[aliases.get(key[1], key[1])]) > 1
+        ]
         entries.sort(key=lambda item: aliases.get(item[0][1], item[0][1]))
     rows = []
     for (run, model), data in entries:
@@ -35,24 +44,44 @@ def page(view='models'):
         warm = [r for r in data if r["cold"].lower() != "true"]
         latency = statistics.median(float(r["wall_ms"]) for r in warm) if warm else 0
         speed = statistics.median(float(r["tokens_per_second"]) for r in data)
-        cold = next((float(r["wall_ms"]) for r in data if r["cold"].lower() == "true"), 0)
+        cold = next(
+            (float(r["wall_ms"]) for r in data if r["cold"].lower() == "true"), 0
+        )
         memory = max((int(r["memory_bytes"] or 0) for r in data), default=0)
         vram = max((int(r["vram_bytes"] or 0) for r in data), default=0)
-        gpu = f"{100*vram/memory:.0f}%" if memory else "Unknown"
+        gpu = f"{100 * vram / memory:.0f}%" if memory else "Unknown"
         provider = "LM Studio" if model.startswith("LM Studio / ") else "Ollama"
         display_model = model.removeprefix("LM Studio / ")
-        rows.append(f"<tr><td>{provider}</td><td>{html.escape(display_model)}<small>{html.escape(run)}</small></td>"
-                    f"<td>{len(data)}</td><td><progress max='100' value='{accuracy}'></progress> {accuracy:.0f}%</td>"
-                    f"<td>{latency:.0f}</td><td>{format(cold, '.0f') if cold else '—'}</td><td>{format(speed, '.1f') if speed else '—'}</td>"
-                    f"<td>{format(memory/2**30, '.2f') if memory else '—'}</td><td>{gpu}</td></tr>")
+        rows.append(
+            f"<tr><td>{provider}</td><td>{html.escape(display_model)}<small>{html.escape(run)}</small></td>"
+            f"<td>{len(data)}</td><td><progress max='100' value='{accuracy}'></progress> {accuracy:.0f}%</td>"
+            f"<td>{latency:.0f}</td><td>{format(cold, '.0f') if cold else '—'}</td><td>{format(speed, '.1f') if speed else '—'}</td>"
+            f"<td>{format(memory / 2**30, '.2f') if memory else '—'}</td><td>{gpu}</td></tr>"
+        )
         categories = defaultdict(list)
         for r in data:
             categories[r["expected"]].append(r["correct"].lower() == "true")
-        detail = " · ".join(f"{html.escape(k)}: {sum(v)}/{len(v)}" for k,v in categories.items())
+        detail = " · ".join(
+            f"{html.escape(k)}: {sum(v)}/{len(v)}" for k, v in categories.items()
+        )
         rows.append(f"<tr class='detail'><td colspan='9'>{detail}</td></tr>")
-    body = "".join(rows) or "<tr><td colspan='9'>No completed benchmark runs yet.</td></tr>"
-    heading = {"models": "Latest complete runs", "providers": "Matched model families across providers", "history": "All benchmark runs"}[view]
-    nav = " ".join(f'<a class="{ "active" if view == key else "" }" href="{url}">{label}</a>' for key, url, label in [("models", "/", "Model comparison"), ("providers", "/providers", "Provider comparison"), ("history", "/history", "Run history")])
+    body = (
+        "".join(rows)
+        or "<tr><td colspan='9'>No completed benchmark runs yet.</td></tr>"
+    )
+    heading = {
+        "models": "Latest complete runs",
+        "providers": "Matched model families across providers",
+        "history": "All benchmark runs",
+    }[view]
+    nav = " ".join(
+        f'<a class="{"active" if view == key else ""}" href="{url}">{label}</a>'
+        for key, url, label in [
+            ("models", "/", "Model comparison"),
+            ("providers", "/providers", "Provider comparison"),
+            ("history", "/history", "Run history"),
+        ]
+    )
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="15"><title>Home AI Lab</title>

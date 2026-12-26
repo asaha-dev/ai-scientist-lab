@@ -3,6 +3,7 @@ Candidate review UI — run with: streamlit run review.py
 Reads store/candidates.json, shows items by axis in tabs,
 lets you mark items reviewed and add notes.
 """
+
 import json
 from pathlib import Path
 
@@ -11,23 +12,23 @@ import streamlit as st
 CANDIDATES_PATH = Path(__file__).parent / "store" / "candidates.json"
 
 AXES = [
-    ("capability_frontier",  "Capability Frontier"),
-    ("agentic_systems",      "Agentic Systems"),
-    ("healthcare_onco_ai",   "Healthcare & Onco AI"),
-    ("ai_for_science",       "AI for Science"),
+    ("capability_frontier", "Capability Frontier"),
+    ("agentic_systems", "Agentic Systems"),
+    ("healthcare_onco_ai", "Healthcare & Onco AI"),
+    ("ai_for_science", "AI for Science"),
     ("platform_engineering", "Platform Engineering"),
-    ("strategic_landscape",  "Strategic Landscape"),
-    ("leadership_craft",     "Leadership & Craft"),
+    ("strategic_landscape", "Strategic Landscape"),
+    ("leadership_craft", "Leadership & Craft"),
 ]
 
 TYPE_COLORS = {
-    "paper":    "#1a9aaa",
+    "paper": "#1a9aaa",
     "preprint": "#7a8fa6",
-    "blog":     "#7a6fa0",
-    "repo":     "#5a9a6a",
-    "essay":    "#8a7a60",
-    "policy":   "#a06060",
-    "dataset":  "#6a8a60",
+    "blog": "#7a6fa0",
+    "repo": "#5a9a6a",
+    "essay": "#8a7a60",
+    "policy": "#a06060",
+    "dataset": "#6a8a60",
 }
 
 
@@ -47,6 +48,7 @@ def fmt_date(iso: str) -> str:
         return iso or "—"
     try:
         from datetime import date
+
         d = date.fromisoformat(iso[:10])
         return d.strftime("%b %-d, %Y")
     except Exception:
@@ -57,7 +59,7 @@ def badge(item_type: str) -> str:
     color = TYPE_COLORS.get(item_type, "#999")
     return (
         f'<span style="font-size:0.68rem;font-weight:600;text-transform:uppercase;'
-        f'letter-spacing:0.08em;padding:2px 8px;border-radius:3px;'
+        f"letter-spacing:0.08em;padding:2px 8px;border-radius:3px;"
         f'border:1px solid {color};color:{color}">{item_type}</span>'
     )
 
@@ -110,12 +112,15 @@ def render_items(items: list[dict], all_items: list[dict], show_reviewed: bool) 
 
 def main():
     st.set_page_config(page_title="Research Radar — Review", layout="wide")
-    st.markdown("""
+    st.markdown(
+        """
         <style>
         .block-container { padding-top: 2rem; max-width: 860px; }
         h1 { font-size: 1.4rem !important; font-weight: 400 !important; }
         </style>
-    """, unsafe_allow_html=True)
+    """,
+        unsafe_allow_html=True,
+    )
 
     st.title("research radar — review")
 
@@ -126,7 +131,9 @@ def main():
 
     total = len(all_items)
     reviewed = sum(1 for i in all_items if i.get("reviewed"))
-    st.caption(f"**{total}** total · **{reviewed}** reviewed · **{total - reviewed}** pending")
+    st.caption(
+        f"**{total}** total · **{reviewed}** reviewed · **{total - reviewed}** pending"
+    )
 
     # ── Sidebar ──────────────────────────────────────
     with st.sidebar:
@@ -137,7 +144,8 @@ def main():
 
     # Filter by run date if selected
     filtered = (
-        all_items if selected_run == "all"
+        all_items
+        if selected_run == "all"
         else [i for i in all_items if i.get("run_date") == selected_run]
     )
 
@@ -145,8 +153,7 @@ def main():
     tab_labels = []
     for axis_id, axis_label in AXES:
         count = sum(
-            1 for i in filtered
-            if i["axis"] == axis_id and not i.get("reviewed")
+            1 for i in filtered if i["axis"] == axis_id and not i.get("reviewed")
         )
         tab_labels.append(f"{axis_label} ({count})" if count else axis_label)
 

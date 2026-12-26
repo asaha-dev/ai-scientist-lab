@@ -38,15 +38,17 @@ def fetch(axis: str, config: dict) -> list[Item]:
         if hasattr(entry, "published"):
             date = entry.published[:10]
 
-        items.append(Item(
-            id=f"arxiv:{arxiv_id}",
-            title=entry.get("title", "").replace("\n", " ").strip(),
-            url=entry.get("link", ""),
-            source="arXiv",
-            date=date,
-            axis=axis,
-            text=entry.get("summary", ""),
-            authors=authors,
-            item_type="preprint",
-        ))
+        items.append(
+            Item(
+                id=f"arxiv:{arxiv_id}",
+                title=entry.get("title", "").replace("\n", " ").strip(),
+                url=entry.get("link", ""),
+                source="arXiv",
+                date=date,
+                axis=axis,
+                text=entry.get("summary", ""),
+                authors=authors,
+                item_type="preprint",
+            )
+        )
     return items

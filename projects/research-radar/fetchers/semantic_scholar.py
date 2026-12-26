@@ -41,21 +41,25 @@ def fetch(axis: str, config: dict) -> list[Item]:
             doi = (paper.get("externalIds") or {}).get("DOI", "")
             arxiv_id = (paper.get("externalIds") or {}).get("ArXiv", "")
             url = (
-                f"https://doi.org/{doi}" if doi
-                else f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id
+                f"https://doi.org/{doi}"
+                if doi
+                else f"https://arxiv.org/abs/{arxiv_id}"
+                if arxiv_id
                 else f"https://www.semanticscholar.org/paper/{pid}"
             )
             authors = [a.get("name", "") for a in paper.get("authors", [])]
 
-            items.append(Item(
-                id=f"s2:{pid}",
-                title=paper.get("title", "").strip(),
-                url=url,
-                source=paper.get("venue", "Semantic Scholar"),
-                date=paper.get("publicationDate", "")[:10],
-                axis=axis,
-                text=paper.get("abstract", "") or "",
-                authors=authors,
-                item_type="paper",
-            ))
+            items.append(
+                Item(
+                    id=f"s2:{pid}",
+                    title=paper.get("title", "").strip(),
+                    url=url,
+                    source=paper.get("venue", "Semantic Scholar"),
+                    date=paper.get("publicationDate", "")[:10],
+                    axis=axis,
+                    text=paper.get("abstract", "") or "",
+                    authors=authors,
+                    item_type="paper",
+                )
+            )
     return items
