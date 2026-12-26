@@ -192,7 +192,7 @@ def structure_assertions(
                  "profile_logic": logic, "profile_name": profile["name"]},
             )  # fmt: skip
 
-    for line, variant in enumerate(release_data.variants, start=2):
+    for variant in release_data.variants:
         node = f"CIViC.variant:{variant['variant_id']}"
         record = f"VID{variant['variant_id']}"
         location = {
