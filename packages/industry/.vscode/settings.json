@@ -1,0 +1,10 @@
+{
+  "yaml.schemas": {
+    "./schemas/segments.schema.json": "data/segments.yaml",
+    "./schemas/deals.schema.json": "data/deals.yaml",
+    "./schemas/compute.schema.json": "data/compute.yaml",
+    "./schemas/assets.schema.json": "data/assets.yaml",
+    "./schemas/regulatory.schema.json": "data/regulatory.yaml",
+    "./schemas/org.schema.json": "data/orgs/*.yaml"
+  }
+}

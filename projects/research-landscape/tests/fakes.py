@@ -4,9 +4,8 @@ import re
 from collections.abc import Sequence
 
 import numpy as np
-
-from biotech_landscape.tagging.embedding import Matrix
-from biotech_landscape.tagging.labels import Dimension, Label
+from research_landscape.tagging.embedding import Matrix
+from research_landscape.tagging.labels import Dimension, Label
 
 # A tiny vocabulary: each text becomes a vector of word counts over it, so texts
 # that share words are similar. Prototype words decide bio relevance.

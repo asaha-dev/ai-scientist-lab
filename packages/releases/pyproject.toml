@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab-releases"
+version = "0.1.0"
+description = "Technology releases data product: repositories, posts and feed items"
+requires-python = ">=3.12"
+dependencies = [
+    "lab-storage",
+    "lab-datasets",
+    "feedparser==6.0.11",
+    "httpx>=0.28.1",
+    "pydantic>=2.14.3",
+]
+
+[tool.uv.sources]
+lab-storage = { workspace = true }
+lab-datasets = { workspace = true }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lab_releases = ["py.typed"]

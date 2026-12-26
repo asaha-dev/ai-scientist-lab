@@ -1,64 +1,36 @@
 [project]
 name = "research-landscape"
 version = "0.1.0"
-description = "Map how pharma and AI native biotechs use AI: deals, compute, data, modalities, publications and regulations"
+description = "Map how pharma and AI-native biotechs use AI: deals, compute, data, modalities, publications and regulation"
 readme = "README.md"
-authors = [
-    { name = "asaha-dev" }
-]
+authors = [{ name = "asaha-dev" }]
 requires-python = ">=3.12"
 dependencies = [
+    "lab-datasets",
+    "lab-industry",
+    "lab-publications",
+    "lab-releases",
     "lab-storage",
-    "feedparser==6.0.11",
-    "requests>=2.32.3,<3",
-    "streamlit>=1.35.0",
     "fastembed>=0.9.1",
-    "httpx>=0.28.1",
     "numpy>=2.5.4",
     "pydantic>=2.14.3",
     "pyyaml>=6.0.3",
-    "sqlite-vec>=0.1.9",
+    "streamlit>=1.35.0",
 ]
 
 [tool.uv.sources]
+lab-datasets = { workspace = true }
+lab-industry = { workspace = true }
+lab-publications = { workspace = true }
+lab-releases = { workspace = true }
 lab-storage = { workspace = true }
 
 [tool.uv.build-backend]
-module-name = "biotech_landscape"
+module-name = "research_landscape"
 
 [project.scripts]
-biotech-landscape = "biotech_landscape:main"
+research-landscape = "research_landscape:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
-
-[dependency-groups]
-dev = [
-    "mypy>=2.4.1",
-    "pytest>=9.2.0",
-    "ruff>=0.17.4",
-    "types-pyyaml>=6.0.12.20261103",
-]
-
-[tool.ruff]
-line-length = 88
-target-version = "py312"
-
-[tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM"]
-
-[tool.ruff.format]
-quote-style = "double"
-
-[tool.mypy]
-strict = true
-plugins = ["pydantic.mypy"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-
-
-[[tool.mypy.overrides]]
-module = ["fastembed", "fastembed.*", "sqlite_vec"]
-ignore_missing_imports = true

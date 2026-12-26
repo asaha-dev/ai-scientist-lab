@@ -66,7 +66,9 @@ def main() -> None:
                 record["sha256"] = fetched.sha256
                 changed = True
     if changed:
-        REGISTRY.write_text(json.dumps(registry, indent=2) + "\n", encoding="utf-8")
+        REGISTRY.write_text(
+            json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
         print("Pinned new checksums in datasets/registry.json")
 
 

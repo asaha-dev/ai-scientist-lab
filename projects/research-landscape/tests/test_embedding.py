@@ -4,24 +4,24 @@ from datetime import date
 from pathlib import Path
 
 import pytest
-
-from biotech_landscape.schemas import Paper, PaperSource
-from biotech_landscape.store import PaperStore
-from biotech_landscape.tagging import PaperTags, Tagger
-from biotech_landscape.tagging.cache import tag_with_cache
-from biotech_landscape.tagging.embedding import (
+from lab_publications import Publication, Scheme
+from lab_publications.index import VectorIndex
+from research_landscape.state import LandscapeState
+from research_landscape.tagging import PaperTags, Tagger
+from research_landscape.tagging.cache import tag_with_cache
+from research_landscape.tagging.embedding import (
     EmbeddingConfig,
     EmbeddingTagger,
 )
-from biotech_landscape.tagging.labels import Dimension
+from research_landscape.tagging.labels import Dimension
+
 from tests.fakes import TINY_TAXONOMY, CountingEmbedder
 
 
-def paper(key: str, title: str, abstract: str = "") -> Paper:
-    return Paper(
-        key=key,
-        source=PaperSource.OPENALEX,
-        source_id=key,
+def paper(key: str, title: str, abstract: str = "") -> Publication:
+    return Publication(
+        id=key,
+        identifiers={Scheme.OPENALEX: "W1"},  # tagging never reads identifiers
         title=title,
         abstract=abstract,
         published=date(2026, 1, 1),
@@ -115,12 +115,10 @@ def test_satisfies_tagger_protocol() -> None:
 def test_tag_with_cache_only_tags_new_papers(tmp_path: Path) -> None:
     tagger, embed = make()
     papers = [paper("a", "diffusion"), paper("b", "graph")]
-    with PaperStore(tmp_path / "papers.db") as store:
-        store.add_papers(papers, org="roche")
-        first = tag_with_cache(tagger, papers, store)
+    with LandscapeState(tmp_path / "landscape.sqlite") as state:
+        first = tag_with_cache(tagger, papers, state)
         calls_after_first = len(embed.calls)
-        store.add_papers([paper("c", "antibody")], org="roche")
-        second = tag_with_cache(tagger, [*papers, paper("c", "antibody")], store)
+        second = tag_with_cache(tagger, [*papers, paper("c", "antibody")], state)
     assert first["a"].method == ["Generative design"]
     assert set(second) == {"a", "b", "c"}
     # Second run embedded only the one new paper (one batch call).
@@ -129,8 +127,7 @@ def test_tag_with_cache_only_tags_new_papers(tmp_path: Path) -> None:
 
 
 def test_cache_is_scoped_to_tagger_id(tmp_path: Path) -> None:
-    with PaperStore(tmp_path / "papers.db") as store:
-        store.add_papers([paper("a", "x")], org="gsk")
+    with LandscapeState(tmp_path / "landscape.sqlite") as store:
         store.put_tags({"a": PaperTags(method=["Generative design"], tagger="old@1")})
         assert store.get_tags("old@1", ["a"])["a"].method == ["Generative design"]
         assert store.get_tags("new@2", ["a"]) == {}
@@ -138,5 +135,29 @@ def test_cache_is_scoped_to_tagger_id(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("n", [0, 1, 1200])
 def test_get_tags_handles_many_keys(tmp_path: Path, n: int) -> None:
-    with PaperStore(tmp_path / "papers.db") as store:
+    with LandscapeState(tmp_path / "landscape.sqlite") as store:
         assert store.get_tags("t@1", [f"k{i}" for i in range(n)]) == {}
+
+
+def test_retuning_thresholds_reuses_stored_vectors(tmp_path: Path) -> None:
+    """The reason vectors are stored: changing thresholds must not re-embed papers."""
+    papers = [paper("a", "diffusion"), paper("b", "graph")]
+    loose = EmbeddingConfig(paper_prefix="", thresholds={d: 0.1 for d in Dimension})
+    strict = EmbeddingConfig(paper_prefix="", thresholds={d: 0.9 for d in Dimension})
+    assert loose.vector_space() == strict.vector_space()  # same vectors
+    index = VectorIndex(tmp_path / "e.sqlite", space=loose.vector_space(), dim=10)
+
+    first = CountingEmbedder()
+    EmbeddingTagger(first, loose, TINY_TAXONOMY, vectors=index).tag(papers)
+    second = CountingEmbedder()
+    tags = EmbeddingTagger(second, strict, TINY_TAXONOMY, vectors=index).tag(papers)
+
+    assert 2 in first.calls  # papers were embedded once
+    assert sum(second.calls) == 6 + 2  # only labels (6) and prototypes (2); no papers
+    assert set(tags) == {"a", "b"}
+
+
+def test_prefix_change_starts_new_space() -> None:
+    a = EmbeddingConfig(paper_prefix="Instruct: x\nQuery: ")
+    b = EmbeddingConfig(paper_prefix="Instruct: y\nQuery: ")
+    assert a.vector_space() != b.vector_space()

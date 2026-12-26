@@ -1,11 +1,10 @@
 from datetime import date
 
 import pytest
-
-from biotech_landscape.schemas import Paper, PaperSource
-from biotech_landscape.tagging import Tagger
-from biotech_landscape.tagging.keyword import KeywordTagger, compile_keywords
-from biotech_landscape.tagging.labels import BIO_KEYWORDS, TAXONOMY, Dimension
+from lab_publications import Publication, Scheme
+from research_landscape.tagging import Tagger
+from research_landscape.tagging.keyword import KeywordTagger, compile_keywords
+from research_landscape.tagging.labels import BIO_KEYWORDS, TAXONOMY, Dimension
 
 
 @pytest.fixture(scope="module")
@@ -117,19 +116,18 @@ def test_keyword_tagger_satisfies_protocol(tagger: KeywordTagger) -> None:
 
 
 def test_tag_uses_title_and_abstract_keyed_by_paper(tagger: KeywordTagger) -> None:
-    paper = Paper(
-        key="10.1/x",
-        source=PaperSource.OPENALEX,
-        source_id="W1",
+    paper = Publication(
+        id="doi:10.1000/x",
+        identifiers={Scheme.DOI: "10.1000/x"},
         title="Graph neural networks for ADMET",
         abstract="We predict toxicity of compounds.",
         published=date(2026, 1, 1),
     )
     tags = tagger.tag([paper])
-    assert list(tags) == ["10.1/x"]
-    assert tags["10.1/x"].method == ["Geometric / graph learning"]
-    assert tags["10.1/x"].modality == ["Small molecule"]
-    assert tags["10.1/x"].bio_relevant
+    assert list(tags) == ["doi:10.1000/x"]
+    assert tags["doi:10.1000/x"].method == ["Geometric / graph learning"]
+    assert tags["doi:10.1000/x"].modality == ["Small molecule"]
+    assert tags["doi:10.1000/x"].bio_relevant
 
 
 @pytest.mark.parametrize(

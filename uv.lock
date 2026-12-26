@@ -20,11 +20,13 @@ resolution-markers = [
 members = [
     "ai-scientist-lab",
     "bio-rl",
-    "biotech-landscape",
     "lab-biomedical",
     "lab-datasets",
+    "lab-industry",
+    "lab-publications",
+    "lab-releases",
     "lab-storage",
-    "research-radar",
+    "research-landscape",
 ]
 
 [[package]]
@@ -34,6 +36,9 @@ source = { virtual = "." }
 dependencies = [
     { name = "lab-biomedical" },
     { name = "lab-datasets" },
+    { name = "lab-industry" },
+    { name = "lab-publications" },
+    { name = "lab-releases" },
     { name = "lab-storage" },
     { name = "neo4j" },
 ]
@@ -45,6 +50,7 @@ dev = [
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },
+    { name = "types-pyyaml" },
     { name = "uvicorn" },
 ]
 
@@ -52,6 +58,9 @@ dev = [
 requires-dist = [
     { name = "lab-biomedical", editable = "packages/biomedical" },
     { name = "lab-datasets", editable = "packages/datasets" },
+    { name = "lab-industry", editable = "packages/industry" },
+    { name = "lab-publications", editable = "packages/publications" },
+    { name = "lab-releases", editable = "packages/releases" },
     { name = "lab-storage", editable = "packages/storage" },
     { name = "neo4j", specifier = ">=5.26,<6" },
 ]
@@ -63,6 +72,7 @@ dev = [
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "pytest", specifier = ">=8,<10" },
     { name = "ruff", specifier = ">=0.17.4" },
+    { name = "types-pyyaml", specifier = ">=6.0.12.20261103" },
     { name = "uvicorn" },
 ]
 
@@ -235,45 +245,6 @@ dev = [
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.4" },
-]
-
-[[package]]
-name = "biotech-landscape"
-version = "0.1.0"
-source = { editable = "projects/biotech-landscape" }
-dependencies = [
-    { name = "fastembed" },
-    { name = "httpx" },
-    { name = "numpy" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "sqlite-vec" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "ruff" },
-    { name = "types-pyyaml" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "fastembed", specifier = ">=0.9.1" },
-    { name = "httpx", specifier = ">=0.28.1" },
-    { name = "numpy", specifier = ">=2.5.4" },
-    { name = "pydantic", specifier = ">=2.14.3" },
-    { name = "pyyaml", specifier = ">=6.0.3" },
-    { name = "sqlite-vec", specifier = ">=0.1.9" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "mypy", specifier = ">=2.4.1" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "ruff", specifier = ">=0.17.4" },
-    { name = "types-pyyaml", specifier = ">=6.0.12.20261103" },
 ]
 
 [[package]]
@@ -920,17 +891,88 @@ wheels = [
 name = "lab-biomedical"
 version = "0.1.0"
 source = { editable = "packages/biomedical" }
-
-[[package]]
-name = "lab-datasets"
-version = "0.1.0"
-source = { editable = "packages/datasets" }
 dependencies = [
     { name = "lab-storage" },
 ]
 
 [package.metadata]
 requires-dist = [{ name = "lab-storage", editable = "packages/storage" }]
+
+[[package]]
+name = "lab-datasets"
+version = "0.1.0"
+source = { editable = "packages/datasets" }
+dependencies = [
+    { name = "httpx" },
+    { name = "lab-storage" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28.1" },
+    { name = "lab-storage", editable = "packages/storage" },
+]
+
+[[package]]
+name = "lab-industry"
+version = "0.1.0"
+source = { editable = "packages/industry" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pydantic", specifier = ">=2.14.3" },
+    { name = "pyyaml", specifier = ">=6.0.3" },
+]
+
+[[package]]
+name = "lab-publications"
+version = "0.1.0"
+source = { editable = "packages/publications" }
+dependencies = [
+    { name = "feedparser" },
+    { name = "httpx" },
+    { name = "lab-datasets" },
+    { name = "lab-storage" },
+    { name = "numpy" },
+    { name = "pydantic" },
+    { name = "sqlite-vec" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "feedparser", specifier = "==6.0.11" },
+    { name = "httpx", specifier = ">=0.28.1" },
+    { name = "lab-datasets", editable = "packages/datasets" },
+    { name = "lab-storage", editable = "packages/storage" },
+    { name = "numpy", specifier = ">=2.5.4" },
+    { name = "pydantic", specifier = ">=2.14.3" },
+    { name = "sqlite-vec", specifier = ">=0.1.9" },
+]
+
+[[package]]
+name = "lab-releases"
+version = "0.1.0"
+source = { editable = "packages/releases" }
+dependencies = [
+    { name = "feedparser" },
+    { name = "httpx" },
+    { name = "lab-datasets" },
+    { name = "lab-storage" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "feedparser", specifier = "==6.0.11" },
+    { name = "httpx", specifier = ">=0.28.1" },
+    { name = "lab-datasets", editable = "packages/datasets" },
+    { name = "lab-storage", editable = "packages/storage" },
+    { name = "pydantic", specifier = ">=2.14.3" },
+]
 
 [[package]]
 name = "lab-storage"
@@ -2242,34 +2284,34 @@ wheels = [
 ]
 
 [[package]]
-name = "research-radar"
+name = "research-landscape"
 version = "0.1.0"
-source = { virtual = "projects/research-radar" }
+source = { editable = "projects/research-landscape" }
 dependencies = [
-    { name = "feedparser" },
+    { name = "fastembed" },
+    { name = "lab-datasets" },
+    { name = "lab-industry" },
+    { name = "lab-publications" },
+    { name = "lab-releases" },
+    { name = "lab-storage" },
+    { name = "numpy" },
+    { name = "pydantic" },
     { name = "pyyaml" },
-    { name = "requests" },
     { name = "streamlit" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "feedparser", specifier = "==6.0.11" },
+    { name = "fastembed", specifier = ">=0.9.1" },
+    { name = "lab-datasets", editable = "packages/datasets" },
+    { name = "lab-industry", editable = "packages/industry" },
+    { name = "lab-publications", editable = "packages/publications" },
+    { name = "lab-releases", editable = "packages/releases" },
+    { name = "lab-storage", editable = "packages/storage" },
+    { name = "numpy", specifier = ">=2.5.4" },
+    { name = "pydantic", specifier = ">=2.14.3" },
     { name = "pyyaml", specifier = ">=6.0.3" },
-    { name = "requests", specifier = ">=2.32.3,<3" },
     { name = "streamlit", specifier = ">=1.35.0" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8,<10" },
-    { name = "ruff", specifier = ">=0.14" },
 ]
 
 [[package]]
