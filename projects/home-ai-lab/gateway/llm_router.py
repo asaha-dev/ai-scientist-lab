@@ -55,7 +55,7 @@ def classify(prompt: str) -> dict:
         ):
             raise ValueError("Invalid classifier output")
         result = {k: parsed[k] for k in result}
-    except Exception:
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
         error = True
     model = "local-gemma-ollama"
     if (

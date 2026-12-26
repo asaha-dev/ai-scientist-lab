@@ -1,6 +1,6 @@
-from fetchers.base import Item
-from pipeline import dedup
-from pipeline import filter as pfilter
+from biotech_landscape.radar.fetchers.base import Item
+from biotech_landscape.radar.pipeline import dedup
+from biotech_landscape.radar.pipeline import filter as pfilter
 
 
 def make(id_: str, title: str = "", text: str = "", axis: str = "a") -> Item:

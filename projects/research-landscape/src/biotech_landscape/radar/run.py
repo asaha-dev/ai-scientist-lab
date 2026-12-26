@@ -10,17 +10,18 @@ import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
 from datetime import datetime
-from pathlib import Path
+from importlib.resources import files
 
 import yaml
+from lab_storage import LocalStorage
 
-from fetchers import arxiv, github, pubmed, rss, semantic_scholar
-from fetchers.base import Item
-from pipeline import dedup
-from pipeline import filter as pfilter
+from biotech_landscape.radar.fetchers import arxiv, github, pubmed, rss, semantic_scholar
+from biotech_landscape.radar.fetchers.base import Item
+from biotech_landscape.radar.pipeline import dedup
+from biotech_landscape.radar.pipeline import filter as pfilter
 
-CONFIG_PATH = Path(__file__).parent / "config.yaml"
-CANDIDATES_PATH = Path(__file__).parent / "store" / "candidates.json"
+CONFIG_PATH = files("biotech_landscape.radar").joinpath("config.yaml")
+CANDIDATES_PATH = LocalStorage().path("state/research-landscape/candidates.json")
 
 
 def load_config() -> dict:
@@ -95,6 +96,7 @@ def main():
         json.loads(CANDIDATES_PATH.read_text()) if CANDIDATES_PATH.exists() else []
     )
     candidates = [to_candidate(item) for item in filtered]
+    CANDIDATES_PATH.parent.mkdir(parents=True, exist_ok=True)
     CANDIDATES_PATH.write_text(json.dumps(existing + candidates, indent=2))
 
     # Mark all fetched items (not just filtered) as seen so we don't re-fetch noise

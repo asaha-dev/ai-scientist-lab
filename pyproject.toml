@@ -21,6 +21,6 @@ dev = ["pytest>=8,<10", "ruff>=0.17.4", "mypy>=2.4.1", "fastapi", "uvicorn", "ji
 [tool.pytest.ini_options]
 # Integration tests reuse the adapter fixtures in tests/; make that importable
 # whether or not the whole suite runs.
-pythonpath = ["tests", "projects/research-radar"]
+pythonpath = ["tests"]
 addopts = "--import-mode=importlib"
 markers = ["neo4j: needs a running Neo4j (set NEO4J_URI and NEO4J_PASSWORD)"]

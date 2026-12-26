@@ -69,7 +69,7 @@ def index():
         try:
             request_json(url, auth=auth)
             status[name] = "Connected"
-        except Exception:
+        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
             status[name] = "Unavailable"
     return render("console.html", view="models", models=MODELS, status=status)
 
@@ -130,7 +130,7 @@ def compare(body: Comparison):
                 )
                 answer = response["choices"][0]["message"].get("content") or ""
                 success = True
-            except Exception:
+            except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
                 answer = "Inference failed. Check the local gateway and provider logs."
                 success = False
             ms = round((time.perf_counter() - start) * 1000)

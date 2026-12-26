@@ -5,11 +5,11 @@ lets you mark items reviewed and add notes.
 """
 
 import json
-from pathlib import Path
 
 import streamlit as st
+from lab_storage import LocalStorage
 
-CANDIDATES_PATH = Path(__file__).parent / "store" / "candidates.json"
+CANDIDATES_PATH = LocalStorage().path("state/research-landscape/candidates.json")
 
 AXES = [
     ("capability_frontier", "Capability Frontier"),
@@ -39,6 +39,7 @@ def load() -> list[dict]:
 
 
 def save(items: list[dict]) -> None:
+    CANDIDATES_PATH.parent.mkdir(parents=True, exist_ok=True)
     CANDIDATES_PATH.write_text(json.dumps(items, indent=2))
 
 

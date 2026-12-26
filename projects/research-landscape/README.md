@@ -76,8 +76,8 @@ Publication metadata comes from [Europe PMC](https://europepmc.org/) and [OpenAl
 The radar component collects arXiv, PubMed, Semantic Scholar, GitHub and RSS items for review. From the repository root:
 
 ```bash
-uv run python projects/research-landscape/radar/run.py
-uv run streamlit run projects/research-landscape/radar/review.py
+uv run python -m biotech_landscape.radar.run
+uv run streamlit run projects/research-landscape/src/biotech_landscape/radar/review.py
 ```
 
 The radar candidate store and landscape database are separate at present. Source normalization and shared persistence remain to be integrated.

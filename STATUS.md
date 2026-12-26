@@ -192,3 +192,5 @@ View the clinical layer in the browser. Then KG-08 validation against a mechanis
 - Workspace consolidation: Bio-RL and Research Radar are now workspace members; aligned PyYAML constraints and root test discovery. Root lock regeneration and runtime validation pending on KP. Nested locks retained until successful resolution.
 
 - Research Landscape: consolidated Biotech Landscape and Research Radar into one project and dependency declaration. Radar ingestion/review retained; shared persistence and source normalization pending. Regenerate root lock and validate locally.
+
+- Radar namespace and shared state integration; narrowed inference exception handling. Local validation pending.

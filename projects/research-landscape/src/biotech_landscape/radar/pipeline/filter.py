@@ -1,4 +1,4 @@
-from fetchers.base import Item
+from biotech_landscape.radar.fetchers.base import Item
 
 
 def passes(item: Item, axis_config: dict) -> bool:

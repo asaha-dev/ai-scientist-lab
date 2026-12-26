@@ -1,7 +1,7 @@
 import json
-from pathlib import Path
+from lab_storage import LocalStorage
 
-SEEN_PATH = Path(__file__).parent.parent / "store" / "seen.json"
+SEEN_PATH = LocalStorage().path("state/research-landscape/seen.json")
 
 
 def load_seen() -> set:
@@ -11,6 +11,7 @@ def load_seen() -> set:
 
 
 def save_seen(seen: set) -> None:
+    SEEN_PATH.parent.mkdir(parents=True, exist_ok=True)
     SEEN_PATH.write_text(json.dumps(sorted(seen), indent=2))
 
 
