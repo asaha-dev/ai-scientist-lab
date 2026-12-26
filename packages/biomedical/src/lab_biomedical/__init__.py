@@ -75,7 +75,7 @@ class Assertion:
             json.dumps(asdict(self), sort_keys=True).encode()
         ).hexdigest()
 
-    def row(self) -> dict:
+    def row(self) -> dict[str, Any]:
         return {"id": self.id, **asdict(self)}
 
 

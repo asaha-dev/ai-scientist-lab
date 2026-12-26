@@ -10,3 +10,6 @@ dependencies = ['lab-storage']
 lab-storage = { workspace = true }
 [tool.setuptools.packages.find]
 where = ['src']
+
+[tool.setuptools.package-data]
+lab_biomedical = ['py.typed']

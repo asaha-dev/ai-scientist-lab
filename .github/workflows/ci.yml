@@ -17,10 +17,10 @@ jobs:
       - run: uv sync --all-packages --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      # Strictly typed code; the knowledge-graph adapters are not yet annotated.
+      # Strictly typed code; the GDC and TCGA helpers are not yet annotated.
       - run: >-
           uv run mypy packages/storage/src packages/datasets/src/lab_datasets/http.py
-          packages/publications/src packages/releases/src packages/industry/src
+          packages/biomedical/src packages/publications/src packages/releases/src packages/industry/src
           projects/research-landscape/src experiments/bio-rl/src
       - run: uv run --all-packages pytest -q
 

@@ -69,6 +69,7 @@ plugins = ["pydantic.mypy"]
 mypy_path = [
     "packages/storage/src",
     "packages/datasets/src",
+    "packages/biomedical/src",
     "packages/publications/src",
     "packages/releases/src",
     "packages/industry/src",

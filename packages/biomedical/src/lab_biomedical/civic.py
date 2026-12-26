@@ -121,13 +121,13 @@ def evidence_assertions(
             targets.append(("IN_DISEASE", disease))
         therapy_ok = True
         if row.get("therapies", "").strip():
-            names = [t["name"] for t in snapshot["therapies"]] if snapshot else []
+            listed = snapshot["therapies"] if snapshot else []
             therapy_ok = snapshot is not None and therapies_agree(
-                row["therapies"], names
+                row["therapies"], [t["name"] for t in listed]
             )
             if therapy_ok:
                 targets += [("WITH_THERAPY", f"CIViC.therapy:{t['id']}")
-                            for t in snapshot["therapies"]]  # fmt: skip
+                            for t in listed]  # fmt: skip
             else:
                 rejects.append(Reject(line, "therapies differ between release and API snapshot",
                                       f"EID{evidence_id}"))  # fmt: skip
@@ -295,7 +295,7 @@ def profile_civic(
 
     # Clinical disagreement: the same profile, therapy set and disease reported
     # both as sensitivity and as resistance by supporting evidence.
-    groups: dict[tuple, set[str]] = defaultdict(set)
+    groups: dict[tuple[str, tuple[str, ...], str | None], set[str]] = defaultdict(set)
     for e, a in attr.items():
         if (
             a.get("evidence_type") == "Predictive"
