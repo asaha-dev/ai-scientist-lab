@@ -255,3 +255,7 @@ An independent review of the branch found eight defects, all fixed with regressi
   None of these cases occurred in the local data: the radar held only RSS ids, and both stores are on the same filesystem. A rerun of `--apply` changed nothing.
 
 Not yet done: the Neo4j integration tests were not run locally (no Docker); the monitoring and refresh commands have not been run against the live APIs since the refactor; the page build; and typing for `lab_biomedical`.
+
+## Repository rename (2026-12-26)
+
+The repository was renamed from `ai-scientist-lab` to `ai-lab` (GitHub redirects the old URLs) and the private companion from `ai-scientist-private` to `ai-lab-private`. AI Scientist continues as an initiative within AI Lab. The workspace project is `ai-lab`; package and module names and the data root (`LAB_DATA_ROOT`, `~/ai-scientist-data`) are unchanged. After the rename: `uv sync --all-packages --locked`, Ruff, format check and strict mypy clean; 311 passed, 1 skipped (Neo4j); release assets download from the new URL and match their registry checksums.
