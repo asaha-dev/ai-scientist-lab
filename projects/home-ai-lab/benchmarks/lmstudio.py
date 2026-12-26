@@ -3,7 +3,7 @@ import argparse
 import csv
 import statistics
 import time
-from pathlib import Path
+from lab_storage import LocalStorage
 import run
 
 def main():
@@ -24,7 +24,7 @@ def main():
         if (i+1)%10 == 0:
             print(f"{i+1} tests completed", flush=True)
     if rows:
-        output = Path.home() / "home-ai-data" / "benchmarks"
+        output = LocalStorage().path("results/inference-benchmarks")
         output.mkdir(parents=True, exist_ok=True)
         path = output / f"routing-{time.time_ns()}.csv"
         with path.open("w", newline="", encoding="utf-8") as handle:

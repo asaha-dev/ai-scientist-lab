@@ -4,9 +4,9 @@ import html
 import statistics
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from pathlib import Path
+from lab_storage import LocalStorage
 
-ROOT = Path.home() / "home-ai-data" / "benchmarks"
+ROOT = LocalStorage().path("results/inference-benchmarks")
 
 
 def page(view='models'):

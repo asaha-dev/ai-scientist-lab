@@ -3,6 +3,7 @@ import json
 import os
 import sqlite3
 import time
+from lab_storage import LocalStorage
 from pathlib import Path
 from urllib.request import Request, urlopen
 from fastapi import FastAPI, Request as WebRequest, HTTPException
@@ -13,7 +14,7 @@ from dashboard.server import page
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 templates = Environment(loader=FileSystemLoader(Path(__file__).parent / "templates"), autoescape=True)
-DATA = Path.home() / "home-ai-data"
+DATA = LocalStorage().path("state")
 MODELS = {
     "local-gemma-ollama": ("Ollama", "General"),
     "local-gemma-lmstudio": ("LM Studio", "General"),
@@ -77,7 +78,7 @@ def compare(body: Comparison):
     if any(m not in MODELS or m == "local-embedding" for m in body.models):
         raise HTTPException(400, "Only configured local chat models are allowed")
     results = []
-    DATA.mkdir(exist_ok=True, mode=0o700)
+    DATA.mkdir(parents=True, exist_ok=True, mode=0o700)
     with sqlite3.connect(DATA / "console.sqlite3") as db:
         db.execute("CREATE TABLE IF NOT EXISTS executions (created REAL, model TEXT, latency_ms REAL, success INTEGER)")
         for model in dict.fromkeys(body.models):

@@ -186,3 +186,5 @@ View the clinical layer in the browser. Then KG-08 validation against a mechanis
 
 - Imported the gateway, benchmarks and dashboard into `projects/home-ai-lab/`, preserving relative imports and existing external benchmark data paths. Source files remain in the original repository pending validation.
 - Runtime validation pending: local provider connectivity, authenticated LiteLLM requests, routing, both benchmark runners and dashboard routes. No existing runtime validation is superseded. Do not remove the original checkout or data until these checks pass.
+
+- Unified storage follow-up: benchmark runners and dashboard now resolve paths through `lab_storage`. Local data migration reported complete; runtime checks remain pending.

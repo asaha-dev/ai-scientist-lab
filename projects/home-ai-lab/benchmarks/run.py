@@ -4,6 +4,7 @@ import csv
 import json
 import statistics
 import time
+from lab_storage import LocalStorage
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -57,7 +58,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", nargs="+", default=["qwen2.5:1.5b", "gemma3:4b", "qwen3:4b"])
     parser.add_argument("--limit", type=int, default=100)
-    parser.add_argument("--output", type=Path, default=Path.home() / "home-ai-data" / "benchmarks")
+    parser.add_argument("--output", type=Path, default=LocalStorage().path("results/inference-benchmarks"))
     args = parser.parse_args()
     output = args.output.resolve()
     repo = Path(__file__).resolve().parents[1]
